@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>IELTS Writing Frames</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F6F4EF;
+      --surface: #FFFDF9;
+      --surface-muted: #EFECE4;
+      --ink: #1F2421;
+      --ink-soft: #59544C;
+      --ink-faint: #8C857A;
+      --rule: #DDD6C8;
+      --rule-strong: #C4BBA9;
+      --forest: #1E4D3B;
+      --forest-hover: #163A2C;
+      --forest-tint: #E9F1ED;
+      --rust: #A63D2F;
+      --rust-tint: #F9EAE7;
+      --amber: #A6651A;
+      --amber-tint: #FBF2E4;
+      --slate: #285669;
+      --slate-tint: #E9F2F5;
+      --font-ui: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius: 6px;
+      --max-w: 940px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    /* ===== HEADER ===== */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--forest);
+      background: var(--forest-tint);
+      border: 1px solid #C6DDD2;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius);
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover { background: var(--surface-muted); }
+
+    .btn-primary {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFDF9;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-hover);
+      border-color: var(--forest-hover);
+    }
+
+    .btn-danger {
+      color: var(--rust);
+      border-color: #DFB5AE;
+      background: var(--surface);
+    }
+
+    .btn-danger:hover { background: var(--rust-tint); }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12.5px;
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    /* ===== STATS & PROGRESS ===== */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-faint);
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .stat-val.accent { color: var(--forest); }
+
+    .progress-wrap { margin-bottom: 16px; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-muted);
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--forest);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* ===== FILTERS ===== */
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group-label {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-faint);
+      margin-right: 4px;
+    }
+
+    .chip {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink-soft);
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.12s;
+    }
+
+    .chip:hover {
+      border-color: var(--rule-strong);
+      color: var(--ink);
+    }
+
+    .chip.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFDF9;
+    }
+
+    .chip.pdf-chip {
+      border-color: #C7B28E;
+      color: #7A4F12;
+      background: #FBF5EA;
+    }
+
+    .chip.pdf-chip.active {
+      background: #7A4F12;
+      border-color: #7A4F12;
+      color: #FFFDF9;
+    }
+
+    .mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    /* ===== STUDY CARD ===== */
+    .study-card {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
+    }
+
+    .tag-cluster {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 3px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .tag-pdf {
+      border-color: #D2B88C;
+      background: #FBF3E4;
+      color: #7A4F12;
+    }
+
+    .tag-level {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--forest-tint);
+      border-color: #C4DBD0;
+      color: var(--forest);
+    }
+
+    .tag-phase {
+      font-size: 11.5px;
+      background: var(--slate-tint);
+      border-color: #BDD3DC;
+      color: var(--slate);
+    }
+
+    .card-context {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .card-hint {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--ink-soft);
+      font-style: italic;
+      margin: 0 0 16px;
+      padding: 10px 14px;
+      background: var(--paper);
+      border-left: 3px solid var(--rule-strong);
+    }
+
+    /* ===== FRAME DISPLAY ===== */
+    .frame-box {
+      padding: 18px 20px;
+      background: #FAF8F3;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .frame-box.dimmed .frame-text {
+      opacity: 0.22;
+      filter: blur(2.5px);
+      transition: opacity 0.2s, filter 0.2s;
+      user-select: none;
+    }
+
+    .frame-box.dimmed.peek .frame-text {
+      opacity: 1;
+      filter: none;
+    }
+
+    .frame-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-faint);
+      font-weight: 600;
+    }
+
+    .rep-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    .rep-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--forest);
+      background: transparent;
+    }
+
+    .rep-dot.done { background: var(--forest); }
+
+    .frame-text {
+      font-family: var(--font-serif);
+      font-size: 23.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .slot {
+      color: var(--ink-faint);
+      background: var(--surface-muted);
+      border: 1px dashed var(--rule-strong);
+      padding: 0 6px;
+      border-radius: 3px;
+      font-family: var(--font-ui);
+      font-size: 0.68em;
+      font-weight: 500;
+      vertical-align: 2px;
+      white-space: nowrap;
+    }
+
+    .slot-passed {
+      color: var(--forest);
+      background: var(--forest-tint);
+      border-color: #B4D4C5;
+    }
+
+    /* Live typing overlay feedback */
+    .live-feedback {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.65;
+      padding: 11px 14px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      min-height: 48px;
+      word-wrap: break-word;
+    }
+
+    .skip-banner {
+      font-size: 12.5px;
+      color: var(--forest);
+      background: var(--forest-tint);
+      border: 1px solid #C6DDD2;
+      border-radius: 4px;
+      padding: 6px 11px;
+      margin-bottom: 10px;
+    }
+
+    .ch-ok { color: var(--forest); font-weight: 500; }
+    .ch-err { color: var(--rust); background: var(--rust-tint); text-decoration: underline; }
+    .ch-rem { color: #B4ACA0; }
+
+    /* ===== INPUT AREA ===== */
+    .typing-area {
+      width: 100%;
+      min-height: 88px;
+      padding: 13px 15px;
+      border: 1.5px solid var(--rule-strong);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .typing-area:focus { border-color: var(--forest); }
+
+    .typing-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .helper-hint {
+      font-size: 12.5px;
+      color: var(--ink-faint);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 5px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      background: var(--paper);
+      color: var(--ink-soft);
+    }
+
+    /* ===== EXAMPLE & NOTE BOXES ===== */
+    .example-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #F4F7F5;
+      border: 1px solid #C9DBD2;
+      border-left: 3px solid var(--forest);
+      border-radius: var(--radius);
+    }
+
+    .example-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .example-topic {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .example-text {
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .note-box strong { color: var(--ink); }
+
+    /* ===== DIFF & GRADING ===== */
+    .diff-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+    }
+
+    .diff-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .acc-badge {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .acc-high { background: var(--forest-tint); color: var(--forest); }
+    .acc-mid { background: var(--amber-tint); color: var(--amber); }
+    .acc-low { background: var(--rust-tint); color: var(--rust); }
+
+    .diff-words {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.65;
+    }
+
+    .w-ok { color: var(--forest); }
+    .w-del { color: var(--rust); background: var(--rust-tint); text-decoration: line-through; padding: 0 3px; border-radius: 2px; }
+    .w-ins { color: var(--amber); background: var(--amber-tint); border-bottom: 2px solid var(--amber); padding: 0 3px; border-radius: 2px; }
+
+    .srs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .srs-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 11px 8px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--rule-strong);
+      background: var(--surface);
+      transition: all 0.14s;
+      position: relative;
+    }
+
+    .srs-btn .srs-title { font-size: 13.5px; font-weight: 600; }
+    .srs-btn .srs-sub { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); }
+    .srs-btn .srs-key {
+      position: absolute;
+      top: 5px;
+      left: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+    }
+
+    .srs-btn.again { border-color: #DFB5AE; }
+    .srs-btn.again:hover, .srs-btn.again.recommended { background: var(--rust-tint); border-color: var(--rust); color: var(--rust); }
+    .srs-btn.hard { border-color: #E2C59B; }
+    .srs-btn.hard:hover, .srs-btn.hard.recommended { background: var(--amber-tint); border-color: var(--amber); color: var(--amber); }
+    .srs-btn.good { border-color: #B9D4C8; }
+    .srs-btn.good:hover, .srs-btn.good.recommended { background: var(--forest-tint); border-color: var(--forest); color: var(--forest); }
+    .srs-btn.easy { border-color: #B4CED9; }
+    .srs-btn.easy:hover, .srs-btn.easy.recommended { background: var(--slate-tint); border-color: var(--slate); color: var(--slate); }
+
+    .srs-rec-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* ===== AUDIO POPOVER & MODAL ===== */
+    .popover-wrap { position: relative; }
+
+    .popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 315px;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 16px;
+      z-index: 60;
+      box-shadow: 0 8px 24px rgba(31, 36, 33, 0.12);
+      display: none;
+    }
+
+    .popover.open { display: block; }
+
+    .field { margin-bottom: 12px; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .field input[type="text"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      background: #FFFFFF;
+      font-size: 13.5px;
+    }
+
+    .field-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    /* ===== LIBRARY TAB ===== */
+    .lib-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .lib-search {
+      flex: 1;
+      min-width: 210px;
+      padding: 8px 12px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .lib-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lib-item {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .lib-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .lib-frame {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      margin: 4px 0 6px;
+      color: var(--ink);
+    }
+
+    .lib-example {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      margin: 4px 0 0;
+      padding-left: 10px;
+      border-left: 2px solid #C9DBD2;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 36, 33, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      margin: 0 0 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .hidden { display: none !important; }
+
+    .footer-note {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+    .legend-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 680px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .srs-grid { grid-template-columns: repeat(2, 1fr); }
+      .study-card { padding: 18px 16px; }
+      .frame-text { font-size: 20px; }
+      .typing-area { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">IELTS Writing Frames</span>
+      </div>
+
+      <div class="nav-actions">
+        <div class="tab-group">
+          <button class="tab-btn active" id="tabStudy" onclick="switchTab('study')">Luyện tập</button>
+          <button class="tab-btn" id="tabLibrary" onclick="switchTab('library')">Kho thẻ (<span id="libCount">78</span>)</button>
+        </div>
+
+        <div class="popover-wrap">
+          <button class="btn" id="voiceSettingsBtn" onclick="toggleVoicePopover()">Giọng đọc: HD</button>
+          <div class="popover" id="voicePopover">
+            <div class="field">
+              <label>Nguồn phát âm</label>
+              <select id="audioEngine" onchange="saveVoiceSettings()">
+                <option value="hd">Giọng trực tuyến</option>
+                <option value="local">Giọng thiết bị (Offline)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Giọng chuẩn (Accent)</label>
+              <select id="audioAccent" onchange="saveVoiceSettings()">
+                <option value="en-GB">Anh - Anh (en-GB)</option>
+                <option value="en-US">Anh - Mỹ (en-US)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Giọng thiết bị</label>
+              <select id="localVoiceSelect" onchange="saveVoiceSettings()"></select>
+            </div>
+            <div class="field">
+              <label>Tốc độ đọc: <span id="rateVal" style="font-family: var(--font-mono);">1.0x</span></label>
+              <input type="range" id="audioRate" min="0.75" max="1.25" step="0.05" value="1" style="width:100%;" oninput="updateRateLabel()" onchange="saveVoiceSettings()" />
+            </div>
+            <div class="field field-inline">
+              <span>Tự động đọc khi chuyển câu</span>
+              <input type="checkbox" id="autoSpeakCheck" checked onchange="saveVoiceSettings()" />
+            </div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="testVoice()">Nghe thử</button>
+              <button class="btn btn-sm" onclick="stopSpeech()">Dừng đọc</button>
+              <button class="btn btn-sm" onclick="toggleVoicePopover(false)">Đóng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== STUDY VIEW ==================== -->
+    <section id="studyView">
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-label">Cần ôn hôm nay</div>
+          <div class="stat-val accent" id="statDue">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Đang gõ 3 lần (Cấp 0)</div>
+          <div class="stat-val" id="statNew">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Đã thuộc (Cấp 1–5)</div>
+          <div class="stat-val" id="statLearned">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Phản xạ (Cấp 4–5)</div>
+          <div class="stat-val" id="statMastered">0</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="queueMeta">Hàng chờ: 0 thẻ</span>
+          <span id="sessionMeta">Hoàn thành phiên này: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-row" id="filterRowMain"></div>
+        <div class="filter-row" id="filterRowSub"></div>
+        <div class="mode-row">
+          <div class="mode-toggle">
+            <button class="chip active" id="modeDue" onclick="setStudyMode('due')">Cần ôn hôm nay</button>
+            <button class="chip" id="modeAll" onclick="setStudyMode('all')">Học toàn bộ</button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="skipCard()">Bỏ qua thẻ này</button>
+            <button class="btn btn-danger btn-sm" onclick="resetProgress()">Reset tiến độ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="studyCardContainer"></div>
+    </section>
+
+    <!-- ==================== LIBRARY VIEW ==================== -->
+    <section id="libraryView" class="hidden">
+      <div class="panel">
+        <div class="lib-toolbar">
+          <input type="text" class="lib-search" id="libSearch" placeholder="Tìm theo câu khung, ngữ cảnh, ví dụ hoặc dạng bài..." oninput="renderLibrary()" />
+          <select id="libFilter" class="btn" onchange="renderLibrary()">
+            <option value="ALL">Tất cả</option>
+            <optgroup label="Task 1 (37 thẻ)">
+              <option value="Task 1">Tất cả Task 1</option>
+              <option value="Task 1 - Time">Task 1 - Time (9)</option>
+              <option value="Task 1 - Static">Task 1 - Static (7)</option>
+              <option value="Task 1 - Mixed">Task 1 - Mixed (4)</option>
+              <option value="Task 1 - Map">Task 1 - Map (8)</option>
+              <option value="Task 1 - Process">Task 1 - Process (9)</option>
+            </optgroup>
+            <optgroup label="Task 2 (29 thẻ)">
+              <option value="Task 2">Tất cả Task 2</option>
+              <option value="Task 2 - Opinion">Task 2 - Opinion (6)</option>
+              <option value="Task 2 - Opinion Partly">Task 2 - Opinion Partly (3)</option>
+              <option value="Task 2 - Discussion">Task 2 - Discussion (4)</option>
+              <option value="Task 2 - Adv/Disadv">Task 2 - Adv/Disadv (7)</option>
+              <option value="Task 2 - Causes/Solutions">Task 2 - Causes/Solutions (6)</option>
+              <option value="Task 2 - Two-part">Task 2 - Two-part (3)</option>
+            </optgroup>
+            <optgroup label="Cụm nối (12 thẻ)">
+              <option value="Cụm nối">Cụm nối (12)</option>
+            </optgroup>
+          </select>
+          <button class="btn btn-primary" onclick="openCardModal()">+ Thêm thẻ mới</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; border-top:1px solid var(--rule); padding-top:12px;">
+          <div style="font-size:13px; color:var(--ink-soft);" id="libResultMeta">Hiển thị 78 thẻ</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="exportJSON()">Xuất JSON</button>
+            <button class="btn btn-sm" onclick="triggerImport('merge')">Nhập JSON (Gộp thêm)</button>
+            <button class="btn btn-sm" onclick="triggerImport('replace')">Nhập JSON (Ghi đè)</button>
+            <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="handleImportFile(event)" />
+          </div>
+        </div>
+      </div>
+      <div class="lib-list" id="libList"></div>
+    </section>
+
+    <div class="footer-note">
+      <span><span class="kbd">Ctrl/Cmd + Enter</span> kiểm tra</span>
+      <span><span class="kbd">Space</span> lật thẻ</span>
+      <span><span class="kbd">1</span>–<span class="kbd">4</span> đánh giá</span>
+      <span><span class="kbd">Alt + S</span> nghe lại</span>
+    </div>
+  </main>
+
+  <!-- ==================== CARD EDITOR MODAL ==================== -->
+  <div class="modal-backdrop" id="cardModalBackdrop">
+    <div class="modal">
+      <h2 class="modal-title" id="modalTitle">Thêm thẻ câu khung mới</h2>
+      <input type="hidden" id="editCardId" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="field">
+          <label>Nhóm lớn</label>
+          <select id="fCategory">
+            <option value="Task 1">Task 1</option>
+            <option value="Task 2">Task 2</option>
+            <option value="Cụm nối">Cụm nối</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Dạng bài chi tiết (Tag)</label>
+          <input type="text" id="fSubtag" placeholder="vd: Task 1 - Mixed, Task 2 - Opinion" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Ngữ cảnh sử dụng</label>
+        <input type="text" id="fContext" placeholder="vd: Body 1 — So sánh tỷ lệ cao nhất" />
+      </div>
+      <div class="field">
+        <label>Gợi ý ngắn ở mặt trước (khi kiểm tra thuộc)</label>
+        <input type="text" id="fHint" placeholder="vd: In terms of..., ... ranked first at..." />
+      </div>
+      <div class="field">
+        <label>Câu khung tiếng Anh (đặt phần thay thế trong ngoặc [...])</label>
+        <textarea id="fFrame" rows="3" placeholder="The given line graph illustrates changes in [đối tượng]..."></textarea>
+      </div>
+      <div class="field">
+        <label>Lưu ý sử dụng / Tránh lặp ý</label>
+        <textarea id="fNote" rows="2"></textarea>
+      </div>
+      <div class="field">
+        <label>Chủ đề ví dụ áp dụng</label>
+        <input type="text" id="fExTopic" placeholder="vd: UK River Water Quality (1990–2002)" />
+      </div>
+      <div class="field">
+        <label>Câu ví dụ áp dụng</label>
+        <textarea id="fExample" rows="3" placeholder="Câu tiếng Anh hoàn chỉnh đã điền số liệu/ý tưởng thật..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeCardModal()">Hủy</button>
+        <button class="btn btn-primary" onclick="saveCardModal()">Lưu thẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==================== DEFAULT 78 CARDS DATA (SORTED BY SECTION) ====================
+    const DEFAULT_CARDS = [
+  {
+    "id": "t1-time-01",
+    "category": "Task 1",
+    "subtag": "Task 1 - Time",
+    "context": "Introduction — Biểu đồ biến thiên theo thời gian (Line / Bar / Table)",
+    "hint": "The given line graph illustrates changes in ... across ... from ... to ...",
+    "frame": "The given line graph illustrates changes in [đối tượng] across [nhóm/quốc gia] from [năm đầu] to [năm cuối].",
+    "note": "Thay 'line graph' bằng 'bar chart' hoặc 'table' tùy đề; nhớ paraphrase đối tượng đo lường (the percentage of → the proportion of).",
+    "exampleTopic": "UK River Water Quality (1990–2002)",
+    "example": "The given line graph illustrates changes in the proportion of river water rated as good chemical quality across four UK regions from 1990 to 2002."
+  },
+  {
+    "id": "t1-time-02",
+    "category": "Task 1",
+    "subtag": "Task 1 - Time",
+    "context": "Overview — Nêu xu hướng tăng/giảm đối lập và đối tượng dẫn đầu",
+    "hint": "Overall, while ... experienced an upward trend ..., the opposite was true for ... In addition, ...",
+    "frame": "Overall, while [nhóm tăng] experienced an upward trend over the period, the opposite was true for [nhóm giảm]. In addition, [đối tượng cao nhất] remained the leading category throughout most of the timeframe.",
+    "note": "Tuyệt đối không đưa số liệu cụ thể vào đoạn Overview. Chỉ chốt hướng đi tổng thể và đối tượng nổi bật nhất.",
+    "exampleTopic": "Australian School Leavers (1980–2000)",
+    "example": "Overall, while direct employment experienced an upward trend over the period, the opposite was true for further education. In addition, employment remained the leading category throughout most of the timeframe."
+  },
+  {
+    "id": "t1-time-03",
+    "category": "Task 1",
+    "subtag": "Task 1 - Time",
+    "context": "Body 1 mở ý — Mô tả mốc đầu và đà tăng ổn định của đối tượng chính",
+    "hint": "Looking at ... in detail, the figure for ... stood at ... in ..., before climbing steadily to ...",
+    "frame": "Looking at [nhóm 1] in detail, the figure for [A] stood at [số liệu] in [năm đầu], before climbing steadily to [số liệu] in [năm].",
+    "note": "Cấu trúc 'before + V-ing' giúp gộp 2 mốc thời gian vào một câu phức mạch lạc mà không bị lặp chủ ngữ.",
+    "exampleTopic": "Australian Students Studying Overseas (2004–2006)",
+    "example": "Looking at English-speaking destinations in detail, the figure for the USA stood at 2,500 students in 2004, before climbing steadily to 2,800 in 2006."
+  },
+  {
+    "id": "t1-time-04",
+    "category": "Task 1",
+    "subtag": "Task 1 - Time",
+    "context": "Body 1 nối ý — Mô tả đối tượng thứ hai có xu hướng tăng tương đồng",
+    "hint": "A similar pattern was observed in ..., which rose from ... to ... over the same period.",
+    "frame": "A similar pattern was observed in [B], which rose from [X] to [Y] over the same period.",
+    "note": "Dùng mệnh đề quan hệ không xác định ', which rose...' để ghép số liệu gọn gàng, tránh lặp lại cấu trúc của câu trước.",
+    "exampleTopic": "Wind Energy Generation (1985–2000)",
+    "example": "A similar pattern was observed in Germany, which rose from approximately 400 MW to nearly 900 MW over the same period."
+  },
+  {
+    "id": "t1-time-05",
+    "category": "Task 1",
+    "subtag": "Task 1 - Time",
+    "context": "Body 2 tương phản — Chuyển sang nhóm giảm mạnh",
+    "hint": "Turning to ..., ... showed a contrasting trend, declining sharply from ... to ...",
+    "frame": "Turning to [nhóm 2], [C] showed a contrasting trend, declining sharply from [X] to [Y].",
+    "note": "Dùng phân từ hiện tại ', declining sharply...' để mô tả chi tiết mức giảm ngay sau vế khái quát.",
+    "exampleTopic": "Car-free Households in Europe (1971–2001)",
+    "example": "Turning to car-free households, this group showed a contrasting trend, declining sharply from 42% in 1971 to 25% in 2001."
+  },
+  {
+    "id": "t1-time-06",
+    "category": "Task 1",
+    "subtag": "Task 1 - Time",
+    "context": "Body 2 chốt mốc cuối — So sánh chênh lệch gấp lần ở năm cuối",
+    "hint": "By ..., the figure for ... had reached a peak of ..., which was roughly ... as high as that of ...",
+    "frame": "By [năm cuối], the figure for [A] had reached a peak of [X], which was roughly [twice/three times] as high as that of [C].",
+    "note": "Lưu ý tránh lặp ý: nếu A đã nói hết đường đi ở Body 1 thì chỉ dùng câu này để đối chiếu độ chênh lệch ở mốc cuối, không nhắc lại hành trình cũ. 'By + năm quá khứ' đi với Quá khứ hoàn thành (had reached).",
+    "exampleTopic": "Wind Energy in Four Countries (1985–2000)",
+    "example": "By 2000, the figure for Denmark had reached a peak of 1,600 MW, which was roughly twice as high as that of Germany."
+  },
+  {
+    "id": "pdf-t1-time-01",
+    "category": "Task 1",
+    "subtag": "Task 1 - Time",
+    "context": "Body 2 — Mô tả số liệu dao động và dự báo tương lai (Projected)",
+    "hint": "Meanwhile, ... fluctuated around ... and is projected to reach ... by ...",
+    "frame": "Meanwhile, [D] fluctuated around [Z] and is projected to reach [số liệu] by [năm tương lai].",
+    "note": "Rất quan trọng với biểu đồ có năm tương lai (2030/2040/2050): không dùng 'will' lặp đi lặp lại mà đổi bằng 'is projected / forecast / anticipated to'.",
+    "exampleTopic": "Southern Pacific Population Projections (1950–2040)",
+    "example": "Meanwhile, the rural population fluctuated around 9 million and is projected to reach roughly 10 million by 2040."
+  },
+  {
+    "id": "pdf-t1-time-02",
+    "category": "Task 1",
+    "subtag": "Task 1 - Time",
+    "context": "Mẫu câu biến thiên số 2 — Cấu trúc There was + a/an + Adj + N",
+    "hint": "There was a sharp rise of ... in ... between ... and ...",
+    "frame": "There was a sharp rise of [mức tăng] in [đối tượng] between [năm 1] and [năm 2].",
+    "note": "Chú ý giới từ: dùng 'of + mức chênh lệch' (vd: a rise of 25 percentage points) và 'in + đối tượng'.",
+    "exampleTopic": "UK University Choice Factors (1987–2007)",
+    "example": "There was a sharp rise of 17 percentage points in proximity to parents between 1987 and 2007."
+  },
+  {
+    "id": "pdf-t1-time-03",
+    "category": "Task 1",
+    "subtag": "Task 1 - Time",
+    "context": "Mẫu câu biến thiên số 5 — Cấu trúc nâng cao With + N + V-ing",
+    "hint": "... surged over the period, with ... rising ...",
+    "frame": "[Đối tượng 1] surged over the period, with [đối tượng 2] rising [twofold/threefold].",
+    "note": "Cấu trúc 'with + danh từ + V-ing' giúp ghép thêm số liệu bổ trợ tinh tế, ăn điểm Grammatical Range Band 7.5.",
+    "exampleTopic": "Southern Pacific Urbanization (1950–2040)",
+    "example": "Total population surged over the period, with urban residents rising more than sixfold by 2040."
+  },
+  {
+    "id": "t1-stat-01",
+    "category": "Task 1",
+    "subtag": "Task 1 - Static",
+    "context": "Introduction — Biểu đồ tĩnh (1 mốc thời gian)",
+    "hint": "The bar chart compares ... across ... different categories in ...",
+    "frame": "The bar chart compares [đối tượng] across [số lượng] different categories in [năm/địa điểm].",
+    "note": "Với biểu đồ tĩnh không có trục thời gian, động từ 'compares' chính xác hơn 'illustrates changes in'.",
+    "exampleTopic": "Household Expenditures in Four Countries (2009)",
+    "example": "The bar chart compares the share of household expenditures across five different categories in four countries in 2009."
+  },
+  {
+    "id": "t1-stat-02",
+    "category": "Task 1",
+    "subtag": "Task 1 - Static",
+    "context": "Overview — Chỉ ra tỷ trọng lớn nhất, thấp nhất và khoảng cách rõ rệt",
+    "hint": "Overall, ... accounted for the largest share of ..., whereas ... recorded the lowest figures. Notably, ...",
+    "frame": "Overall, [A] accounted for the largest share of [đối tượng], whereas [B] recorded the lowest figures. Notably, there was a pronounced gap between [nhóm cao] and [nhóm thấp].",
+    "note": "Nếu đơn vị không phải phần trăm (%), thay 'accounted for the largest share' bằng 'recorded the highest figure'.",
+    "exampleTopic": "Global Residential Water Consumption",
+    "example": "Overall, gardening accounted for the largest share of household water use, whereas kitchen activities recorded the lowest figures. Notably, there was a pronounced gap between outdoor watering and indoor cleaning."
+  },
+  {
+    "id": "t1-stat-03",
+    "category": "Task 1",
+    "subtag": "Task 1 - Static",
+    "context": "Body 1 — Nhóm dẫn đầu bảng xếp hạng",
+    "hint": "With regard to the highest-ranking categories, ... led by a wide margin at ..., followed closely by ...",
+    "frame": "With regard to the highest-ranking categories, [A] led by a wide margin at [số liệu], followed closely by [B] at [số liệu].",
+    "note": "Chú ý logic: nếu A bỏ xa B rất nhiều thì bỏ từ 'closely' (chỉ dùng 'followed by B'); chỉ dùng 'followed closely by' khi A và B sát nút nhau.",
+    "exampleTopic": "World Top Dairy Producers (2012)",
+    "example": "With regard to the highest-ranking categories in milk production, the European Union led by a wide margin at 142,970 metric tons, followed closely by India at 127,000 metric tons."
+  },
+  {
+    "id": "t1-stat-04",
+    "category": "Task 1",
+    "subtag": "Task 1 - Static",
+    "context": "Body 2 — Nhóm số liệu thấp và mục nhỏ không đáng kể",
+    "hint": "In contrast, significantly lower figures were recorded for ... and ..., at ... and ... respectively. Meanwhile, ...",
+    "frame": "In contrast, significantly lower figures were recorded for [C] and [D], at [X] and [Y] respectively. Meanwhile, [E] made up a negligible proportion of just [Z].",
+    "note": "Dùng 'respectively' để ghép 2 hạng mục trong cùng một câu, tránh viết lắt nhắt.",
+    "exampleTopic": "Global Water Consumption by Sector",
+    "example": "In contrast, significantly lower figures were recorded for industrial and business sectors, at 11% and 10% respectively. Meanwhile, other unspecified uses made up a negligible proportion of just 3%."
+  },
+  {
+    "id": "pdf-t1-stat-01",
+    "category": "Task 1",
+    "subtag": "Task 1 - Static",
+    "context": "Body 1 — Nhóm cao nhất kèm so sánh gấp lần (Multiples)",
+    "hint": "In terms of the highest figures, ... ranked first at ..., which was roughly twice as high as that of ...",
+    "frame": "In terms of the highest figures, [A] ranked first at [số liệu], which was roughly twice as high as that of [B].",
+    "note": "Nhớ dùng 'that of [B]' để thay cho danh từ số ít ('the figure for B'), tránh lỗi so sánh khập khiễng giữa con số và quốc gia.",
+    "exampleTopic": "Potato Consumption in Five Regions (2006)",
+    "example": "In terms of the highest figures, Europe ranked first at 96.1 kg per person, which was roughly twice as high as that of North America."
+  },
+  {
+    "id": "pdf-t1-stat-02",
+    "category": "Task 1",
+    "subtag": "Task 1 - Static",
+    "context": "Body 2 — Đảo ngữ nhấn mạnh hạng mục đứng cuối bảng",
+    "hint": "At the bottom of the list stood ..., accounting for merely ...",
+    "frame": "At the bottom of the list stood [F], accounting for merely [Z].",
+    "note": "Đảo trạng ngữ nơi chốn 'At the bottom of the list stood + S' tạo điểm nhấn ngữ pháp tự nhiên cho dạng Static.",
+    "exampleTopic": "Global Dairy Cheese Producers (2012)",
+    "example": "At the bottom of the list stood Brazil, accounting for merely 700 metric tons of cheese output."
+  },
+  {
+    "id": "pdf-t1-stat-03",
+    "category": "Task 1",
+    "subtag": "Task 1 - Static",
+    "context": "Nêu ngoại lệ nổi bật — With the notable exception of",
+    "hint": "... showed similar levels, with the notable exception of ..., which stood at merely ...",
+    "frame": "[Nhóm chính] showed similar levels, with the notable exception of [Z], which stood at merely [số liệu].",
+    "note": "Cực kỳ hiệu quả để gộp 4–5 hạng mục giống nhau rồi tách riêng 1 ngoại lệ duy nhất mà không phải liệt kê dài dòng.",
+    "exampleTopic": "Leisure Centre Monthly Bookings (2018–2022)",
+    "example": "Almost all activity groups showed clear growth, with the notable exception of language classes, which stood at merely five monthly bookings in 2022."
+  },
+  {
+    "id": "pdf-t1-mix-01",
+    "category": "Task 1",
+    "subtag": "Task 1 - Mixed",
+    "context": "Introduction — Mở bài cho dạng 2 biểu đồ kết hợp",
+    "hint": "The ... illustrates ..., while the ... provides information on ...",
+    "frame": "The [pie chart/table] illustrates [nội dung biểu đồ 1], while the [bar chart/line graph] provides information on [nội dung biểu đồ 2].",
+    "note": "Luôn giới thiệu tách bạch từng biểu đồ trong cùng 1 câu phức bằng 'while' hoặc 'whereas'.",
+    "exampleTopic": "Leisure Centre Bookings & Time Slots (2018–2022)",
+    "example": "The bar chart illustrates monthly leisure centre bookings across seven activity groups in 2018 and 2022, while the pie chart provides information on the distribution of bookings by time of day in 2022."
+  },
+  {
+    "id": "pdf-t1-mix-02",
+    "category": "Task 1",
+    "subtag": "Task 1 - Mixed",
+    "context": "Overview — Tóm tắt điểm nổi bật của từng biểu đồ",
+    "hint": "Overall, it is clear from the first chart that ...; meanwhile, the second chart shows that ...",
+    "frame": "Overall, it is clear from the first chart that [đặc điểm chính 1]; meanwhile, the second chart shows that [đặc điểm chính 2].",
+    "note": "Mỗi biểu đồ bắt buộc phải có ít nhất 1 ý khái quát trong Overview; dùng dấu chấm phẩy trước 'meanwhile,' để câu chuẩn ngữ pháp.",
+    "exampleTopic": "Global & Residential Water Use",
+    "example": "Overall, it is clear from the first chart that residential users dominate global water consumption; meanwhile, the second chart shows that gardening and bathrooms account for the largest shares inside the home."
+  },
+  {
+    "id": "pdf-t1-mix-03",
+    "category": "Task 1",
+    "subtag": "Task 1 - Mixed",
+    "context": "Body 1 — Phân tích trọn vẹn biểu đồ 1",
+    "hint": "According to the ..., ..., followed by ... Conversely, ... represented the smallest proportion at ...",
+    "frame": "According to the [biểu đồ 1], [số liệu dẫn đầu], followed by [số liệu thứ hai]. Conversely, [mục thấp nhất] represented the smallest proportion at [số liệu].",
+    "note": "Chiến lược an toàn nhất cho Mixed Charts là dành trọn Body 1 cho Biểu đồ 1 và trọn Body 2 cho Biểu đồ 2.",
+    "exampleTopic": "Global Water Consumption Pie Chart",
+    "example": "According to the pie chart, residential demand dominates global water use at 70%, followed by industry and business at 11% and 10%. Conversely, unspecified categories represented the smallest proportion at just 3%."
+  },
+  {
+    "id": "pdf-t1-mix-04",
+    "category": "Task 1",
+    "subtag": "Task 1 - Mixed",
+    "context": "Body 2 — Phân tích biểu đồ 2 và chốt mối liên hệ",
+    "hint": "Turning to the ..., ..., compared to ... Taken together, these figures highlight a clear relationship between ...",
+    "frame": "Turning to the [biểu đồ 2], [chi tiết 1], compared to [chi tiết 2]. Taken together, these figures highlight a clear relationship between [biểu đồ 1] and [biểu đồ 2].",
+    "note": "Câu chốt 'Taken together, ...' chỉ nên dùng khi 2 biểu đồ thực sự có liên hệ nhân quả/bổ trợ; nếu độc lập thì bỏ câu cuối để tránh gượng ép.",
+    "exampleTopic": "Broadband Connections & Growth Rate (2001–2002)",
+    "example": "Turning to the table, Britain achieved the steepest growth at 230%, compared to just 20% in South Korea. Taken together, these figures highlight a clear relationship between low initial penetration and faster percentage growth."
+  },
+  {
+    "id": "t1-map-01",
+    "category": "Task 1",
+    "subtag": "Task 1 - Map",
+    "context": "Introduction — Bản đồ so sánh quá khứ – quá khứ / hiện tại",
+    "hint": "The two maps illustrate how ... changed between ... and ...",
+    "frame": "The two maps illustrate how [tên địa điểm] changed between [năm 1] and [năm 2].",
+    "note": "Nếu bản đồ thứ hai là hiện tại (Now/Present), đổi 'changed between... and...' thành 'has changed since [năm 1]'.",
+    "exampleTopic": "Shalton Village (1910–2010)",
+    "example": "The two maps illustrate how Shalton village changed between 1910 and 2010."
+  },
+  {
+    "id": "pdf-t1-map-01",
+    "category": "Task 1",
+    "subtag": "Task 1 - Map",
+    "context": "Introduction — Bản đồ quy hoạch tương lai (Present – Future)",
+    "hint": "The two maps illustrate how ... is planned to be redeveloped in the future.",
+    "frame": "The two maps illustrate how [tên địa điểm] is planned to be redeveloped in the future.",
+    "note": "Với bản đồ tương lai, trong Body nhớ dùng đa dạng cấu trúc dự kiến: 'will be built / is scheduled to be erected / is slated to replace'.",
+    "exampleTopic": "Biomedical Campus Future Plan",
+    "example": "The two maps illustrate how a university biomedical campus is planned to be redeveloped in the future."
+  },
+  {
+    "id": "t1-map-02",
+    "category": "Task 1",
+    "subtag": "Task 1 - Map",
+    "context": "Overview — Nêu bản chất chuyển đổi khu vực và 2 thay đổi nổi bật",
+    "hint": "Overall, ... underwent a major transformation, shifting from a predominantly ... area into a more ... hub...",
+    "frame": "Overall, [địa điểm] underwent a major transformation, shifting from a predominantly [rural/residential/industrial] area into a more [commercial/modern/tourist-oriented] hub. The most noticeable changes include the expansion of [A] and the replacement of [B] with [C].",
+    "note": "Khung Overview ăn điểm cao vì khái quát hóa được bản chất biến đổi không gian thay vì liệt kê rời rạc từng công trình.",
+    "exampleTopic": "Farmland Redevelopment (2019–2023)",
+    "example": "Overall, the farmland site underwent a major transformation, shifting from a predominantly rural area into a more tourist-oriented hub. The most noticeable changes include the expansion of sports facilities and the replacement of the old factory with a swimming pool."
+  },
+  {
+    "id": "t1-map-03",
+    "category": "Task 1",
+    "subtag": "Task 1 - Map",
+    "context": "Body — Công trình giữ nguyên vị trí không đổi",
+    "hint": "In the ..., ... remained unchanged over the period.",
+    "frame": "In the [north/south/center], [A] remained unchanged over the period.",
+    "note": "Phân biệt giới từ: 'in the north of X' là nằm bên trong phía bắc của khu vực X; 'to the north of X' là nằm bên ngoài phía bắc của X.",
+    "exampleTopic": "Public Library Ground Floor (2001–2009)",
+    "example": "In the center, the reading tables remained unchanged over the period."
+  },
+  {
+    "id": "t1-map-04",
+    "category": "Task 1",
+    "subtag": "Task 1 - Map",
+    "context": "Body — Phá bỏ công trình cũ để nhường chỗ cho công trình mới",
+    "hint": "To the ... of ..., ... was demolished to make way for ...",
+    "frame": "To the [east/west] of [A], [B] was demolished to make way for [C].",
+    "note": "Dùng 'demolished' cho nhà cửa/công trình; nếu là cây cối hoặc đất trống hãy đổi thành 'cleared' hoặc 'cut down'.",
+    "exampleTopic": "Shalton Village (1910–2010)",
+    "example": "To the west of London Road, the Large House was demolished to make way for a cluster of modern residential houses."
+  },
+  {
+    "id": "t1-map-05",
+    "category": "Task 1",
+    "subtag": "Task 1 - Map",
+    "context": "Body — Công trình bị di dời vị trí và mở rộng quy mô",
+    "hint": "..., which used to be located in ..., was relocated to ... and expanded significantly.",
+    "frame": "[D], which used to be located in [vị trí cũ], was relocated to [vị trí mới] and expanded significantly.",
+    "note": "Mệnh đề quan hệ 'which used to be located in...' tạo ngữ pháp phức tự nhiên cho dạng Map.",
+    "exampleTopic": "Australian Zoo Redevelopment (1960–Now)",
+    "example": "The seal show, which used to be located in the northeastern corner, was relocated to the central zone and expanded significantly."
+  },
+  {
+    "id": "pdf-t1-map-02",
+    "category": "Task 1",
+    "subtag": "Task 1 - Map",
+    "context": "Body 1 — Mô tả công trình liền kề được chuyển đổi công năng",
+    "hint": "Adjacent to this, ... was converted into ...",
+    "frame": "Adjacent to this, [X] was converted into [Y].",
+    "note": "Dùng 'converted into' khi công trình giữ lại khung/vị trí cũ nhưng đổi mục đích sử dụng (khác với 'demolished' là đập bỏ hoàn toàn).",
+    "exampleTopic": "Student Common Room Layout",
+    "example": "Adjacent to this, the eastern seating corner was converted into a relaxation zone equipped with armchairs and a television."
+  },
+  {
+    "id": "pdf-t1-map-03",
+    "category": "Task 1",
+    "subtag": "Task 1 - Map",
+    "context": "Body 2 — Công trình xây mới dọc tuyến đường & hạng mục còn nguyên vẹn",
+    "hint": "In the ... section, a new ... was erected along ... By contrast, ... remained completely intact over the period.",
+    "frame": "In the [southern/eastern] section, a new [Z] was erected along [tên đường]. By contrast, [địa điểm cũ] remained completely intact over the period.",
+    "note": "'remained completely intact' là cụm từ vựng Band 7.5 rất sắc nét để thay cho 'stayed the same'.",
+    "exampleTopic": "Willington Town Development (1780–2000)",
+    "example": "In the southern section, a new row of shops was erected along the riverbank. By contrast, the river channel itself remained completely intact over the period."
+  },
+  {
+    "id": "t1-proc-01",
+    "category": "Task 1",
+    "subtag": "Task 1 - Process",
+    "context": "Introduction — Quy trình sản xuất hoặc vòng đời tự nhiên",
+    "hint": "The diagram illustrates the stages involved in ...",
+    "frame": "The diagram illustrates the stages involved in [the production of X / how X is manufactured / the natural life cycle of X].",
+    "note": "Process nhân tạo thường dùng bị động hiện tại đơn (is/are + V3); vòng đời tự nhiên thường dùng chủ động hiện tại đơn.",
+    "exampleTopic": "Manufacturing Ceramic Pots",
+    "example": "The diagram illustrates the stages involved in the production of ceramic pots."
+  },
+  {
+    "id": "t1-proc-02",
+    "category": "Task 1",
+    "subtag": "Task 1 - Process",
+    "context": "Overview — Đếm tổng số bước, nêu điểm bắt đầu và kết thúc",
+    "hint": "Overall, the process consists of ... main stages, beginning with ... and culminating in ...",
+    "frame": "Overall, the process consists of [số] main stages, beginning with [bước đầu] and culminating in [bước cuối].",
+    "note": "Sau 'beginning with' và 'culminating in' phải dùng cụm danh từ hoặc V-ing (không dùng mệnh đề S+V).",
+    "exampleTopic": "Industrial Metal Wire Production",
+    "example": "Overall, the process consists of nine main stages, beginning with the mixing of raw materials and culminating in the cooling of finished wire."
+  },
+  {
+    "id": "pdf-t1-proc-01",
+    "category": "Task 1",
+    "subtag": "Task 1 - Process",
+    "context": "Overview nâng cao — Nêu rõ tính chất tuyến tính/chu trình",
+    "hint": "Overall, the ... process comprises ... main stages, commencing with ... and culminating in ...",
+    "frame": "Overall, the [linear/cyclic] process comprises [số] main stages, commencing with [bước đầu] and culminating in [bước cuối].",
+    "note": "Phiên bản từ vựng Band 7.5 của Overview Process: 'comprises' (không có 'of' phía sau!) và cặp 'commencing with ... culminating in'.",
+    "exampleTopic": "Solar-Powered Drinking Water System",
+    "example": "Overall, the linear process comprises six main stages, commencing with solar energy absorption and culminating in the collection of filtered drinking water."
+  },
+  {
+    "id": "t1-proc-03",
+    "category": "Task 1",
+    "subtag": "Task 1 - Process",
+    "context": "Body 1 — Mô tả giai đoạn khởi đầu (thu gom và vận chuyển)",
+    "hint": "At the initial stage, ... is collected and then transported to ...",
+    "frame": "At the initial stage, [nguyên liệu] is collected and then transported to [nơi xử lý].",
+    "note": "Nếu nguyên liệu là nông sản có thể thay 'collected' bằng 'harvested'; nếu là khoáng sản/đất sét dùng 'dug out' hoặc 'mined'.",
+    "exampleTopic": "Manufacturing Ceramic Pots",
+    "example": "At the initial stage, raw clay is collected and then transported to a processing factory by truck."
+  },
+  {
+    "id": "t1-proc-04",
+    "category": "Task 1",
+    "subtag": "Task 1 - Process",
+    "context": "Body 1 — Mô tả công đoạn đi qua máy móc kèm mục đích",
+    "hint": "Following this, ... is passed through ... in order to ...",
+    "frame": "Following this, [A] is passed through [máy móc] in order to [mục đích].",
+    "note": "Thay 'is passed through [máy móc]' bằng 'undergoes [quá trình]' khi bước đó là quá trình hóa học/nhiệt (vd: undergoes filtration).",
+    "exampleTopic": "How Metal Wire Is Made",
+    "example": "Following this, the solid metal bars are passed through pressing rollers in order to stretch and thin them into long strands."
+  },
+  {
+    "id": "pdf-t1-proc-02",
+    "category": "Task 1",
+    "subtag": "Task 1 - Process",
+    "context": "Body 1 — Ghép chuỗi 3 công đoạn liên tiếp trong 1 câu phức",
+    "hint": "Subsequently, it undergoes ... before being transferred to ..., where ... takes place.",
+    "frame": "Subsequently, it undergoes [bước 2] before being transferred to [bộ phận tiếp theo], where [bước 3] takes place.",
+    "note": "Cấu trúc 'before being + V3, where...' giúp bài Process ngắn gọn, mượt mà mà vẫn đủ chi tiết từng máy móc.",
+    "exampleTopic": "Producing Electricity from Coal",
+    "example": "Subsequently, the crushed coal undergoes high-temperature combustion before being transferred to a cooling tower, where excess heat is released."
+  },
+  {
+    "id": "t1-proc-05",
+    "category": "Task 1",
+    "subtag": "Task 1 - Process",
+    "context": "Body 2 — Chuyển tiếp giữa hai giai đoạn liên tiếp",
+    "hint": "Once ... is completed, the resulting ... is transferred to ...",
+    "frame": "Once [bước trước] is completed, the resulting [sản phẩm trung gian] is transferred to [bước tiếp theo].",
+    "note": "'Once + mệnh đề hiện tại đơn' diễn đạt ý 'ngay sau khi xong bước A thì sang bước B', giúp bài Process tránh lặp 'Then..., Next...'.",
+    "exampleTopic": "Producing Electricity from Coal",
+    "example": "Once the cooling phase is completed, the resulting gas is transferred to a cleaning facility to remove impurities."
+  },
+  {
+    "id": "t1-proc-06",
+    "category": "Task 1",
+    "subtag": "Task 1 - Process",
+    "context": "Body 2 — Công đoạn cuối (đóng gói & phân phối)",
+    "hint": "Finally, the finished ... is packaged and distributed to ...",
+    "frame": "Finally, the finished [sản phẩm] is packaged and distributed to [nơi tiêu thụ].",
+    "note": "Nếu là chu trình tự nhiên khép kín, thay vế cuối bằng 'and the natural cycle repeats itself'.",
+    "exampleTopic": "Producing Smoked Fish",
+    "example": "Finally, the finished smoked fish is packaged and distributed to local retail shops for sale."
+  },
+  {
+    "id": "pdf-t1-proc-03",
+    "category": "Task 1",
+    "subtag": "Task 1 - Process",
+    "context": "Body 2 — Khép lại công đoạn làm nguội và đóng gói",
+    "hint": "In the final stage, ... is cooled and packaged for distribution.",
+    "frame": "In the final stage, [sản phẩm cuối] is cooled and packaged for distribution.",
+    "note": "Thay 'cooled and packaged' linh hoạt theo đúng hình vẽ (vd: 'fired and glazed', 'canned and shipped').",
+    "exampleTopic": "Industrial Metal Wire Production",
+    "example": "In the final stage, the cast metal wire is cooled and packaged for distribution."
+  },
+  {
+    "id": "t2-op-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Opinion",
+    "context": "Introduction — Đồng ý hoặc phản đối hoàn toàn (100%)",
+    "hint": "It is often argued that ... I completely ... with this view because ... and ...",
+    "frame": "It is often argued that [paraphrase quan điểm đề bài]. I completely [agree/disagree] with this view because [lý do chính 1] and [lý do chính 2].",
+    "note": "Nêu rõ cả 2 lý do chính ngay trong câu Thesis để đảm bảo tiêu chí Task Response (lập trường rõ ràng xuyên suốt).",
+    "exampleTopic": "Large Public Parks and Squares in Cities",
+    "example": "It is often argued that cities should allocate prime land to large public parks and squares. I completely agree with this view because open green spaces enhance residents' health and foster genuine social cohesion."
+  },
+  {
+    "id": "pdf-t2-op-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Opinion",
+    "context": "Introduction — Thesis nhượng bộ + đồng ý/phản đối phần lớn kèm 2 lý do",
+    "hint": "While I acknowledge that ..., I largely ... because ... and ...",
+    "frame": "While I acknowledge that [mặt nhượng bộ], I largely [agree/disagree] because [lý do 1] and [lý do 2].",
+    "note": "Công thức mở bài Band 7.5 cực an toàn: thừa nhận góc nhìn đối lập để bài sâu sắc nhưng vẫn chốt lập trường nghiêng hẳn về 1 phía.",
+    "exampleTopic": "Juvenile Offenders & Adult Punishments",
+    "example": "While I acknowledge that grave offences require firm accountability, I largely disagree with adult sentencing for minors because adolescent brains are still developing and rehabilitation prevents reoffending."
+  },
+  {
+    "id": "t2-op-02",
+    "category": "Task 2",
+    "subtag": "Task 2 - Opinion",
+    "context": "Body 1 — Khung triển khai trọn đoạn PEEL (Luận điểm 1)",
+    "hint": "The primary reason why I ... is that ... This is largely because ... For example, ... As a result, ...",
+    "frame": "The primary reason why I [support/oppose] [chủ đề] is that [luận điểm 1]. This is largely because [giải thích cơ chế]. For example, [ví dụ cụ thể]. As a result, [kết quả].",
+    "note": "Đảm bảo ví dụ cụ thể gắn trực tiếp với câu giải thích cơ chế, tránh ví dụ chung chung kiểu 'Many people nowadays...'.",
+    "exampleTopic": "Public Parks and Squares in Cities",
+    "example": "The primary reason why I support expanding urban parks is that they significantly improve physical and mental well-being. This is largely because regular exposure to greenery lowers stress hormones and encourages free daily exercise. For example, city residents who jog or walk in neighbourhood parks face lower risks of obesity and burnout. As a result, public healthcare expenditure can be noticeably reduced."
+  },
+  {
+    "id": "t2-op-03",
+    "category": "Task 2",
+    "subtag": "Task 2 - Opinion",
+    "context": "Body 2 — Luận điểm 2 kèm lập luận phản chứng (Without/With)",
+    "hint": "Another compelling argument is that ... Specifically, ... Without this approach, ...",
+    "frame": "Another compelling argument is that [luận điểm 2]. Specifically, [giải thích sâu hơn]. Without this approach, [hệ quả].",
+    "note": "Câu giả định phản chứng 'Without this approach, ...' giúp đẩy sâu phân tích thay vì chỉ lặp lại ý của câu Topic sentence.",
+    "exampleTopic": "Social Skills vs. Academic Qualifications",
+    "example": "Another compelling argument is that interpersonal abilities largely determine career progression once employees enter the workplace. Specifically, modern companies rely on cross-functional teamwork, client negotiation, and tactful conflict resolution. Without this approach, even highly qualified specialists may struggle to earn colleagues' trust or advance into leadership."
+  },
+  {
+    "id": "t2-op-04",
+    "category": "Task 2",
+    "subtag": "Task 2 - Opinion",
+    "context": "Conclusion — Khẳng định lại lập trường và tóm tắt 2 ý chính",
+    "hint": "In conclusion, I strongly believe that ..., given its clear impact on ... and ...",
+    "frame": "In conclusion, I strongly believe that [khẳng định lại lập trường], given its clear impact on [tóm tắt ý 1] and [tóm tắt ý 2].",
+    "note": "Không đưa thêm ý mới trong kết bài; chỉ paraphrase lại lập trường và 2 trụ cột đã chứng minh ở Body 1 và Body 2.",
+    "exampleTopic": "Public Parks and Squares in Cities",
+    "example": "In conclusion, I strongly believe that municipal authorities must invest in large outdoor spaces, given their clear impact on public health and community cohesion."
+  },
+  {
+    "id": "pdf-t2-op-02",
+    "category": "Task 2",
+    "subtag": "Task 2 - Opinion",
+    "context": "Conclusion — Khẳng định lại lập trường kèm câu nhượng bộ",
+    "hint": "In conclusion, although ..., I maintain that ... due to ... and ...",
+    "frame": "In conclusion, although [mặt nhượng bộ], I maintain that [khẳng định lại quan điểm] due to [lý do 1] and [lý do 2].",
+    "note": "Động từ 'maintain that' (giữ vững quan điểm rằng) mang sắc thái học thuật rất chuẩn cho đoạn kết.",
+    "exampleTopic": "Juvenile Offenders & Adult Punishments",
+    "example": "In conclusion, although serious youth crimes must carry proportionate consequences, I maintain that specialized juvenile centres are far more effective due to developmental psychology and lower reoffending rates."
+  },
+  {
+    "id": "t2-part-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Opinion Partly",
+    "context": "Introduction — Đồng ý một phần / Quan điểm cân bằng",
+    "hint": "While I acknowledge that ..., I believe that ...",
+    "frame": "While I acknowledge that [mặt đúng của đề bài], I believe that [quan điểm cân bằng của bạn].",
+    "note": "Nhất quán giữa 2 vế: vế 'While I acknowledge...' sẽ triển khai ở Body 1, vế 'I believe...' là trọng tâm ở Body 2.",
+    "exampleTopic": "Intelligence as a Leader's Foremost Trait",
+    "example": "While I acknowledge that strong analytical intelligence is indispensable for executives, I believe that emotional intelligence and moral integrity are equally decisive for effective leadership."
+  },
+  {
+    "id": "t2-part-02",
+    "category": "Task 2",
+    "subtag": "Task 2 - Opinion Partly",
+    "context": "Body 1 — Nhượng bộ mặt hợp lý của quan điểm đề bài",
+    "hint": "On the one hand, there are valid reasons why some people advocate ...",
+    "frame": "On the one hand, there are valid reasons why some people advocate [ý đề bài].",
+    "note": "Chỉ dùng 'On the one hand' khi Body 2 chắc chắn mở bằng 'On the other hand' để đảm bảo cặp liên kết đối xứng.",
+    "exampleTopic": "Government Spending on School vs. Professional Sports",
+    "example": "On the one hand, there are valid reasons why some people advocate funding major professional sports and cultural events."
+  },
+  {
+    "id": "t2-part-03",
+    "category": "Task 2",
+    "subtag": "Task 2 - Opinion Partly",
+    "context": "Body 2 — Đưa ra góc nhìn cân bằng / giải pháp thiết thực hơn",
+    "hint": "On the other hand, I would argue that ... is equally important. The main reason is that ...",
+    "frame": "On the other hand, I would argue that [mặt ngược lại] is equally important. The main reason is that [lý do].",
+    "note": "Có thể thay 'equally important' bằng 'more practical' hoặc 'far more decisive' tùy mức độ nghiêng của lập trường.",
+    "exampleTopic": "Citizens vs. Governments Looking After Local Environment",
+    "example": "On the other hand, I would argue that strict government regulation is equally important. The main reason is that ordinary citizens cannot build treatment plants or stop factories from discharging chemical pollutants."
+  },
+  {
+    "id": "t2-disc-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Discussion",
+    "context": "Introduction — Thảo luận 2 quan điểm và nêu rõ góc nhìn cá nhân",
+    "hint": "People hold differing views on whether ... or ... Although both perspectives have their own merits, ...",
+    "frame": "People hold differing views on whether [quan điểm A] or [quan điểm B]. Although both perspectives have their own merits, I am more inclined to believe that [quan điểm bạn nghiêng về].",
+    "note": "Đề Discuss both views and give your opinion bắt buộc phải thể hiện rõ ý kiến cá nhân ngay từ mở bài chứ không đợi đến kết bài.",
+    "exampleTopic": "Protecting All Wild Animals vs. Select Species",
+    "example": "People hold differing views on whether conservation funds should protect all wild animals or only a select few species. Although both perspectives have their own merits, I am more inclined to believe that safeguarding entire ecosystems is essential."
+  },
+  {
+    "id": "t2-disc-02",
+    "category": "Task 2",
+    "subtag": "Task 2 - Discussion",
+    "context": "Body 1 — Trình bày khách quan quan điểm A (quan điểm không nghiêng về)",
+    "hint": "On the one hand, proponents of ... put forward several reasonable arguments.",
+    "frame": "On the one hand, proponents of [quan điểm A] put forward several reasonable arguments.",
+    "note": "Giữ giọng điệu trung lập ở Body 1 (proponents argue / point out) để tránh mâu thuẫn với lập trường bản thân ở Body 2.",
+    "exampleTopic": "Climate Change: Business Options vs. Negative Impact",
+    "example": "On the one hand, proponents of the view that climate change creates commercial opportunities put forward several reasonable arguments."
+  },
+  {
+    "id": "t2-disc-03",
+    "category": "Task 2",
+    "subtag": "Task 2 - Discussion",
+    "context": "Body 2 — Trình bày quan điểm B mà bản thân đồng tình hơn",
+    "hint": "On the other hand, I align more closely with the view that ... is more beneficial. The first justification is that ...",
+    "frame": "On the other hand, I align more closely with the view that [quan điểm B] is more beneficial. The first justification is that [lý do 1].",
+    "note": "Đặt quan điểm mình đồng tình ở Body 2 giúp mạch lập luận đi tự nhiên sang đoạn Conclusion.",
+    "exampleTopic": "Government Spending on Arts vs. Health & Education",
+    "example": "On the other hand, I align more closely with the view that prioritizing healthcare and education is more beneficial. The first justification is that underfunded hospitals directly cost lives and undermine workforce productivity."
+  },
+  {
+    "id": "pdf-t2-disc-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Discussion",
+    "context": "Conclusion — Chốt quan điểm B mang lại lợi ích dài hạn lớn hơn",
+    "hint": "In conclusion, despite valid arguments for ..., I believe ... offers greater long-term benefits.",
+    "frame": "In conclusion, despite valid arguments for [quan điểm A], I believe [quan điểm B] offers greater long-term benefits.",
+    "note": "Cấu trúc 'despite + cụm danh từ' súc tích, tránh lặp lại liên từ 'although' nếu đã dùng ở mở bài.",
+    "exampleTopic": "Roads vs. Public Transport Investment",
+    "example": "In conclusion, despite valid arguments for expanding motorways, I believe prioritizing public transport offers greater long-term benefits."
+  },
+  {
+    "id": "t2-adv-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Adv/Disadv",
+    "context": "Introduction — Dạng Advantages & Disadvantages (trung lập)",
+    "hint": "In recent years, ... has become increasingly prevalent. This essay will examine both ...",
+    "frame": "In recent years, [xu hướng đề bài] has become increasingly prevalent. This essay will examine both the major benefits and drawbacks associated with this trend.",
+    "note": "Nếu đề hỏi 'Do the advantages outweigh the disadvantages?', nhớ thêm rõ lập trường bên nào nặng hơn ngay trong câu 2.",
+    "exampleTopic": "Moving Away from Family for Work",
+    "example": "In recent years, relocating far from hometowns and family to secure employment has become increasingly prevalent. This essay will examine both the major benefits and drawbacks associated with this trend."
+  },
+  {
+    "id": "pdf-t2-adv-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Adv/Disadv",
+    "context": "Introduction — Câu Thesis dạng Outweigh trực diện",
+    "hint": "Although ... brings certain ..., I believe its ... far outweigh them.",
+    "frame": "Although [xu hướng] brings certain [drawbacks/benefits], I believe its [advantages/disadvantages] far outweigh them.",
+    "note": "Dùng ngay câu này cho đề 'Do the advantages outweigh the disadvantages?' để trả lời thẳng câu hỏi ngay đoạn 1.",
+    "exampleTopic": "Homeschooling Children",
+    "example": "Although homeschooling brings certain benefits, I believe its social and academic disadvantages far outweigh them."
+  },
+  {
+    "id": "t2-adv-02",
+    "category": "Task 2",
+    "subtag": "Task 2 - Adv/Disadv",
+    "context": "Body 1 — Trình bày mặt yếu hơn (Ưu hoặc Nhược)",
+    "hint": "On the one hand, ... offers several notable ... Chief among these is ...",
+    "frame": "On the one hand, [chủ đề] offers several notable [advantages/disadvantages]. Chief among these is [ý 1].",
+    "note": "Nếu nói về nhược điểm (disadvantages), thay động từ 'offers' bằng 'poses' hoặc 'brings' để chuẩn collocation.",
+    "exampleTopic": "Homeschooling vs. Traditional Schooling",
+    "example": "On the one hand, homeschooling offers several notable advantages. Chief among these is a tailored curriculum that lets parents adapt the learning pace to each child's strengths."
+  },
+  {
+    "id": "t2-adv-03",
+    "category": "Task 2",
+    "subtag": "Task 2 - Adv/Disadv",
+    "context": "Body 2 — Chuyển sang mặt mạnh hơn (áp đảo)",
+    "hint": "Nevertheless, the ... of ... appear to be far more substantial. The most significant concern is that ...",
+    "frame": "Nevertheless, the [benefits/drawbacks] of [chủ đề] appear to be far more substantial. The most significant concern is that [ý 1].",
+    "note": "Nếu Body 2 là mặt tích cực (benefits), đổi 'concern' thành 'benefit' hoặc 'advantage'.",
+    "exampleTopic": "Moving Away from Family for Work",
+    "example": "Nevertheless, the drawbacks of prolonged separation from family appear to be far more substantial. The most significant concern is that urban migrants frequently suffer from loneliness, anxiety, and burnout without daily support."
+  },
+  {
+    "id": "pdf-t2-adv-02",
+    "category": "Task 2",
+    "subtag": "Task 2 - Adv/Disadv",
+    "context": "Body 2 — Nhấn mạnh mặt mạnh hơn hoàn toàn lấn át mặt yếu",
+    "hint": "However, these are overshadowed by far more substantial ..., chief among which is ...",
+    "frame": "However, these are overshadowed by far more substantial [benefits/drawbacks], chief among which is [ý chính].",
+    "note": "Cụm 'overshadowed by' + mệnh đề quan hệ 'chief among which is...' là cặp ăn điểm cao cho cả Từ vựng và Ngữ pháp.",
+    "exampleTopic": "Homeschooling Children",
+    "example": "However, these are overshadowed by far more substantial drawbacks, chief among which is the lack of daily peer interaction."
+  },
+  {
+    "id": "t2-adv-04",
+    "category": "Task 2",
+    "subtag": "Task 2 - Adv/Disadv",
+    "context": "Conclusion — Khẳng định bên áp đảo (Outweigh)",
+    "hint": "In conclusion, despite some undeniable ..., the ... of ... clearly outweigh its ...",
+    "frame": "In conclusion, despite some undeniable [mặt yếu hơn], the [mặt mạnh hơn] of [chủ đề] clearly outweigh its [mặt yếu hơn].",
+    "note": "Tránh lặp cùng một danh từ 2 lần trong cùng câu: dùng cặp từ đồng nghĩa như 'benefits / advantages' hoặc 'drawbacks / downsides'.",
+    "exampleTopic": "Moving Away from Family for Work",
+    "example": "In conclusion, despite some undeniable career benefits, the emotional and social drawbacks of labour migration clearly outweigh its financial advantages."
+  },
+  {
+    "id": "pdf-t2-adv-03",
+    "category": "Task 2",
+    "subtag": "Task 2 - Adv/Disadv",
+    "context": "Conclusion — Hình ảnh 'nghiêng cán cân' (tip the balance)",
+    "hint": "In conclusion, while ... cannot be ignored, the overarching ... clearly tip the balance.",
+    "frame": "In conclusion, while [mặt yếu hơn] cannot be ignored, the overarching [mặt mạnh hơn] clearly tip the balance.",
+    "note": "Chú ý chia động từ 'tip': chủ ngữ số nhiều (overarching drawbacks/benefits) đi với 'tip' không thêm 's'.",
+    "exampleTopic": "Moving Away for Work",
+    "example": "In conclusion, while career opportunities cannot be ignored, the overarching emotional and family drawbacks clearly tip the balance."
+  },
+  {
+    "id": "t2-cs-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Causes/Solutions",
+    "context": "Introduction — Nêu vấn đề cấp bách và định hướng Nguyên nhân – Giải pháp",
+    "hint": "It is evident that ... has become a pressing concern ... This issue stems from ...",
+    "frame": "It is evident that [paraphrase vấn đề đề bài] has become a pressing concern in many parts of the world. This issue stems from several underlying factors, yet it can be effectively addressed through coordinated measures.",
+    "note": "Nếu đề hỏi Problems & Solutions (hệ quả – giải pháp), thay 'stems from several underlying factors' bằng 'leads to serious consequences'.",
+    "exampleTopic": "Global Decline in Wildlife and Plant Species",
+    "example": "It is evident that the rapid decline of wild animals and plant species has become a pressing concern in many parts of the world. This issue stems from several underlying factors, yet it can be effectively addressed through coordinated measures."
+  },
+  {
+    "id": "pdf-t2-cs-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Causes/Solutions",
+    "context": "Introduction — Câu định hướng phân tích động lực gốc & đề xuất giải pháp",
+    "hint": "This essay will examine the primary drivers behind ... before proposing viable measures to address it.",
+    "frame": "This essay will examine the primary drivers behind [vấn đề] before proposing viable measures to address it.",
+    "note": "'primary drivers' là cách paraphrase học thuật cho 'main causes'; 'viable measures' thay cho 'practical solutions'.",
+    "exampleTopic": "Youth Discontent Despite Material Wealth",
+    "example": "This essay will examine the primary drivers behind declining youth happiness before proposing viable measures to address it."
+  },
+  {
+    "id": "t2-cs-02",
+    "category": "Task 2",
+    "subtag": "Task 2 - Causes/Solutions",
+    "context": "Body 1 — Mở đoạn 2 nguyên nhân (hoặc 2 hệ quả) chính",
+    "hint": "There are two primary ... First and foremost, ...",
+    "frame": "There are two primary [causes of / problems resulting from] [vấn đề]. First and foremost, [ý 1].",
+    "note": "Trình bày 2 ý rõ ràng và phát triển sâu từng ý (nguyên nhân → cơ chế → ví dụ), không liệt kê 4–5 ý hời hợt.",
+    "exampleTopic": "Young People Richer Yet Less Happy",
+    "example": "There are two primary causes of declining happiness among modern youth. First and foremost, intensely competitive workplaces impose relentless performance expectations that trigger chronic burnout."
+  },
+  {
+    "id": "t2-cs-03",
+    "category": "Task 2",
+    "subtag": "Task 2 - Causes/Solutions",
+    "context": "Body 2 — Mở đoạn giải pháp từ chính phủ và cá nhân",
+    "hint": "To tackle these challenges, viable solutions must be implemented by ... Regarding ..., authorities could ...",
+    "frame": "To tackle these challenges, viable solutions must be implemented by both governments and individuals. Regarding [ý 1], authorities could [giải pháp 1].",
+    "note": "Mỗi giải pháp ở Body 2 nên khớp trực tiếp với một nguyên nhân/vấn đề đã nêu ở Body 1 để bài viết có tính liên kết cao.",
+    "exampleTopic": "Global Decline in Wildlife and Plant Species",
+    "example": "To tackle these challenges, viable solutions must be implemented by both governments and individuals. Regarding habitat destruction, authorities could expand legally protected wildlife reserves and enforce severe penalties against illegal logging."
+  },
+  {
+    "id": "t2-cs-04",
+    "category": "Task 2",
+    "subtag": "Task 2 - Causes/Solutions",
+    "context": "Conclusion — Tóm gọn nguyên nhân và khẳng định giải pháp cải thiện",
+    "hint": "In conclusion, ... is largely driven by ... However, by ... and ..., this situation can be meaningfully improved.",
+    "frame": "In conclusion, [vấn đề] is largely driven by [tóm tắt nguyên nhân 1 & 2]. However, by [tóm tắt giải pháp 1] and [tóm tắt giải pháp 2], this situation can be meaningfully improved.",
+    "note": "Sau giới từ 'by' phải dùng V-ing (ví dụ: by enforcing stricter laws and subsidizing eco-friendly farming).",
+    "exampleTopic": "Global Decline in Wildlife and Plant Species",
+    "example": "In conclusion, biodiversity loss is largely driven by habitat destruction and climate change. However, by enforcing strict conservation laws and supporting sustainable ecotourism, this situation can be meaningfully improved."
+  },
+  {
+    "id": "pdf-t2-cs-02",
+    "category": "Task 2",
+    "subtag": "Task 2 - Causes/Solutions",
+    "context": "Conclusion — Chốt 2 nguyên nhân gốc & khẳng định có thể đảo ngược xu hướng",
+    "hint": "In conclusion, ... stems largely from ..., yet decisive ... combined with ... can reverse this trend.",
+    "frame": "In conclusion, [vấn đề] stems largely from [nguyên nhân 1 & 2], yet decisive [giải pháp 1] combined with [giải pháp 2] can reverse this trend.",
+    "note": "Sau 'decisive' dùng cụm danh từ (vd: decisive government regulation combined with community engagement).",
+    "exampleTopic": "Global Species Decline",
+    "example": "In conclusion, species decline stems largely from deforestation and global warming, yet decisive legal protection combined with local ecotourism incentives can reverse this trend."
+  },
+  {
+    "id": "t2-two-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Two-part",
+    "context": "Introduction — Trả lời trực tiếp cả 2 câu hỏi trong câu Thesis",
+    "hint": "This trend can be attributed to ..., and I consider it to be a largely ... development.",
+    "frame": "This trend can be attributed to [trả lời ngắn câu hỏi 1], and I consider it to be a largely [positive/negative] development.",
+    "note": "Nếu câu hỏi 2 không phải Positive/Negative mà hỏi về tác động, thay vế sau bằng 'and it has profound impacts on [trả lời câu 2]'.",
+    "exampleTopic": "Expecting Instant Services and Results",
+    "example": "This trend can be attributed to digital ubiquity and time-pressured urban lifestyles, and I consider it to be a largely negative development."
+  },
+  {
+    "id": "pdf-t2-two-01",
+    "category": "Task 2",
+    "subtag": "Task 2 - Two-part",
+    "context": "Topic Sentences Body 1 & Body 2 — Khung tách rõ 2 câu hỏi",
+    "hint": "Several reasons explain why ... From my perspective, this development is largely ... because ...",
+    "frame": "Several reasons explain why [hiện tượng Q1]. From my perspective, this development is largely [positive/negative] because [lý do Q2].",
+    "note": "Câu 1 dùng làm Topic Sentence của Body 1 (trả lời Q1), câu 2 dùng làm Topic Sentence của Body 2 (trả lời Q2).",
+    "exampleTopic": "Stay-at-Home Fathers",
+    "example": "Several reasons explain why more fathers now take on primary caregiving roles. From my perspective, this development is largely positive because it promotes gender equality and stronger father-child bonds."
+  },
+  {
+    "id": "t2-two-02",
+    "category": "Task 2",
+    "subtag": "Task 2 - Two-part",
+    "context": "Conclusion — Chốt gọn câu trả lời cho cả 2 câu hỏi",
+    "hint": "In conclusion, ..., and therefore ...",
+    "frame": "In conclusion, [tóm tắt câu trả lời 1], and therefore [tóm tắt câu trả lời 2].",
+    "note": "Đảm bảo câu kết bài phản ánh đúng tỷ lệ trọng tâm của cả 2 thân bài (Body 1 trả lời Q1, Body 2 trả lời Q2).",
+    "exampleTopic": "Laws Limiting Weekly Working Hours",
+    "example": "In conclusion, governments cap working hours to curb burnout and safeguard family life, and therefore such legislation represents an overwhelmingly positive step."
+  },
+  {
+    "id": "link-01",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Giải thích nguyên nhân trực tiếp (thay cho 'Because' đứng đầu câu)",
+    "hint": "This is largely because ...",
+    "frame": "This is largely because [nguyên nhân chính].",
+    "note": "Dùng làm câu giải thích ngay sau Topic Sentence; từ 'largely' đóng vai trò academic hedging rất tự nhiên.",
+    "exampleTopic": "Stay-at-Home Fathers",
+    "example": "This is largely because women's earning potential has risen dramatically while private childcare costs continue to escalate."
+  },
+  {
+    "id": "link-02",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Giải thích nguồn gốc sâu xa của một hiện tượng hoặc vấn đề",
+    "hint": "This stems from the fact that ...",
+    "frame": "This stems from the fact that [nguồn gốc vấn đề].",
+    "note": "Sau 'the fact that' là một mệnh đề hoàn chỉnh (S + V). Tránh lạm dụng quá 1 lần trong cùng một bài essay.",
+    "exampleTopic": "Online Self-Diagnosis Instead of Seeing Doctors",
+    "example": "This stems from the fact that search engines offer free, instantaneous answers without crowded hospital queues."
+  },
+  {
+    "id": "link-03",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Đưa ví dụ điển hình (trang trọng hơn 'For example')",
+    "hint": "A prime example of this is ...",
+    "frame": "A prime example of this is [ví dụ cụ thể].",
+    "note": "Sau 'is' dùng cụm danh từ (hoặc danh từ + mệnh đề quan hệ), không viết nguyên mệnh đề S+V trực tiếp sau 'is'.",
+    "exampleTopic": "Public Transport Investment",
+    "example": "A prime example of this is Tokyo, whose extensive rail network has drastically reduced residents' reliance on private cars."
+  },
+  {
+    "id": "link-04",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Mở ví dụ ngắn gọn, tự nhiên cho Band 7.0+",
+    "hint": "Take ... as a case in point.",
+    "frame": "Take [X] as a case in point.",
+    "note": "Sau câu này cần viết thêm 1 câu phân tích ngắn để giải thích X minh họa cho luận điểm như thế nào.",
+    "exampleTopic": "Proven Wildlife Conservation Successes",
+    "example": "Take the recovery of giant pandas and humpback whales as a case in point."
+  },
+  {
+    "id": "link-05",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Chỉ hệ quả dây chuyền (nối bước 2 → bước 3 trong lập luận)",
+    "hint": "This, in turn, leads to ...",
+    "frame": "This, in turn, leads to [hệ quả].",
+    "note": "Nhớ đặt cặp dấu phẩy bao quanh 'in turn'; sau 'leads to' là danh từ hoặc V-ing.",
+    "exampleTopic": "Immediate Gratification Culture",
+    "example": "This, in turn, leads to shorter attention spans and lower resilience when tackling long-term goals."
+  },
+  {
+    "id": "link-06",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Chuyển ý tương phản giữa 2 nhóm số liệu hoặc 2 lập luận",
+    "hint": "By contrast, ...",
+    "frame": "By contrast, [ý trái ngược].",
+    "note": "Rất hữu dụng để mở đầu Body 2 trong Task 1 hoặc tạo đối lập giữa hai đối tượng trong cùng đoạn.",
+    "exampleTopic": "Healthcare Satisfaction (1991–2007)",
+    "example": "By contrast, public satisfaction in the United States remained flat at around 10% across all three surveyed years."
+  },
+  {
+    "id": "link-07",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Nêu chiều hướng ngược lại hoàn toàn (mức độ học thuật cao)",
+    "hint": "Conversely, ...",
+    "frame": "Conversely, [mệnh đề đảo ngược].",
+    "note": "Dùng 'Conversely' khi ý sau đảo ngược hẳn chiều logic của ý trước (tăng ↔ giảm, tích cực ↔ tiêu cực).",
+    "exampleTopic": "Population Growth by Income Level",
+    "example": "Conversely, high-income nations posted the slowest population growth and the longest average lifespans."
+  },
+  {
+    "id": "pdf-link-01",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Nhượng bộ & Phản biện sắc",
+    "hint": "While it is undeniable that ..., this overlooks the fact that ...",
+    "frame": "While it is undeniable that [ý nhượng bộ], this overlooks the fact that [điểm phản biện].",
+    "note": "Cực mạnh khi phản bác lập luận đối lập trong bài Opinion, Discussion hoặc Outweigh.",
+    "exampleTopic": "Selective Wildlife Conservation",
+    "example": "While it is undeniable that conservation budgets are finite, this overlooks the fact that tiny overlooked insects sustain entire food chains."
+  },
+  {
+    "id": "pdf-link-02",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Tương phản sắc nét / Phản tác dụng",
+    "hint": "Far from solving the problem, ... actually exacerbates ...",
+    "frame": "Far from solving the problem, [X] actually exacerbates [hệ quả tiêu cực].",
+    "note": "'Far from + V-ing' diễn tả một giải pháp không những không hiệu quả mà còn làm tình hình tệ thêm (exacerbate).",
+    "exampleTopic": "Adult Prisons for Teenage Offenders",
+    "example": "Far from solving the problem, placing teenagers in adult prisons actually exacerbates future reoffending rates."
+  },
+  {
+    "id": "pdf-link-03",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Mệnh đề phân từ chỉ hệ quả tích cực",
+    "hint": "..., thereby enabling ... to ...",
+    "frame": "[Mệnh đề chính], thereby enabling [đối tượng] to [kết quả tích cực].",
+    "note": "Nhớ đặt dấu phẩy trước 'thereby' và luôn chia động từ sau nó ở dạng V-ing (thereby enabling / reducing / fostering).",
+    "exampleTopic": "Telemedicine & Smartphones for Seniors",
+    "example": "Senior-friendly apps simplify online consultations, thereby enabling older adults to access healthcare without exhausting travel."
+  },
+  {
+    "id": "pdf-link-04",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Mở câu dựa trên bối cảnh thực tế",
+    "hint": "Given the escalating cost of ..., ...",
+    "frame": "Given the escalating cost of [vấn đề], [hệ quả hoặc giải pháp tất yếu].",
+    "note": "Thay 'the escalating cost of' linh hoạt theo ngữ cảnh (vd: Given the rapid pace of..., Given the scale of...).",
+    "exampleTopic": "Stay-at-Home Fathers & Dual-Income Families",
+    "example": "Given the escalating cost of private childcare, it often makes greater financial sense for the lower-earning parent to stay home."
+  },
+  {
+    "id": "pdf-link-05",
+    "category": "Cụm nối",
+    "subtag": "Cụm nối",
+    "context": "Đảo ngữ ăn điểm Grammatical Range",
+    "hint": "Not only does ... ..., but it also ...",
+    "frame": "Not only does [chính sách/giải pháp] [lợi ích 1], but it also [lợi ích 2].",
+    "note": "Mỗi bài Task 2 nên dùng đúng 1 câu đảo ngữ để ghi điểm ngữ pháp mà không bị gượng; nhớ động từ ở vế 1 giữ nguyên mẫu (does + S + V0).",
+    "exampleTopic": "School Sports and Arts Funding",
+    "example": "Not only does funding school sports combat childhood obesity, but it also widens the grassroots talent pool."
+  }
+];
+
+    const STORAGE_KEY_CARDS = 'ielts_wf_cards_v3';
+    const STORAGE_KEY_PROGRESS = 'ielts_wf_progress_v3';
+    const STORAGE_KEY_VOICE = 'ielts_wf_voice_v3';
+    const LEGACY_KEYS = ['ielts_wf_progress_v2', 'ielts_writing_srs_v2', 'ielts_writing_srs_progress'];
+
+    const LEVEL_LABELS = [
+      'Cấp 0 — Gõ ghi nhớ',
+      'Cấp 1 — Mới nhớ',
+      'Cấp 2 — Đang củng cố',
+      'Cấp 3 — Quen thuộc',
+      'Cấp 4 — Thành thạo',
+      'Cấp 5 — Phản xạ'
+    ];
+
+    const NOVELTY_VOICES = [
+      'albert','bad news','bahh','bells','boing','bubbles','cellos','deranged','fred',
+      'good news','hysterical','jester','junior','kathy','organ','ralph','superstar',
+      'trinoids','whisper','wobble','zarvox','eddy','flo','grandma','grandpa','reed',
+      'rocko','sandy','shelley','eloquence'
+    ];
+
+    // ==================== STATE ====================
+    let cards = [];
+    let progress = {};
+    let voiceSettings = {
+      engine: 'hd',
+      accent: 'en-GB',
+      localVoiceURI: '',
+      rate: 1.0,
+      autoSpeak: true
+    };
+
+    let activeFilter = 'ALL';
+    let studyMode = 'due';
+    let queue = [];
+    let currentCardId = null;
+    let recallRevealed = false;
+    let lastDiffResult = null;
+    let sessionDone = 0;
+    let importMode = 'merge';
+
+    // Audio session guard — prevents overlapping / colliding voices 100%
+    let speechSessionId = 0;
+    let activeAudioObj = null;
+    let hdLoadTimer = null;
+    let hasUserInteracted = false;
+
+    document.addEventListener('pointerdown', () => { hasUserInteracted = true; }, { once: true });
+    document.addEventListener('keydown', () => { hasUserInteracted = true; }, { once: true });
+
+    // ==================== INIT & STORAGE ====================
+    function defaultProgressEntry() {
+      return {
+        phase: 'learn',
+        learnCount: 0,
+        reps: 0,
+        interval: 0,
+        ef: 2.5,
+        due: 0,
+        lastScore: null
+      };
+    }
+
+    function loadData() {
+      try {
+        const savedVoice = JSON.parse(localStorage.getItem(STORAGE_KEY_VOICE) || 'null');
+        if (savedVoice) voiceSettings = { ...voiceSettings, ...savedVoice };
+      } catch (e) {}
+
+      let storedCards = null;
+      try {
+        storedCards = JSON.parse(localStorage.getItem(STORAGE_KEY_CARDS) || 'null');
+      } catch (e) {}
+
+      if (!Array.isArray(storedCards) || storedCards.length === 0) {
+        cards = DEFAULT_CARDS.map(c => ({ ...c }));
+      } else {
+        const storedMap = new Map(storedCards.map(c => [c.id, c]));
+        const defaultIds = new Set(DEFAULT_CARDS.map(c => c.id));
+        const customCards = storedCards
+          .filter(c => !defaultIds.has(c.id))
+          .map(c => ({ ...c, example: c.example || '', exampleTopic: c.exampleTopic || '', isPdfNew: !!c.isPdfNew }));
+
+        // Keep DEFAULT_CARDS in clean section-sorted order while preserving any edits user made to default cards
+        const orderedDefaults = DEFAULT_CARDS.map(def => {
+          const existing = storedMap.get(def.id);
+          if (!existing) return { ...def };
+          return {
+            ...def,
+            ...existing,
+            example: existing.example && existing.example.trim() ? existing.example : def.example,
+            exampleTopic: existing.exampleTopic && existing.exampleTopic.trim() ? existing.exampleTopic : def.exampleTopic,
+            context: def.context
+          };
+        });
+        cards = [...customCards, ...orderedDefaults];
+      }
+
+      let storedProg = null;
+      try {
+        storedProg = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || 'null');
+        if (!storedProg) {
+          for (const lk of LEGACY_KEYS) {
+            const leg = JSON.parse(localStorage.getItem(lk) || 'null');
+            if (leg && typeof leg === 'object') {
+              storedProg = leg;
+              break;
+            }
+          }
+        }
+      } catch (e) {}
+
+      progress = storedProg && typeof storedProg === 'object' ? storedProg : {};
+      for (const c of cards) {
+        if (!progress[c.id]) progress[c.id] = defaultProgressEntry();
+      }
+      persistAll();
+    }
+
+    function persistAll() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CARDS, JSON.stringify(cards));
+        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progress));
+        localStorage.setItem(STORAGE_KEY_VOICE, JSON.stringify(voiceSettings));
+      } catch (e) {}
+    }
+
+    function getCardLevel(prog) {
+      if (!prog || prog.phase === 'learn' || prog.reps === 0) return 0;
+      const iv = prog.interval || 0;
+      if (iv < 3) return 1;
+      if (iv < 7) return 2;
+      if (iv < 15) return 3;
+      if (iv < 30) return 4;
+      return 5;
+    }
+
+    // ==================== SINGLE-TRACK AUDIO ENGINE (NO OVERLAP BUG) ====================
+    function cleanTextForSpeech(raw, isFrame) {
+      let txt = String(raw || '').trim();
+      if (!txt) return '';
+      if (isFrame) {
+        txt = txt.replace(/\[([^\]]+)\]/g, (_, inner) => {
+          const hasVi = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(inner);
+          if (hasVi) return ', ';
+          const first = inner.split('/')[0].trim();
+          if (first.length <= 2) return ', ';
+          return ' ' + first + ' ';
+        });
+      }
+      return txt
+        .replace(/\s+/g, ' ')
+        .replace(/\s+,/g, ',')
+        .replace(/,\s*,+/g, ',')
+        .replace(/\s+\./g, '.')
+        .replace(/^,\s*/, '')
+        .trim();
+    }
+
+    function splitForTTS(text, maxLen = 175) {
+      if (text.length <= maxLen) return [text];
+      const parts = [];
+      const sentences = text.match(/[^.!?;]+[.!?;]*/g) || [text];
+      let buf = '';
+      for (const s of sentences) {
+        if ((buf + ' ' + s).trim().length <= maxLen) {
+          buf = (buf + ' ' + s).trim();
+        } else {
+          if (buf) parts.push(buf);
+          if (s.trim().length <= maxLen) {
+            buf = s.trim();
+          } else {
+            const words = s.trim().split(/\s+/);
+            buf = '';
+            for (const w of words) {
+              if ((buf + ' ' + w).trim().length <= maxLen) {
+                buf = (buf + ' ' + w).trim();
+              } else {
+                if (buf) parts.push(buf);
+                buf = w;
+              }
+            }
+          }
+        }
+      }
+      if (buf) parts.push(buf);
+      return parts.filter(Boolean);
+    }
+
+    function teardownAudioElement() {
+      if (hdLoadTimer) {
+        clearTimeout(hdLoadTimer);
+        hdLoadTimer = null;
+      }
+      if (activeAudioObj) {
+        try {
+          activeAudioObj.onplaying = null;
+          activeAudioObj.onended = null;
+          activeAudioObj.onerror = null;
+          activeAudioObj.pause();
+          activeAudioObj.removeAttribute('src');
+          activeAudioObj.load();
+        } catch (e) {}
+        activeAudioObj = null;
+      }
+    }
+
+    function stopSpeech() {
+      speechSessionId++;
+      teardownAudioElement();
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function getFilteredLocalVoices() {
+      if (!('speechSynthesis' in window)) return [];
+      const all = window.speechSynthesis.getVoices() || [];
+      const en = all.filter(v => {
+        if (!v.lang || !v.lang.toLowerCase().startsWith('en')) return false;
+        const nameLower = (v.name || '').toLowerCase();
+        return !NOVELTY_VOICES.some(bad => nameLower.includes(bad));
+      });
+      const score = (v) => {
+        const n = (v.name || '').toLowerCase();
+        let s = 0;
+        if (v.lang.toLowerCase() === voiceSettings.accent.toLowerCase()) s += 40;
+        if (n.includes('natural') || n.includes('neural') || n.includes('online')) s += 35;
+        if (n.includes('enhanced') || n.includes('premium')) s += 30;
+        if (n.includes('google')) s += 28;
+        if (['daniel','serena','samantha','kate','oliver','karen','moira','tessa','ava','allison','arthur','martha'].some(g => n.includes(g))) s += 25;
+        if (n.includes('compact')) s -= 10;
+        return s;
+      };
+      return en.sort((a, b) => score(b) - score(a));
+    }
+
+    function populateLocalVoiceDropdown() {
+      const sel = document.getElementById('localVoiceSelect');
+      if (!sel) return;
+      const list = getFilteredLocalVoices();
+      sel.innerHTML = '';
+      if (list.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Mặc định hệ thống (en)';
+        sel.appendChild(opt);
+        return;
+      }
+      for (const v of list) {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      }
+      if (voiceSettings.localVoiceURI && list.some(v => v.voiceURI === voiceSettings.localVoiceURI)) {
+        sel.value = voiceSettings.localVoiceURI;
+      } else {
+        voiceSettings.localVoiceURI = list[0].voiceURI;
+        sel.value = list[0].voiceURI;
+      }
+    }
+
+    function speakLocal(text, mySession) {
+      if (mySession !== speechSessionId) return;
+      if (!('speechSynthesis' in window)) return;
+      teardownAudioElement();
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = voiceSettings.accent;
+      u.rate = voiceSettings.rate;
+      const list = getFilteredLocalVoices();
+      const chosen = list.find(v => v.voiceURI === voiceSettings.localVoiceURI) || list[0];
+      if (chosen) u.voice = chosen;
+      window.speechSynthesis.speak(u);
+    }
+
+    async function speakHD(text, mySession) {
+      const chunks = splitForTTS(text, 175);
+      const tl = voiceSettings.accent === 'en-US' ? 'en-US' : 'en-GB';
+      for (const chunk of chunks) {
+        if (mySession !== speechSessionId) return;
+        const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(chunk)}`;
+        await new Promise((resolve, reject) => {
+          teardownAudioElement();
+          const audio = new Audio();
+          activeAudioObj = audio;
+          audio.preload = 'auto';
+          audio.playbackRate = voiceSettings.rate;
+
+          let settled = false;
+          let started = false;
+
+          // Timeout ONLY guards initial loading; once playing starts, timer is cleared so long sentences NEVER get interrupted!
+          hdLoadTimer = setTimeout(() => {
+            if (!started && !settled) {
+              settled = true;
+              teardownAudioElement();
+              reject(new Error('load_timeout'));
+            }
+          }, 4500);
+
+          audio.onplaying = () => {
+            if (mySession !== speechSessionId) {
+              teardownAudioElement();
+              return;
+            }
+            started = true;
+            if (hdLoadTimer) {
+              clearTimeout(hdLoadTimer);
+              hdLoadTimer = null;
+            }
+          };
+
+          audio.onended = () => {
+            if (!settled) {
+              settled = true;
+              if (hdLoadTimer) { clearTimeout(hdLoadTimer); hdLoadTimer = null; }
+              resolve();
+            }
+          };
+
+          audio.onerror = () => {
+            if (!settled) {
+              settled = true;
+              teardownAudioElement();
+              reject(new Error('audio_error'));
+            }
+          };
+
+          audio.src = url;
+          const p = audio.play();
+          if (p && p.catch) {
+            p.catch(err => {
+              if (!settled) {
+                settled = true;
+                teardownAudioElement();
+                reject(err);
+              }
+            });
+          }
+        });
+      }
+    }
+
+    async function speakText(raw, isFrame = false, isAuto = false) {
+      const text = cleanTextForSpeech(raw, isFrame);
+      if (!text) return;
+      // Avoid browser autoplay policy conflict before user clicks anything
+      if (isAuto && !hasUserInteracted) return;
+
+      stopSpeech();
+      const mySession = speechSessionId;
+
+      if (voiceSettings.engine === 'hd' && navigator.onLine !== false) {
+        try {
+          await speakHD(text, mySession);
+          return;
+        } catch (err) {
+          if (mySession !== speechSessionId) return;
+          // If autoplay was blocked by browser, do not launch local voice as fallback
+          if (err && err.name === 'NotAllowedError') return;
+          teardownAudioElement();
+          speakLocal(text, mySession);
+        }
+      } else {
+        speakLocal(text, mySession);
+      }
+    }
+
+    function syncVoiceUI() {
+      document.getElementById('audioEngine').value = voiceSettings.engine;
+      document.getElementById('audioAccent').value = voiceSettings.accent;
+      document.getElementById('audioRate').value = voiceSettings.rate;
+      document.getElementById('rateVal').textContent = Number(voiceSettings.rate).toFixed(2).replace(/\.00$/, '.0') + 'x';
+      document.getElementById('autoSpeakCheck').checked = !!voiceSettings.autoSpeak;
+      const btn = document.getElementById('voiceSettingsBtn');
+      const accentShort = voiceSettings.accent === 'en-GB' ? 'UK' : 'US';
+      btn.textContent = voiceSettings.engine === 'hd' ? `Giọng đọc: HD (${accentShort})` : `Giọng đọc: Máy (${accentShort})`;
+    }
+
+    function updateRateLabel() {
+      const r = document.getElementById('audioRate').value;
+      document.getElementById('rateVal').textContent = Number(r).toFixed(2).replace(/\.00$/, '.0') + 'x';
+    }
+
+    function saveVoiceSettings() {
+      voiceSettings.engine = document.getElementById('audioEngine').value;
+      voiceSettings.accent = document.getElementById('audioAccent').value;
+      voiceSettings.localVoiceURI = document.getElementById('localVoiceSelect').value;
+      voiceSettings.rate = parseFloat(document.getElementById('audioRate').value) || 1.0;
+      voiceSettings.autoSpeak = document.getElementById('autoSpeakCheck').checked;
+      persistAll();
+      syncVoiceUI();
+    }
+
+    function toggleVoicePopover(force) {
+      const pop = document.getElementById('voicePopover');
+      const next = typeof force === 'boolean' ? force : !pop.classList.contains('open');
+      pop.classList.toggle('open', next);
+    }
+
+    function testVoice() {
+      hasUserInteracted = true;
+      speakText('Overall, while direct employment experienced an upward trend over the period, the opposite was true for further education.', false, false);
+    }
+
+    // ==================== SKIP-PLACEHOLDER TYPING ENGINE ====================
+    function normText(s) {
+      return String(s || '')
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[\u2013\u2014]/g, '-')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderFrameHtml(frame) {
+      return escapeHtml(frame).replace(/\[([^\]]+)\]/g, '<span class="slot" >[$1]</span>');
+    }
+
+    // Builds an ordered token list of fixed English chars + skipped [...] pills,
+    // so the user ONLY types the fixed English parts and NEVER types Vietnamese or [...]!
+    function buildTypingPlan(frameRaw) {
+      const rawParts = normText(frameRaw).split(/(\[[^\]]+\])/g).filter(p => p.length > 0);
+      const items = rawParts.map(part => ({
+        type: (part.startsWith('[') && part.endsWith(']')) ? 'slot' : 'text',
+        text: part
+      }));
+
+      const segments = [];
+      let requiredStr = '';
+
+      function trimReqTail(charsToStrip) {
+        while (requiredStr.length > 0 && charsToStrip.includes(requiredStr[requiredStr.length - 1])) {
+          requiredStr = requiredStr.slice(0, -1);
+          for (let k = segments.length - 1; k >= 0; k--) {
+            if (segments[k].type === 'text' && segments[k].text.length > 0) {
+              segments[k].text = segments[k].text.slice(0, -1);
+              segments[k].endIdx = requiredStr.length;
+              break;
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        if (it.type === 'slot') {
+          const next = items[i + 1];
+          if (next && next.type === 'text' && /^[,.;:?!]/.test(next.text.trimStart())) {
+            trimReqTail(' ');
+          }
+          segments.push({ type: 'slot', text: it.text, triggerIdx: requiredStr.length });
+        } else {
+          let txt = it.text;
+          if (requiredStr.length === 0) {
+            txt = txt.replace(/^[,;:\s]+/, '');
+          } else {
+            if (requiredStr.endsWith(' ') && txt.startsWith(' ')) {
+              txt = txt.replace(/^\s+/, '');
+            }
+            // Prevent duplicate punctuation like ",," or ",." when a slot sits between punctuation marks
+            if (/[,;:]$/.test(requiredStr.trimEnd()) && /^[,;:]/.test(txt.trimStart())) {
+              txt = txt.replace(/^[\s,;:]+/, '');
+              if (!requiredStr.endsWith(' ') && txt.length > 0 && !/^[.,;:?!]/.test(txt)) {
+                txt = ' ' + txt;
+              }
+            } else if (/[,;:]$/.test(requiredStr.trimEnd()) && /^[.?!]/.test(txt.trimStart())) {
+              trimReqTail(' ,;:');
+              txt = txt.replace(/^\s+/, '');
+            } else if (!requiredStr.endsWith(' ') && txt.length > 0 && !/^[\s,.;:?!]/.test(txt)) {
+              txt = ' ' + txt;
+            }
+            txt = txt.replace(/\s+([,.;:?!])/g, '$1');
+          }
+          if (txt.length > 0) {
+            const startIdx = requiredStr.length;
+            requiredStr += txt;
+            segments.push({ type: 'text', text: txt, startIdx, endIdx: requiredStr.length });
+          }
+        }
+      }
+
+      trimReqTail(' ');
+      return { requiredStr, segments };
+    }
+
+    function normalizeLooseCompare(s) {
+      return normText(s)
+        .replace(/\[[^\]]*\]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9'\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // Extract optional English choice words inside [...] like [agree/disagree] so Phase 2 recall doesn't penalize them if typed
+    function extractOptionalEnglishWords(frameRaw) {
+      const set = new Set();
+      const matches = frameRaw.match(/\[([^\]]+)\]/g) || [];
+      for (const m of matches) {
+        const inner = m.slice(1, -1);
+        const hasVi = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(inner);
+        if (!hasVi) {
+          inner.split(/[\/\s]+/).forEach(w => {
+            const cw = w.toLowerCase().replace(/^[^\w']+|[^\w']+$/g, '');
+            if (cw.length >= 2) set.add(cw);
+          });
+        }
+      }
+      return set;
+    }
+
+    function tokenizeEnglishOnly(str) {
+      const cleaned = normText(str).replace(/\[[^\]]*\]/g, ' ');
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      const tokens = [];
+      for (const raw of parts) {
+        const norm = raw.toLowerCase().replace(/^[^\w']+|[^\w']+$/g, '');
+        if (!norm) continue;
+        tokens.push({ raw, norm });
+      }
+      return tokens;
+    }
+
+    function computeWordDiff(frameRaw, userStr) {
+      const targetClean = buildTypingPlan(frameRaw).requiredStr;
+      const a = tokenizeEnglishOnly(targetClean);
+      const optionalSet = extractOptionalEnglishWords(frameRaw);
+      // Filter out optional English bracket words from user input if they aren't in target, so typing "agree" in "[agree/disagree]" is never marked red!
+      const targetNormSet = new Set(a.map(t => t.norm));
+      const bAll = tokenizeEnglishOnly(userStr);
+      const b = bAll.filter(t => targetNormSet.has(t.norm) || !optionalSet.has(t.norm));
+
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (a[i - 1].norm === b[j - 1].norm) dp[i][j] = dp[i - 1][j - 1] + 1;
+          else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+      }
+      const ops = [];
+      let i = m, j = n;
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0 && a[i - 1].norm === b[j - 1].norm) {
+          ops.push({ type: 'ok', text: a[i - 1].raw });
+          i--; j--;
+        } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
+          ops.push({ type: 'del', text: b[j - 1].raw });
+          j--;
+        } else {
+          ops.push({ type: 'ins', text: a[i - 1].raw });
+          i--;
+        }
+      }
+      ops.reverse();
+      const matched = dp[m][n];
+      const denom = Math.max(m, n, 1);
+      const accuracy = Math.round((matched / denom) * 100);
+      return { ops, accuracy };
+    }
+
+    function recommendedGrade(acc) {
+      if (acc >= 97) return 'easy';
+      if (acc >= 85) return 'good';
+      if (acc >= 65) return 'hard';
+      return 'again';
+    }
+
+    // ==================== FILTERING & QUEUE ====================
+    const MAIN_FILTERS = [
+      { key: 'ALL', label: 'Tất cả' },
+      { key: 'Task 1', label: 'Task 1' },
+      { key: 'Task 2', label: 'Task 2' },
+      { key: 'Cụm nối', label: 'Cụm nối' }
+    ];
+
+    const SUB_FILTERS = [
+      { key: 'Task 1 - Time', label: 'T1 Time' },
+      { key: 'Task 1 - Static', label: 'T1 Static' },
+      { key: 'Task 1 - Mixed', label: 'T1 Mixed' },
+      { key: 'Task 1 - Map', label: 'T1 Map' },
+      { key: 'Task 1 - Process', label: 'T1 Process' },
+      { key: 'Task 2 - Opinion', label: 'T2 Opinion' },
+      { key: 'Task 2 - Opinion Partly', label: 'T2 Partly' },
+      { key: 'Task 2 - Discussion', label: 'T2 Discussion' },
+      { key: 'Task 2 - Adv/Disadv', label: 'T2 Adv/Disadv' },
+      { key: 'Task 2 - Causes/Solutions', label: 'T2 Causes/Sol' },
+      { key: 'Task 2 - Two-part', label: 'T2 Two-part' }
+    ];
+
+    function cardMatchesFilter(c) {
+      if (activeFilter === 'ALL') return true;
+      if (activeFilter === 'Task 1' || activeFilter === 'Task 2' || activeFilter === 'Cụm nối') {
+        return c.category === activeFilter;
+      }
+      return c.subtag === activeFilter;
+    }
+
+    function countForFilterKey(key) {
+      return cards.filter(c => {
+        if (key === 'ALL') return true;
+        if (key === 'Task 1' || key === 'Task 2' || key === 'Cụm nối') return c.category === key;
+        return c.subtag === key;
+      }).length;
+    }
+
+    function isCardDue(c) {
+      const p = progress[c.id] || defaultProgressEntry();
+      if (p.phase === 'learn') return true;
+      return (p.due || 0) <= Date.now();
+    }
+
+    function renderFilterChips() {
+      const mainWrap = document.getElementById('filterRowMain');
+      const subWrap = document.getElementById('filterRowSub');
+
+      let mainHtml = '<span class="filter-group-label">Nhóm:</span>';
+      for (const opt of MAIN_FILTERS) {
+        mainHtml += `<button class="chip ${activeFilter === opt.key ? 'active' : ''}" onclick="setFilter('${opt.key}')">${opt.label} (${countForFilterKey(opt.key)})</button>`;
+      }
+      mainWrap.innerHTML = mainHtml;
+
+      let subHtml = '<span class="filter-group-label">Dạng bài:</span>';
+      for (const opt of SUB_FILTERS) {
+        const cnt = countForFilterKey(opt.key);
+        subHtml += `<button class="chip ${activeFilter === opt.key ? 'active' : ''}" onclick="setFilter('${opt.key}')">${opt.label} (${cnt})</button>`;
+      }
+      subWrap.innerHTML = subHtml;
+    }
+
+    function setFilter(key) {
+      activeFilter = key;
+      renderFilterChips();
+      rebuildQueue(true);
+    }
+
+    function setStudyMode(mode) {
+      studyMode = mode;
+      document.getElementById('modeDue').classList.toggle('active', mode === 'due');
+      document.getElementById('modeAll').classList.toggle('active', mode === 'all');
+      rebuildQueue(true);
+    }
+
+    function rebuildQueue(pickFirst = false) {
+      const filtered = cards.filter(cardMatchesFilter);
+      const list = studyMode === 'due' ? filtered.filter(isCardDue) : filtered;
+      // Keep due reviews first, then preserve clean section order for learning cards
+      const orderIndex = new Map(cards.map((c, idx) => [c.id, idx]));
+      list.sort((a, b) => {
+        const pa = progress[a.id] || defaultProgressEntry();
+        const pb = progress[b.id] || defaultProgressEntry();
+        const aRev = pa.phase === 'review' ? 0 : 1;
+        const bRev = pb.phase === 'review' ? 0 : 1;
+        if (aRev !== bRev) return aRev - bRev;
+        if (aRev === 0) return (pa.due || 0) - (pb.due || 0);
+        return (orderIndex.get(a.id) || 0) - (orderIndex.get(b.id) || 0);
+      });
+      queue = list.map(c => c.id);
+      if (pickFirst || !currentCardId || !queue.includes(currentCardId)) {
+        currentCardId = queue[0] || null;
+        recallRevealed = false;
+        lastDiffResult = null;
+      }
+      updateStats();
+      renderStudyCard();
+    }
+
+    function updateStats() {
+      const allDue = cards.filter(isCardDue).length;
+      const allNew = cards.filter(c => getCardLevel(progress[c.id]) === 0).length;
+      const allLearned = cards.length - allNew;
+      const allMastered = cards.filter(c => getCardLevel(progress[c.id]) >= 4).length;
+
+      document.getElementById('statDue').textContent = allDue;
+      document.getElementById('statNew').textContent = allNew;
+      document.getElementById('statLearned').textContent = allLearned;
+      document.getElementById('statMastered').textContent = allMastered;
+      document.getElementById('libCount').textContent = cards.length;
+
+      const totalScoped = queue.length + sessionDone;
+      const pct = totalScoped > 0 ? Math.min(100, Math.round((sessionDone / totalScoped) * 100)) : 100;
+      document.getElementById('queueMeta').textContent = `Còn lại trong hàng chờ: ${queue.length} thẻ`;
+      document.getElementById('sessionMeta').textContent = `Hoàn thành phiên này: ${sessionDone}`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    // ==================== RENDER STUDY CARD ====================
+    function renderStudyCard() {
+      const host = document.getElementById('studyCardContainer');
+      const card = cards.find(c => c.id === currentCardId);
+
+      if (!card) {
+        host.innerHTML = `
+          <div class="empty-state">
+            <h3>Bạn đã hoàn thành hết thẻ cần ôn trong mục này</h3>
+            <p style="color:var(--ink-soft); margin:0 0 18px;">
+              Toàn bộ thẻ trong bộ lọc hiện tại đều đã được lên lịch ôn lại bằng thuật toán SM-2.
+            </p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="setStudyMode('all')">Chuyển sang chế độ Học toàn bộ</button>
+              <button class="btn" onclick="setFilter('ALL')">Xem tất cả 78 thẻ</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const prog = progress[card.id] || defaultProgressEntry();
+      const level = getCardLevel(prog);
+      const isLearn = prog.phase === 'learn';
+
+      const phaseTag = isLearn
+        ? `<span class="tag tag-phase">Gõ ghi nhớ ${prog.learnCount}/3</span>`
+        : `<span class="tag tag-phase">Kiểm tra</span>`;
+
+      if (isLearn) {
+        const rep = prog.learnCount || 0;
+        const isDimmed = rep === 2;
+        const dotsHtml = [0, 1, 2].map(i => `<span class="rep-dot ${i < rep ? 'done' : ''}"></span>`).join('');
+
+        host.innerHTML = `
+          <article class="study-card">
+            <div class="card-header">
+              <div class="tag-cluster">
+                <span class="tag">${escapeHtml(card.subtag)}</span>
+                <span class="tag tag-level">${LEVEL_LABELS[level]}</span>
+                ${phaseTag}
+              </div>
+              <button class="btn btn-sm" onclick="speakCurrentFrame()">Nghe câu khung</button>
+            </div>
+
+            <p class="card-context">${escapeHtml(card.context)}</p>
+
+            <div class="frame-box ${isDimmed ? 'dimmed' : ''}" id="learnFrameBox">
+              <div class="frame-label-row">
+                <span class="section-eyebrow">Câu khung — Lần ${rep + 1}/3</span>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  ${isDimmed ? `<button class="btn btn-sm" onclick="togglePeek()">Hiện rõ</button>` : ''}
+                  <span class="rep-dots">${dotsHtml} ${rep}/3</span>
+                </div>
+              </div>
+              <p class="frame-text">${renderFrameHtml(card.frame)}</p>
+            </div>
+
+            <div class="live-feedback" id="liveFeedback"></div>
+
+            <textarea class="typing-area" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+              placeholder="Gõ phần câu khung tiếng Anh..."></textarea>
+
+            <div class="typing-tools">
+              <span></span>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-sm" onclick="skipLearnToRecall()">Sang kiểm tra ngay</button>
+                <button class="btn btn-primary btn-sm" onclick="checkLearnTyping(true)">Kiểm tra</button>
+              </div>
+            </div>
+
+            ${renderExampleBlock(card)}
+            ${card.note ? `<div class="note-box"><strong>Lưu ý sử dụng:</strong> ${escapeHtml(card.note)}</div>` : ''}
+          </article>
+        `;
+
+        const inp = document.getElementById('typingInput');
+        inp.addEventListener('input', () => handleLiveLearnInput());
+        inp.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            checkLearnTyping(true);
+          }
+        });
+        updateLiveFeedback(card.frame, '');
+        setTimeout(() => inp.focus(), 40);
+
+        if (voiceSettings.autoSpeak) {
+          speakText(card.frame, true, true);
+        }
+      } else {
+        const previewIntervals = computePreviewIntervals(prog);
+
+        host.innerHTML = `
+          <article class="study-card">
+            <div class="card-header">
+              <div class="tag-cluster">
+                <span class="tag">${escapeHtml(card.subtag)}</span>
+                <span class="tag tag-level">${LEVEL_LABELS[level]}</span>
+                ${phaseTag}
+              </div>
+              ${recallRevealed ? `<button class="btn btn-sm" onclick="speakCurrentFrame()">Nghe câu khung</button>` : ''}
+            </div>
+
+            <p class="card-context">${escapeHtml(card.context)}</p>
+            <div class="card-hint">Gợi ý khung ý: ${escapeHtml(card.hint || 'Tự nhẩm và gõ lại trọn vẹn phần tiếng Anh của câu khung')}</div>
+
+            ${!recallRevealed ? `
+              <textarea class="typing-area" id="recallInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                placeholder="Gõ lại phần câu khung tiếng Anh từ trí nhớ..."></textarea>
+              <div class="typing-tools">
+                <span></span>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-primary" onclick="revealRecall()">Hiện đáp án &amp; chấm điểm</button>
+                </div>
+              </div>
+            ` : `
+              ${lastDiffResult ? renderDiffBlock(lastDiffResult) : ''}
+              <div class="frame-box" style="margin-top:14px;">
+                <div class="frame-label-row">
+                  <span class="section-eyebrow">Câu khung tiếng Anh chuẩn</span>
+                  <button class="btn btn-sm" onclick="speakCurrentFrame()">Nghe lại</button>
+                </div>
+                <p class="frame-text">${renderFrameHtml(card.frame)}</p>
+              </div>
+              ${renderExampleBlock(card)}
+              ${card.note ? `<div class="note-box"><strong>Lưu ý sử dụng:</strong> ${escapeHtml(card.note)}</div>` : ''}
+
+              <div style="margin-top:18px;">
+                <div class="section-eyebrow" style="margin-bottom:6px;">Đánh giá mức độ nhớ trọn cụm (SM-2)</div>
+                <div class="srs-grid">
+                  ${renderSrsButton('again', '1', 'Quên / Khựng lại', 'Gõ lại sớm', lastDiffResult)}
+                  ${renderSrsButton('hard', '2', 'Khó nhẩm', previewIntervals.hard, lastDiffResult)}
+                  ${renderSrsButton('good', '3', 'Nhớ trôi chảy', previewIntervals.good, lastDiffResult)}
+                  ${renderSrsButton('easy', '4', 'Quá dễ', previewIntervals.easy, lastDiffResult)}
+                </div>
+              </div>
+            `}
+          </article>
+        `;
+
+        if (!recallRevealed) {
+          const rInp = document.getElementById('recallInput');
+          rInp.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+              e.preventDefault();
+              revealRecall();
+            }
+          });
+          setTimeout(() => rInp.focus(), 40);
+        }
+      }
+    }
+
+    function renderExampleBlock(card) {
+      if (!card.example) return '';
+      return `
+        <div class="example-box">
+          <div class="example-head">
+            <span class="example-topic">${card.exampleTopic ? 'Ví dụ — ' + escapeHtml(card.exampleTopic) : 'Ví dụ áp dụng'}</span>
+            <button class="btn btn-sm" onclick="speakCurrentExample()">Nghe ví dụ</button>
+          </div>
+          <p class="example-text">${escapeHtml(card.example)}</p>
+        </div>
+      `;
+    }
+
+    function renderDiffBlock(diff) {
+      const cls = diff.accuracy >= 85 ? 'acc-high' : (diff.accuracy >= 65 ? 'acc-mid' : 'acc-low');
+      const wordsHtml = diff.ops.map(op => {
+        if (op.type === 'ok') return `<span class="w-ok">${escapeHtml(op.text)}</span>`;
+        if (op.type === 'del') return `<span class="w-del" title="Gõ sai/thừa">${escapeHtml(op.text)}</span>`;
+        return `<span class="w-ins" title="Từ bị thiếu">${escapeHtml(op.text)}</span>`;
+      }).join(' ');
+      return `
+        <div class="diff-box">
+          <div class="diff-header">
+            <div class="legend-inline"><span class="section-eyebrow">So sánh từng từ</span><span class="w-ok">Đúng</span><span class="w-del">Sai/thừa</span><span class="w-ins">Thiếu</span></div>
+            <span class="acc-badge ${cls}">Độ chính xác: ${diff.accuracy}%</span>
+          </div>
+          <div class="diff-words">${wordsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderSrsButton(grade, keyNum, title, subText, diff) {
+      const rec = diff ? recommendedGrade(diff.accuracy) === grade : false;
+      return `
+        <button class="srs-btn ${grade} ${rec ? 'recommended' : ''}" onclick="gradeCard('${grade}')">
+          <span class="srs-key">${keyNum}</span>
+          <span class="srs-title">${title}</span>
+          <span class="srs-sub">${subText}</span>
+          ${rec ? `<span class="srs-rec-tag">Gợi ý</span>` : ''}
+        </button>
+      `;
+    }
+
+    // ==================== PHASE 1 (LEARN 3 REPS — SKIP [...]) ====================
+    function togglePeek() {
+      const box = document.getElementById('learnFrameBox');
+      if (box) box.classList.toggle('peek');
+    }
+
+    function updateLiveFeedback(frameRaw, userRaw) {
+      const fb = document.getElementById('liveFeedback');
+      if (!fb) return;
+      const plan = buildTypingPlan(frameRaw);
+      // Clean user input of smart quotes & collapse consecutive spaces while typing
+      const user = userRaw
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/^\s+/, '');
+
+      let html = '';
+      for (const seg of plan.segments) {
+        if (seg.type === 'slot') {
+          const passed = user.length > 0 && user.length >= seg.triggerIdx;
+          html += ` <span class="slot ${passed ? 'slot-passed' : ''}" >${escapeHtml(seg.text)}</span> `;
+        } else {
+          for (let offset = 0; offset < seg.text.length; offset++) {
+            const idx = seg.startIdx + offset;
+            const ch = seg.text[offset];
+            if (idx < user.length) {
+              const match = user[idx].toLowerCase() === ch.toLowerCase();
+              html += `<span class="${match ? 'ch-ok' : 'ch-err'}">${escapeHtml(ch)}</span>`;
+            } else {
+              html += `<span class="ch-rem">${escapeHtml(ch)}</span>`;
+            }
+          }
+        }
+      }
+      fb.innerHTML = html;
+    }
+
+    function isLearnMatch(frameRaw, userRaw) {
+      const plan = buildTypingPlan(frameRaw);
+      const exactTarget = plan.requiredStr.toLowerCase();
+      const exactUser = normText(userRaw).toLowerCase();
+      if (exactTarget === exactUser) return true;
+      // Also allow matching if all English words match cleanly (ignoring optional punctuation right next to skipped slots)
+      const looseTarget = normalizeLooseCompare(plan.requiredStr);
+      const looseUser = normalizeLooseCompare(userRaw);
+      return looseTarget.length > 0 && looseTarget === looseUser;
+    }
+
+    function handleLiveLearnInput() {
+      const card = cards.find(c => c.id === currentCardId);
+      const inp = document.getElementById('typingInput');
+      if (!card || !inp) return;
+      updateLiveFeedback(card.frame, inp.value);
+      if (isLearnMatch(card.frame, inp.value)) {
+        completeOneLearnRep();
+      }
+    }
+
+    function checkLearnTyping(manual) {
+      const card = cards.find(c => c.id === currentCardId);
+      const inp = document.getElementById('typingInput');
+      if (!card || !inp) return;
+      if (isLearnMatch(card.frame, inp.value)) {
+        completeOneLearnRep();
+      } else if (manual) {
+        showToast('Còn từ tiếng Anh chưa khớp (được tô đỏ) — xem lại nhé.');
+        inp.focus();
+      }
+    }
+
+    function completeOneLearnRep() {
+      const card = cards.find(c => c.id === currentCardId);
+      if (!card) return;
+      const p = progress[card.id] || defaultProgressEntry();
+      p.learnCount = (p.learnCount || 0) + 1;
+      if (p.learnCount >= 3) {
+        p.phase = 'review';
+        p.learnCount = 3;
+        p.due = Date.now();
+        progress[card.id] = p;
+        persistAll();
+        recallRevealed = false;
+        lastDiffResult = null;
+        showToast('Xong 3/3 lần gõ! Chuyển sang kiểm tra thuộc từ trí nhớ.');
+        updateStats();
+        renderStudyCard();
+      } else {
+        progress[card.id] = p;
+        persistAll();
+        showToast(`Chuẩn! Hoàn thành lần ${p.learnCount}/3.`);
+        renderStudyCard();
+      }
+    }
+
+    function skipLearnToRecall() {
+      const card = cards.find(c => c.id === currentCardId);
+      if (!card) return;
+      const p = progress[card.id] || defaultProgressEntry();
+      p.phase = 'review';
+      p.learnCount = 3;
+      p.due = Date.now();
+      progress[card.id] = p;
+      persistAll();
+      recallRevealed = false;
+      lastDiffResult = null;
+      updateStats();
+      renderStudyCard();
+    }
+
+    // ==================== PHASE 2 (RECALL & SM-2) LOGIC ====================
+    function revealRecall() {
+      hasUserInteracted = true;
+      const card = cards.find(c => c.id === currentCardId);
+      if (!card) return;
+      const inp = document.getElementById('recallInput');
+      const userVal = inp ? inp.value.trim() : '';
+      if (userVal) {
+        lastDiffResult = computeWordDiff(card.frame, userVal);
+      } else {
+        const cleanTarget = buildTypingPlan(card.frame).requiredStr;
+        lastDiffResult = {
+          ops: tokenizeEnglishOnly(cleanTarget).map(t => ({ type: 'ins', text: t.raw })),
+          accuracy: 0
+        };
+      }
+      recallRevealed = true;
+      renderStudyCard();
+      if (voiceSettings.autoSpeak) {
+        speakText(card.frame, true, true);
+      }
+    }
+
+    function formatInterval(days) {
+      if (days < 1) return 'Trong phiên';
+      if (days === 1) return '1 ngày';
+      if (days < 30) return `${days} ngày`;
+      const months = (days / 30).toFixed(1).replace(/\.0$/, '');
+      return `${months} tháng`;
+    }
+
+    function computeNextSM2(prog, grade) {
+      let reps = prog.reps || 0;
+      let interval = prog.interval || 0;
+      let ef = prog.ef || 2.5;
+
+      if (grade === 'again') {
+        reps = 0;
+        interval = 0;
+        ef = Math.max(1.3, ef - 0.2);
+      } else if (grade === 'hard') {
+        if (reps === 0) {
+          reps = 1;
+          interval = 1;
+        } else {
+          reps += 1;
+          interval = Math.max(1, Math.round(interval * 1.2));
+        }
+        ef = Math.max(1.3, ef - 0.15);
+      } else if (grade === 'good') {
+        if (reps === 0) {
+          reps = 1;
+          interval = 1;
+        } else if (reps === 1) {
+          reps = 2;
+          interval = 3;
+        } else if (reps === 2) {
+          reps = 3;
+          interval = 6;
+        } else {
+          reps += 1;
+          interval = Math.max(interval + 1, Math.round(interval * ef));
+        }
+      } else if (grade === 'easy') {
+        if (reps === 0) {
+          reps = 2;
+          interval = 4;
+        } else {
+          reps += 1;
+          interval = Math.max(interval + 2, Math.round(Math.max(interval, 3) * ef * 1.3));
+        }
+        ef = Math.min(3.0, ef + 0.15);
+      }
+      return { reps, interval, ef };
+    }
+
+    function computePreviewIntervals(prog) {
+      return {
+        hard: formatInterval(computeNextSM2(prog, 'hard').interval),
+        good: formatInterval(computeNextSM2(prog, 'good').interval),
+        easy: formatInterval(computeNextSM2(prog, 'easy').interval)
+      };
+    }
+
+    function gradeCard(grade) {
+      hasUserInteracted = true;
+      const card = cards.find(c => c.id === currentCardId);
+      if (!card) return;
+      stopSpeech();
+      const p = progress[card.id] || defaultProgressEntry();
+      const next = computeNextSM2(p, grade);
+      p.reps = next.reps;
+      p.interval = next.interval;
+      p.ef = next.ef;
+      p.lastScore = lastDiffResult ? lastDiffResult.accuracy : null;
+
+      if (grade === 'again') {
+        p.phase = 'learn';
+        p.learnCount = 0;
+        p.due = Date.now();
+        progress[card.id] = p;
+        persistAll();
+        const idx = queue.indexOf(card.id);
+        if (idx !== -1) queue.splice(idx, 1);
+        const insertAt = Math.min(2, queue.length);
+        queue.splice(insertAt, 0, card.id);
+        showToast('Đưa thẻ quay lại gõ ghi nhớ sớm trong phiên này.');
+      } else {
+        p.phase = 'review';
+        p.due = Date.now() + next.interval * 24 * 60 * 60 * 1000;
+        progress[card.id] = p;
+        persistAll();
+        sessionDone += 1;
+        const idx = queue.indexOf(card.id);
+        if (idx !== -1) queue.splice(idx, 1);
+        const lv = getCardLevel(p);
+        showToast(`Đã lưu (${LEVEL_LABELS[lv]}), ôn lại sau ${formatInterval(next.interval)}.`);
+      }
+
+      currentCardId = queue[0] || null;
+      recallRevealed = false;
+      lastDiffResult = null;
+      updateStats();
+      renderStudyCard();
+    }
+
+    function skipCard() {
+      hasUserInteracted = true;
+      stopSpeech();
+      if (queue.length <= 1) return;
+      const first = queue.shift();
+      queue.push(first);
+      currentCardId = queue[0];
+      recallRevealed = false;
+      lastDiffResult = null;
+      renderStudyCard();
+    }
+
+    function resetProgress() {
+      if (!confirm('Bạn có chắc muốn đặt lại toàn bộ tiến độ học SM-2 của tất cả thẻ về Cấp 0? (Danh sách 78 thẻ và thẻ tự thêm vẫn được giữ nguyên)')) return;
+      stopSpeech();
+      progress = {};
+      for (const c of cards) progress[c.id] = defaultProgressEntry();
+      sessionDone = 0;
+      persistAll();
+      rebuildQueue(true);
+      showToast('Đã đặt lại toàn bộ tiến độ học.');
+    }
+
+    function speakCurrentFrame() {
+      hasUserInteracted = true;
+      const card = cards.find(c => c.id === currentCardId);
+      if (card) speakText(card.frame, true, false);
+    }
+
+    function speakCurrentExample() {
+      hasUserInteracted = true;
+      const card = cards.find(c => c.id === currentCardId);
+      if (card && card.example) speakText(card.example, false, false);
+    }
+
+    // ==================== LIBRARY & CRUD & JSON ====================
+    function switchTab(tab) {
+      stopSpeech();
+      const isStudy = tab === 'study';
+      document.getElementById('studyView').classList.toggle('hidden', !isStudy);
+      document.getElementById('libraryView').classList.toggle('hidden', isStudy);
+      document.getElementById('tabStudy').classList.toggle('active', isStudy);
+      document.getElementById('tabLibrary').classList.toggle('active', !isStudy);
+      if (isStudy) {
+        renderFilterChips();
+        rebuildQueue(false);
+      } else {
+        renderLibrary();
+      }
+    }
+
+    function renderLibrary() {
+      const q = (document.getElementById('libSearch').value || '').toLowerCase().trim();
+      const flt = document.getElementById('libFilter').value;
+      const list = cards.filter(c => {
+        if (flt === 'Task 1' || flt === 'Task 2' || flt === 'Cụm nối') {
+          if (c.category !== flt) return false;
+        } else if (flt !== 'ALL') {
+          if (c.subtag !== flt) return false;
+        }
+        if (!q) return true;
+        return [c.subtag, c.context, c.frame, c.note, c.exampleTopic, c.example].join(' ').toLowerCase().includes(q);
+      });
+
+      document.getElementById('libResultMeta').textContent = `Hiển thị ${list.length} / ${cards.length} thẻ`;
+      const host = document.getElementById('libList');
+      if (list.length === 0) {
+        host.innerHTML = `<div class="panel" style="text-align:center; color:var(--ink-soft);">Không tìm thấy thẻ nào khớp bộ lọc.</div>`;
+        return;
+      }
+
+      host.innerHTML = list.map(c => {
+        const p = progress[c.id] || defaultProgressEntry();
+        const lv = getCardLevel(p);
+        const dueStr = p.phase === 'learn'
+          ? `Gõ ${p.learnCount}/3`
+          : (p.due <= Date.now() ? 'Đến hạn hôm nay' : 'Ôn: ' + new Date(p.due).toLocaleDateString('vi-VN'));
+        return `
+          <div class="lib-item">
+            <div class="lib-item-head">
+              <div class="tag-cluster">
+                <span class="tag">${escapeHtml(c.subtag)}</span>
+                <span class="tag tag-level">${LEVEL_LABELS[lv]}</span>
+                <span style="font-size:12px; color:var(--ink-faint); font-family:var(--font-mono);">${dueStr}</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm" onclick="speakById('${c.id}', false)">Nghe khung</button>
+                ${c.example ? `<button class="btn btn-sm" onclick="speakById('${c.id}', true)">Nghe ví dụ</button>` : ''}
+                <button class="btn btn-sm" onclick="openCardModal('${c.id}')">Sửa</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteCard('${c.id}')">Xóa</button>
+              </div>
+            </div>
+            <div style="font-size:13px; font-weight:600; color:var(--ink-soft);">${escapeHtml(c.context)}</div>
+            <div class="lib-frame">${renderFrameHtml(c.frame)}</div>
+            ${c.example ? `<div class="lib-example"><strong style="font-family:var(--font-ui); font-size:12px; color:var(--forest);">Ví dụ${c.exampleTopic ? ' (' + escapeHtml(c.exampleTopic) + ')' : ''}:</strong> ${escapeHtml(c.example)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function speakById(id, isExample) {
+      hasUserInteracted = true;
+      const c = cards.find(x => x.id === id);
+      if (!c) return;
+      if (isExample) speakText(c.example, false, false);
+      else speakText(c.frame, true, false);
+    }
+
+    function openCardModal(id = '') {
+      const modal = document.getElementById('cardModalBackdrop');
+      const card = id ? cards.find(c => c.id === id) : null;
+      document.getElementById('modalTitle').textContent = card ? 'Chỉnh sửa thẻ câu khung' : 'Thêm thẻ câu khung mới';
+      document.getElementById('editCardId').value = card ? card.id : '';
+      document.getElementById('fCategory').value = card ? card.category : 'Task 2';
+      document.getElementById('fSubtag').value = card ? card.subtag : 'Task 2 - Opinion';
+      document.getElementById('fContext').value = card ? card.context : '';
+      document.getElementById('fHint').value = card ? card.hint : '';
+      document.getElementById('fFrame').value = card ? card.frame : '';
+      document.getElementById('fNote').value = card ? card.note : '';
+      document.getElementById('fExTopic').value = card ? (card.exampleTopic || '') : '';
+      document.getElementById('fExample').value = card ? (card.example || '') : '';
+      modal.classList.add('open');
+    }
+
+    function closeCardModal() {
+      document.getElementById('cardModalBackdrop').classList.remove('open');
+    }
+
+    function saveCardModal() {
+      const id = document.getElementById('editCardId').value;
+      const category = document.getElementById('fCategory').value;
+      const subtag = document.getElementById('fSubtag').value.trim() || category;
+      const context = document.getElementById('fContext').value.trim();
+      const hint = document.getElementById('fHint').value.trim();
+      const frame = document.getElementById('fFrame').value.trim();
+      const note = document.getElementById('fNote').value.trim();
+      const exampleTopic = document.getElementById('fExTopic').value.trim();
+      const example = document.getElementById('fExample').value.trim();
+
+      if (!frame || !context) {
+        showToast('Vui lòng nhập đầy đủ Ngữ cảnh và Câu khung.');
+        return;
+      }
+
+      if (id) {
+        const idx = cards.findIndex(c => c.id === id);
+        if (idx !== -1) {
+          cards[idx] = { ...cards[idx], category, subtag, context, hint, frame, note, exampleTopic, example };
+        }
+        showToast('Đã cập nhật thẻ.');
+      } else {
+        const newId = 'custom-' + Date.now();
+        cards.unshift({ id: newId, category, subtag, isPdfNew: false, context, hint, frame, note, exampleTopic, example });
+        progress[newId] = defaultProgressEntry();
+        showToast('Đã thêm thẻ mới vào kho.');
+      }
+
+      persistAll();
+      closeCardModal();
+      updateStats();
+      renderFilterChips();
+      renderLibrary();
+    }
+
+    function deleteCard(id) {
+      if (!confirm('Xóa thẻ này khỏi kho học?')) return;
+      cards = cards.filter(c => c.id !== id);
+      delete progress[id];
+      persistAll();
+      updateStats();
+      renderFilterChips();
+      renderLibrary();
+      showToast('Đã xóa thẻ.');
+    }
+
+    function exportJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        version: 'v3-78cards',
+        cards,
+        progress
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ielts-writing-frames-${cards.length}cards.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file JSON đầy đủ thẻ, ví dụ và tiến độ.');
+    }
+
+    function triggerImport(mode) {
+      importMode = mode;
+      const inp = document.getElementById('jsonFileInput');
+      inp.value = '';
+      inp.click();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const incomingCards = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : null);
+          if (!incomingCards) throw new Error('Invalid JSON structure');
+          const incomingProg = parsed && !Array.isArray(parsed) && parsed.progress ? parsed.progress : {};
+
+          if (importMode === 'replace') {
+            cards = incomingCards.map((c, i) => ({
+              id: c.id || ('imp-' + Date.now() + '-' + i),
+              category: c.category || 'Task 2',
+              subtag: c.subtag || c.category || 'Task 2',
+              isPdfNew: !!c.isPdfNew,
+              context: c.context || '',
+              hint: c.hint || '',
+              frame: c.frame || '',
+              note: c.note || '',
+              exampleTopic: c.exampleTopic || '',
+              example: c.example || ''
+            })).filter(c => c.frame);
+            progress = {};
+            for (const c of cards) progress[c.id] = incomingProg[c.id] || defaultProgressEntry();
+            showToast(`Đã ghi đè ${cards.length} thẻ từ file JSON.`);
+          } else {
+            const existingMap = new Map(cards.map(c => [c.id, c]));
+            let added = 0;
+            for (const c of incomingCards) {
+              if (!c.frame) continue;
+              const cid = c.id || ('imp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7));
+              if (!existingMap.has(cid)) {
+                cards.push({
+                  id: cid,
+                  category: c.category || 'Task 2',
+                  subtag: c.subtag || c.category || 'Task 2',
+                  isPdfNew: !!c.isPdfNew,
+                  context: c.context || '',
+                  hint: c.hint || '',
+                  frame: c.frame,
+                  note: c.note || '',
+                  exampleTopic: c.exampleTopic || '',
+                  example: c.example || ''
+                });
+                progress[cid] = incomingProg[cid] || defaultProgressEntry();
+                added++;
+              }
+            }
+            showToast(`Đã gộp thêm ${added} thẻ mới.`);
+          }
+          persistAll();
+          updateStats();
+          renderFilterChips();
+          renderLibrary();
+        } catch (err) {
+          showToast('File JSON không đúng định dạng.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== KEYBOARD SHORTCUTS & TOAST ====================
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+      if (e.altKey && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        speakCurrentFrame();
+        return;
+      }
+
+      if (isTyping) return;
+      if (document.getElementById('studyView').classList.contains('hidden')) return;
+      if (document.getElementById('cardModalBackdrop').classList.contains('open')) return;
+
+      const card = cards.find(c => c.id === currentCardId);
+      if (!card) return;
+      const prog = progress[card.id] || defaultProgressEntry();
+
+      if (prog.phase === 'review') {
+        if (e.code === 'Space' && !recallRevealed) {
+          e.preventDefault();
+          revealRecall();
+        } else if (recallRevealed) {
+          if (e.key === '1') gradeCard('again');
+          else if (e.key === '2') gradeCard('hard');
+          else if (e.key === '3') gradeCard('good');
+          else if (e.key === '4') gradeCard('easy');
+        }
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('voicePopover');
+      const btn = document.getElementById('voiceSettingsBtn');
+      if (pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)) {
+        pop.classList.remove('open');
+      }
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // ==================== BOOT ====================
+    loadData();
+    syncVoiceUI();
+    if ('speechSynthesis' in window) {
+      populateLocalVoiceDropdown();
+      window.speechSynthesis.onvoiceschanged = populateLocalVoiceDropdown;
+    }
+    renderFilterChips();
+    rebuildQueue(true);
+  </script>
+</body>
+</html>

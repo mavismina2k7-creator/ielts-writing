@@ -821,8 +821,8 @@
     }
 
     .frame-specimen.dimmed .frame-text {
-      opacity: 0.2;
-      filter: blur(2.6px);
+      opacity: 0.14;
+      filter: blur(5.5px);
       user-select: none;
       transition: opacity 0.2s, filter 0.2s;
     }
@@ -921,6 +921,7 @@
     .ch-ok { color: var(--emerald); font-weight: 500; }
     .ch-err { color: var(--crimson); background: var(--crimson-tint); text-decoration: underline; }
     .ch-rem { color: #B2A99A; }
+    .ch-mask { color: #C2B8A6; letter-spacing: 0.04em; }
 
     /* Typing Pad */
     .typing-area {
@@ -978,6 +979,18 @@
       border: 1px solid #C3DAD0;
       border-left: 4px solid var(--emerald);
       border-radius: var(--radius-sm);
+    }
+
+    .specimen-box.dimmed .specimen-text {
+      opacity: 0.14;
+      filter: blur(5.5px);
+      user-select: none;
+      transition: opacity 0.2s, filter 0.2s;
+    }
+
+    .specimen-box.dimmed.peek .specimen-text {
+      opacity: 1;
+      filter: none;
     }
 
     .specimen-head {
@@ -3753,7 +3766,7 @@
                 <div class="frame-head">
                   <span class="eyebrow">Câu khung — Lần ${rep + 1} / 3</span>
                   <div style="display:flex; align-items:center; gap:10px;">
-                    ${isDimmed ? `<button class="btn btn-ghost btn-sm" onclick="togglePeek()">Hiện rõ</button>` : ''}
+                    ${isDimmed ? `<button class="btn btn-ghost btn-sm" id="peekBtn" onclick="togglePeek()">Hiện rõ</button>` : ''}
                     <span class="rep-track">${segsHtml}<span class="rep-count-text">${rep}/3</span></span>
                   </div>
                 </div>
@@ -3773,7 +3786,7 @@
                 </div>
               </div>
 
-              ${renderExampleBlock(card)}
+              ${renderExampleBlock(card, isDimmed)}
               ${card.note ? `<div class="note-box"><strong>Lưu ý sử dụng:</strong> ${escapeHtml(card.note)}</div>` : ''}
             </div>
           </article>
@@ -3862,10 +3875,10 @@
       }
     }
 
-    function renderExampleBlock(card) {
+    function renderExampleBlock(card, isDimmed = false) {
       if (!card.example) return '';
       return `
-        <div class="specimen-box">
+        <div class="specimen-box ${isDimmed ? 'dimmed' : ''}" ${isDimmed ? 'id="learnExampleBox"' : ''}>
           <div class="specimen-head">
             <span class="specimen-topic">${card.exampleTopic ? 'Ví dụ — ' + escapeHtml(card.exampleTopic) : 'Ví dụ áp dụng'}</span>
             <button class="btn btn-ghost btn-sm" onclick="speakCurrentExample()">Nghe ví dụ</button>
@@ -3913,12 +3926,22 @@
     // ==================== PHASE 1 (LEARN 3 REPS) ====================
     function togglePeek() {
       const box = document.getElementById('learnFrameBox');
-      if (box) box.classList.toggle('peek');
+      const exBox = document.getElementById('learnExampleBox');
+      const btn = document.getElementById('peekBtn');
+      if (!box) return;
+      const peeking = box.classList.toggle('peek');
+      if (exBox) exBox.classList.toggle('peek', peeking);
+      if (btn) btn.textContent = peeking ? 'Che lại' : 'Hiện rõ';
+      const card = cards.find(c => c.id === currentCardId);
+      const inp = document.getElementById('typingInput');
+      if (card) updateLiveFeedback(card.frame, inp ? inp.value : '');
     }
 
     function updateLiveFeedback(frameRaw, userRaw) {
       const fb = document.getElementById('liveFeedback');
       if (!fb) return;
+      const frameBox = document.getElementById('learnFrameBox');
+      const hideRemaining = !!(frameBox && frameBox.classList.contains('dimmed') && !frameBox.classList.contains('peek'));
       const plan = buildTypingPlan(frameRaw);
       const user = userRaw
         .replace(/[\u2018\u2019]/g, "'")
@@ -3938,6 +3961,8 @@
             if (idx < user.length) {
               const match = user[idx].toLowerCase() === ch.toLowerCase();
               html += `<span class="${match ? 'ch-ok' : 'ch-err'}">${escapeHtml(ch)}</span>`;
+            } else if (hideRemaining && /[a-zA-Z0-9]/.test(ch)) {
+              html += `<span class="ch-mask">_</span>`;
             } else {
               html += `<span class="ch-rem">${escapeHtml(ch)}</span>`;
             }

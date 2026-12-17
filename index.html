@@ -3944,7 +3944,8 @@
             const ch = seg.text[offset];
             if (idx < user.length) {
               const match = user[idx].toLowerCase() === ch.toLowerCase();
-              html += `<span class="${match ? 'ch-ok' : 'ch-err'}">${escapeHtml(ch)}</span>`;
+              const shown = (!match && hideRemaining) ? user[idx] : ch;
+              html += `<span class="${match ? 'ch-ok' : 'ch-err'}">${escapeHtml(shown)}</span>`;
             } else if (hideRemaining && /[a-zA-Z0-9]/.test(ch)) {
               html += `<span class="ch-mask">_</span>`;
             } else {

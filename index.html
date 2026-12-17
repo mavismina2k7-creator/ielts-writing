@@ -2,35 +2,57 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTS Writing Frames</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #F6F4EF;
-      --surface: #FFFDF9;
-      --surface-muted: #EFECE4;
-      --ink: #1F2421;
-      --ink-soft: #59544C;
-      --ink-faint: #8C857A;
-      --rule: #DDD6C8;
-      --rule-strong: #C4BBA9;
-      --forest: #1E4D3B;
-      --forest-hover: #163A2C;
-      --forest-tint: #E9F1ED;
-      --rust: #A63D2F;
-      --rust-tint: #F9EAE7;
-      --amber: #A6651A;
-      --amber-tint: #FBF2E4;
-      --slate: #285669;
-      --slate-tint: #E9F2F5;
-      --font-ui: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      /* Studio Palette — Swiss-Japanese Editorial Press */
+      --rail-bg: #141716;
+      --rail-surface: #1D211F;
+      --rail-hover: #252A28;
+      --rail-border: #2A302D;
+      --rail-ink: #F2ECE1;
+      --rail-muted: #9A958A;
+      --rail-faint: #6F6B62;
+
+      --canvas: #F3EDE2;
+      --canvas-grid: rgba(31, 36, 33, 0.045);
+      --paper: #FFFDF8;
+      --paper-muted: #F6F1E7;
+      --paper-shadow: #DCD2C0;
+
+      --ink: #1B1F1D;
+      --ink-soft: #4F4B43;
+      --ink-faint: #7E786D;
+      --rule: #DDD3C2;
+      --rule-strong: #232725;
+
+      /* Distinct Editorial Accents */
+      --vermilion: #D44A27;
+      --vermilion-hover: #B83D1E;
+      --vermilion-tint: #FCECE7;
+      --cobalt: #1E4E79;
+      --cobalt-tint: #E9F1F8;
+      --ochre: #B87614;
+      --ochre-tint: #FBF3E3;
+      --emerald: #1B6348;
+      --emerald-hover: #144D38;
+      --emerald-tint: #E8F3EE;
+      --crimson: #B4372C;
+      --crimson-tint: #FBEAE8;
+
+      --font-display: 'Fraunces', Georgia, serif;
       --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-ui: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --radius: 6px;
-      --max-w: 940px;
+
+      --rail-w: 282px;
+      --radius: 8px;
+      --radius-sm: 5px;
     }
 
     * { box-sizing: border-box; }
@@ -38,10 +60,15 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--paper);
+      min-height: 100%;
+      background-color: var(--canvas);
+      background-image:
+        linear-gradient(to right, var(--canvas-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--canvas-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
       color: var(--ink);
       font-family: var(--font-ui);
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -54,481 +81,870 @@
 
     button { cursor: pointer; }
 
-    /* ===== HEADER ===== */
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--rule);
+    /* ===== SHELL LAYOUT ===== */
+    .studio-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===== LEFT STUDIO RAIL ===== */
+    .studio-rail {
+      width: var(--rail-w);
+      flex-shrink: 0;
+      background: var(--rail-bg);
+      color: var(--rail-ink);
+      border-right: 1px solid var(--rail-border);
+      display: flex;
+      flex-direction: column;
       position: sticky;
       top: 0;
-      z-index: 30;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 40;
+      scrollbar-width: thin;
+      scrollbar-color: #353C38 transparent;
     }
 
-    .topbar-inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 12px 20px;
+    .rail-masthead {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--rail-border);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
       gap: 10px;
     }
 
-    .brand-title {
-      font-family: var(--font-serif);
-      font-size: 22px;
+    .masthead-title {
+      font-family: var(--font-display);
+      font-size: 21px;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--rail-ink);
+      margin: 0;
     }
 
-    .brand-badge {
+    .masthead-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rail-muted);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #8FD4B6;
+      background: rgba(27, 99, 72, 0.24);
+      border: 1px solid rgba(143, 212, 182, 0.28);
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-top: 8px;
+    }
+
+    .save-pill.warn {
+      color: #F6B2A6;
+      background: rgba(180, 55, 44, 0.28);
+      border-color: rgba(246, 178, 166, 0.35);
+    }
+
+    .rail-close-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--rail-border);
+      color: var(--rail-ink);
+      border-radius: var(--radius-sm);
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Ring Widget */
+    .rail-rhythm {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--rail-border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+    }
+
+    .ring-box svg {
+      transform: rotate(-90deg);
+      width: 62px;
+      height: 62px;
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: #2A302D;
+      stroke-width: 5;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: var(--vermilion);
+      stroke-width: 5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rail-ink);
+    }
+
+    .rhythm-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      flex: 1;
+    }
+
+    .rm-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rm-label {
+      font-size: 10.5px;
+      color: var(--rail-muted);
+      line-height: 1.2;
+    }
+
+    .rm-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--rail-ink);
+      margin-top: 1px;
+    }
+
+    .rm-val.highlight { color: #F28B6D; }
+
+    /* Nav Section */
+    .rail-nav {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--rail-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--rail-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+      text-align: left;
+    }
+
+    .nav-btn:hover {
+      background: var(--rail-hover);
+      color: var(--rail-ink);
+    }
+
+    .nav-btn.active {
+      background: var(--rail-surface);
+      border-color: #363E3A;
+      color: var(--rail-ink);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .nav-count {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--forest);
-      background: var(--forest-tint);
-      border: 1px solid #C6DDD2;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #232826;
+      color: var(--rail-muted);
+    }
+
+    .nav-btn.active .nav-count {
+      background: var(--vermilion);
+      color: #FFFDF8;
+    }
+
+    /* Deck Filter Tree */
+    .rail-decks {
+      padding: 12px 12px 16px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .rail-section-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rail-faint);
+      padding: 4px 10px 8px;
+    }
+
+    .deck-group {
+      margin-bottom: 10px;
+    }
+
+    .deck-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: #D2CCC0;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.12s, color 0.12s;
+      text-align: left;
+    }
+
+    .deck-btn:hover {
+      background: var(--rail-hover);
+      color: #FFFFFF;
+    }
+
+    .deck-btn.active {
+      background: #F3EDE2;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .deck-btn.sub {
+      padding: 5px 10px 5px 24px;
+      font-size: 12.5px;
+      color: var(--rail-muted);
+      font-weight: 400;
+    }
+
+    .deck-btn.sub:hover {
+      color: var(--rail-ink);
+    }
+
+    .deck-btn.sub.active {
+      background: #F3EDE2;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .deck-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .deck-bar {
+      width: 3px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .bar-all { background: #8A8478; }
+    .bar-t1 { background: var(--vermilion); }
+    .bar-t2 { background: #4F8CC9; }
+    .bar-link { background: #D99B38; }
+
+    .deck-cnt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    /* Docked Audio Console */
+    .rail-audio {
+      border-top: 1px solid var(--rail-border);
+      background: #101211;
+      padding: 12px 14px 14px;
+    }
+
+    .audio-dock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .audio-dock-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rail-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .audio-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--rail-border);
+      color: var(--rail-muted);
+      font-size: 11px;
       padding: 2px 7px;
-      border-radius: 3px;
+      border-radius: 4px;
+    }
+
+    .audio-toggle-btn:hover {
+      color: var(--rail-ink);
+      border-color: #444C48;
+    }
+
+    .audio-quick-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .rail-select {
+      background: var(--rail-surface);
+      border: 1px solid var(--rail-border);
+      color: var(--rail-ink);
+      border-radius: 4px;
+      padding: 5px 7px;
+      font-size: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .audio-extra {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rail-border);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .audio-extra.open { display: flex; }
+
+    .audio-row-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--rail-muted);
+      gap: 8px;
+    }
+
+    .rail-mini-btn {
+      background: var(--rail-surface);
+      border: 1px solid #353D39;
+      color: var(--rail-ink);
+      padding: 5px 9px;
+      border-radius: 4px;
+      font-size: 12px;
       font-weight: 500;
     }
 
-    .nav-actions {
+    .rail-mini-btn:hover { background: var(--rail-hover); }
+
+    /* ===== MOBILE HEADER ===== */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: var(--rail-bg);
+      color: var(--rail-ink);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rail-border);
+    }
+
+    .mobile-menu-btn {
+      background: var(--rail-surface);
+      border: 1px solid var(--rail-border);
+      color: var(--rail-ink);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rail-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 14, 13, 0.55);
+      z-index: 38;
+    }
+
+    .rail-backdrop.open { display: block; }
+
+    /* ===== RIGHT MAIN STAGE ===== */
+    .studio-main {
+      flex: 1;
+      min-width: 0;
+      padding: 26px 34px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stage-inner {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .stage-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-faint);
+      margin-bottom: 3px;
+    }
+
+    .stage-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .stage-controls {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .tab-group {
+    .seg-control {
       display: inline-flex;
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: var(--paper);
+      background: var(--paper-muted);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 2px;
     }
 
-    .tab-btn {
+    .seg-btn {
       border: none;
       background: transparent;
-      padding: 6px 14px;
-      font-size: 13.5px;
-      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--ink-soft);
-      transition: background 0.15s, color 0.15s;
+      transition: all 0.14s;
     }
 
-    .tab-btn.active {
+    .seg-btn.active {
       background: var(--ink);
-      color: var(--surface);
+      color: var(--paper);
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       padding: 7px 13px;
-      border-radius: var(--radius);
-      border: 1px solid var(--rule-strong);
-      background: var(--surface);
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper);
       color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 500;
-      transition: background 0.15s, border-color 0.15s;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.08s, background 0.14s, box-shadow 0.14s;
     }
 
-    .btn:hover { background: var(--surface-muted); }
+    .btn:hover { background: var(--paper-muted); }
+    .btn:active { transform: translateY(1px); }
 
     .btn-primary {
-      background: var(--forest);
-      border-color: var(--forest);
-      color: #FFFDF9;
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #FFFDF8;
     }
 
     .btn-primary:hover {
-      background: var(--forest-hover);
-      border-color: var(--forest-hover);
+      background: var(--vermilion-hover);
+      border-color: var(--vermilion-hover);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFDF8;
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-hover);
+      border-color: var(--emerald-hover);
+    }
+
+    .btn-ghost {
+      border-color: var(--rule);
+      background: rgba(255, 253, 248, 0.72);
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--rule-strong);
+      color: var(--ink);
+      background: var(--paper);
     }
 
     .btn-danger {
-      color: var(--rust);
+      color: var(--crimson);
       border-color: #DFB5AE;
-      background: var(--surface);
+      background: var(--paper);
     }
 
-    .btn-danger:hover { background: var(--rust-tint); }
+    .btn-danger:hover { background: var(--crimson-tint); }
 
     .btn-sm {
       padding: 5px 10px;
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
-    /* ===== MAIN LAYOUT ===== */
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 20px 20px 64px;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-bottom: 16px;
-    }
-
-    /* ===== STATS & PROGRESS ===== */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+    /* Queue Progress Strip */
+    .queue-strip {
+      display: flex;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 11px 14px;
-    }
-
-    .stat-label {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-faint);
-      margin-bottom: 2px;
-    }
-
-    .stat-val {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .stat-val.accent { color: var(--forest); }
-
-    .progress-wrap { margin-bottom: 16px; }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: var(--ink-soft);
-      margin-bottom: 5px;
-    }
-
-    .progress-track {
-      height: 6px;
-      background: var(--surface-muted);
-      border-radius: 3px;
+    .queue-bar {
+      flex: 1;
+      height: 7px;
+      background: #E4DAC9;
+      border: 1px solid #C8BDA8;
+      border-radius: 99px;
       overflow: hidden;
-      border: 1px solid var(--rule);
     }
 
-    .progress-fill {
+    .queue-fill {
       height: 100%;
-      background: var(--forest);
+      background: var(--ink);
       width: 0%;
-      transition: width 0.25s ease;
+      transition: width 0.3s ease;
     }
 
-    /* ===== FILTERS ===== */
-    .controls-bar {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .filter-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .filter-group-label {
-      font-size: 11px;
+    .queue-text {
       font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-faint);
-      margin-right: 4px;
-    }
-
-    .chip {
-      border: 1px solid var(--rule);
-      background: var(--paper);
+      font-size: 11.5px;
       color: var(--ink-soft);
-      padding: 4px 9px;
-      border-radius: 4px;
-      font-size: 12.5px;
-      font-weight: 500;
-      transition: all 0.12s;
+      white-space: nowrap;
     }
 
-    .chip:hover {
-      border-color: var(--rule-strong);
-      color: var(--ink);
-    }
-
-    .chip.active {
-      background: var(--forest);
-      border-color: var(--forest);
-      color: #FFFDF9;
-    }
-
-    .chip.pdf-chip {
-      border-color: #C7B28E;
-      color: #7A4F12;
-      background: #FBF5EA;
-    }
-
-    .chip.pdf-chip.active {
-      background: #7A4F12;
-      border-color: #7A4F12;
-      color: #FFFDF9;
-    }
-
-    .mode-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px solid var(--rule);
-    }
-
-    .mode-toggle {
-      display: inline-flex;
-      gap: 6px;
-    }
-
-    /* ===== STUDY CARD ===== */
-    .study-card {
-      background: var(--surface);
-      border: 1px solid var(--rule-strong);
+    /* ===== HERO STUDIO CARD ===== */
+    .studio-card {
+      background: var(--paper);
+      border: 1.5px solid var(--rule-strong);
       border-radius: var(--radius);
-      padding: 26px 28px;
+      box-shadow: 6px 6px 0 var(--paper-shadow);
+      overflow: hidden;
+      position: relative;
     }
 
-    .card-header {
+    .card-accent-bar {
+      height: 5px;
+      width: 100%;
+      background: var(--vermilion);
+    }
+
+    .card-accent-bar.cat-t1 { background: var(--vermilion); }
+    .card-accent-bar.cat-t2 { background: var(--cobalt); }
+    .card-accent-bar.cat-link { background: var(--ochre); }
+
+    .card-body {
+      padding: 24px 28px 26px;
+    }
+
+    .card-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--rule);
       margin-bottom: 18px;
     }
 
-    .tag-cluster {
+    .stamp-group {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .tag {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 3px;
-      border: 1px solid var(--rule-strong);
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .tag-pdf {
-      border-color: #D2B88C;
-      background: #FBF3E4;
-      color: #7A4F12;
-    }
-
-    .tag-level {
+    .subtag-stamp {
       font-family: var(--font-mono);
       font-size: 11.5px;
-      background: var(--forest-tint);
-      border-color: #C4DBD0;
-      color: var(--forest);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid transparent;
     }
 
-    .tag-phase {
-      font-size: 11.5px;
-      background: var(--slate-tint);
-      border-color: #BDD3DC;
-      color: var(--slate);
+    .stamp-t1 { background: var(--vermilion-tint); color: var(--vermilion); border-color: #EFC2B5; }
+    .stamp-t2 { background: var(--cobalt-tint); color: var(--cobalt); border-color: #BDD3E7; }
+    .stamp-link { background: var(--ochre-tint); color: var(--ochre); border-color: #E5CD9F; }
+
+    /* 6-Pip Mastery Ladder */
+    .mastery-ladder {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      background: var(--paper-muted);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+    }
+
+    .ladder-pips {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .ladder-pip {
+      width: 6px;
+      height: 11px;
+      border-radius: 1.5px;
+      background: #DDD3C2;
+    }
+
+    .ladder-pip.on { background: var(--emerald); }
+
+    .ladder-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-left: 4px;
+    }
+
+    .phase-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--cobalt-tint);
+      padding: 3px 8px;
+      border-radius: 4px;
     }
 
     .card-context {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--ink);
-      margin: 0 0 6px;
+      margin: 0 0 14px;
+      line-height: 1.45;
     }
 
     .card-hint {
       font-family: var(--font-serif);
-      font-size: 17px;
-      color: var(--ink-soft);
+      font-size: 18px;
       font-style: italic;
+      color: var(--ink-soft);
+      background: var(--paper-muted);
+      border-left: 3px solid var(--cobalt);
+      padding: 12px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       margin: 0 0 16px;
-      padding: 10px 14px;
-      background: var(--paper);
-      border-left: 3px solid var(--rule-strong);
     }
 
-    /* ===== FRAME DISPLAY ===== */
-    .frame-box {
-      padding: 18px 20px;
-      background: #FAF8F3;
+    /* Frame Specimen Box */
+    .frame-specimen {
+      background: #FAF6EE;
       border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      margin-bottom: 16px;
-      position: relative;
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin-bottom: 14px;
     }
 
-    .frame-box.dimmed .frame-text {
-      opacity: 0.22;
-      filter: blur(2.5px);
-      transition: opacity 0.2s, filter 0.2s;
+    .frame-specimen.dimmed .frame-text {
+      opacity: 0.2;
+      filter: blur(2.6px);
       user-select: none;
+      transition: opacity 0.2s, filter 0.2s;
     }
 
-    .frame-box.dimmed.peek .frame-text {
+    .frame-specimen.dimmed.peek .frame-text {
       opacity: 1;
       filter: none;
     }
 
-    .frame-label-row {
+    .frame-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
-    .section-eyebrow {
+    .eyebrow {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.09em;
       color: var(--ink-faint);
       font-weight: 600;
     }
 
-    .rep-dots {
+    .rep-track {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .rep-seg {
+      width: 24px;
+      height: 6px;
+      border-radius: 99px;
+      background: #E0D7C6;
+      transition: background 0.2s;
+    }
+
+    .rep-seg.done { background: var(--emerald); }
+    .rep-seg.active { background: var(--vermilion); }
+
+    .rep-count-text {
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--forest);
+      font-size: 11.5px;
       font-weight: 600;
+      color: var(--ink-soft);
+      margin-left: 4px;
     }
-
-    .rep-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 1.5px solid var(--forest);
-      background: transparent;
-    }
-
-    .rep-dot.done { background: var(--forest); }
 
     .frame-text {
       font-family: var(--font-serif);
-      font-size: 23.5px;
-      line-height: 1.55;
+      font-size: 24.5px;
+      line-height: 1.52;
       color: var(--ink);
       margin: 0;
     }
 
     .slot {
-      color: var(--ink-faint);
-      background: var(--surface-muted);
-      border: 1px dashed var(--rule-strong);
-      padding: 0 6px;
-      border-radius: 3px;
+      display: inline-block;
+      color: var(--ink-soft);
+      background: #ECE4D5;
+      border: 1px dashed #B9AE9A;
+      padding: 0 7px;
+      border-radius: 4px;
       font-family: var(--font-ui);
-      font-size: 0.68em;
+      font-size: 0.62em;
       font-weight: 500;
       vertical-align: 2px;
       white-space: nowrap;
+      transition: all 0.15s;
     }
 
     .slot-passed {
-      color: var(--forest);
-      background: var(--forest-tint);
-      border-color: #B4D4C5;
+      color: var(--emerald);
+      background: var(--emerald-tint);
+      border-color: #9CCAB6;
     }
 
-    /* Live typing overlay feedback */
+    /* Live Typing Feedback */
     .live-feedback {
       font-family: var(--font-serif);
-      font-size: 19px;
+      font-size: 19.5px;
       line-height: 1.65;
-      padding: 11px 14px;
-      background: var(--paper);
+      padding: 12px 15px;
+      background: var(--paper-muted);
       border: 1px solid var(--rule);
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       margin-bottom: 10px;
-      min-height: 48px;
+      min-height: 50px;
       word-wrap: break-word;
     }
 
-    .skip-banner {
-      font-size: 12.5px;
-      color: var(--forest);
-      background: var(--forest-tint);
-      border: 1px solid #C6DDD2;
-      border-radius: 4px;
-      padding: 6px 11px;
-      margin-bottom: 10px;
-    }
+    .ch-ok { color: var(--emerald); font-weight: 500; }
+    .ch-err { color: var(--crimson); background: var(--crimson-tint); text-decoration: underline; }
+    .ch-rem { color: #B2A99A; }
 
-    .ch-ok { color: var(--forest); font-weight: 500; }
-    .ch-err { color: var(--rust); background: var(--rust-tint); text-decoration: underline; }
-    .ch-rem { color: #B4ACA0; }
-
-    /* ===== INPUT AREA ===== */
+    /* Typing Pad */
     .typing-area {
       width: 100%;
-      min-height: 88px;
-      padding: 13px 15px;
-      border: 1.5px solid var(--rule-strong);
-      border-radius: var(--radius);
+      min-height: 92px;
+      padding: 14px 16px;
+      border: 1.5px solid #B9B09F;
+      border-radius: var(--radius-sm);
       background: #FFFFFF;
       font-family: var(--font-serif);
-      font-size: 20px;
+      font-size: 20.5px;
       line-height: 1.5;
       color: var(--ink);
       resize: vertical;
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .typing-area:focus { border-color: var(--forest); }
+    .typing-area:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(27, 31, 29, 0.08);
+    }
 
-    .typing-tools {
+    .typing-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -537,47 +953,49 @@
       margin-top: 10px;
     }
 
-    .helper-hint {
-      font-size: 12.5px;
+    .shortcut-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
       color: var(--ink-faint);
     }
 
     .kbd {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       padding: 1px 5px;
-      border: 1px solid var(--rule-strong);
+      border: 1px solid #C8BDA9;
+      border-bottom-width: 2px;
       border-radius: 3px;
-      background: var(--paper);
+      background: var(--paper-muted);
       color: var(--ink-soft);
     }
 
-    /* ===== EXAMPLE & NOTE BOXES ===== */
-    .example-box {
-      margin-top: 16px;
-      padding: 14px 16px;
-      background: #F4F7F5;
-      border: 1px solid #C9DBD2;
-      border-left: 3px solid var(--forest);
-      border-radius: var(--radius);
+    /* Specimen Example & Note */
+    .specimen-box {
+      margin-top: 18px;
+      padding: 15px 18px;
+      background: #F1F6F3;
+      border: 1px solid #C3DAD0;
+      border-left: 4px solid var(--emerald);
+      border-radius: var(--radius-sm);
     }
 
-    .example-head {
+    .specimen-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       flex-wrap: wrap;
     }
 
-    .example-topic {
+    .specimen-topic {
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--forest);
+      color: var(--emerald);
     }
 
-    .example-text {
+    .specimen-text {
       font-family: var(--font-serif);
       font-size: 18.5px;
       line-height: 1.55;
@@ -587,45 +1005,52 @@
 
     .note-box {
       margin-top: 12px;
-      padding: 11px 14px;
-      background: var(--paper);
+      padding: 11px 15px;
+      background: var(--paper-muted);
       border: 1px solid var(--rule);
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       font-size: 13.5px;
       color: var(--ink-soft);
     }
 
     .note-box strong { color: var(--ink); }
 
-    /* ===== DIFF & GRADING ===== */
+    /* Diff & SM-2 Rating Deck */
     .diff-box {
-      margin-top: 14px;
       padding: 14px 16px;
-      background: var(--surface);
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius);
+      background: #FFFFFF;
+      border: 1.5px solid var(--rule);
+      border-radius: var(--radius-sm);
     }
 
     .diff-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .legend-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-faint);
     }
 
     .acc-badge {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       padding: 2px 8px;
-      border-radius: 3px;
+      border-radius: 4px;
     }
 
-    .acc-high { background: var(--forest-tint); color: var(--forest); }
-    .acc-mid { background: var(--amber-tint); color: var(--amber); }
-    .acc-low { background: var(--rust-tint); color: var(--rust); }
+    .acc-high { background: var(--emerald-tint); color: var(--emerald); }
+    .acc-mid { background: var(--ochre-tint); color: var(--ochre); }
+    .acc-low { background: var(--crimson-tint); color: var(--crimson); }
 
     .diff-words {
       font-family: var(--font-serif);
@@ -633,15 +1058,21 @@
       line-height: 1.65;
     }
 
-    .w-ok { color: var(--forest); }
-    .w-del { color: var(--rust); background: var(--rust-tint); text-decoration: line-through; padding: 0 3px; border-radius: 2px; }
-    .w-ins { color: var(--amber); background: var(--amber-tint); border-bottom: 2px solid var(--amber); padding: 0 3px; border-radius: 2px; }
+    .w-ok { color: var(--emerald); }
+    .w-del { color: var(--crimson); background: var(--crimson-tint); text-decoration: line-through; padding: 0 3px; border-radius: 2px; }
+    .w-ins { color: var(--ochre); background: var(--ochre-tint); border-bottom: 2px solid var(--ochre); padding: 0 3px; border-radius: 2px; }
+
+    .srs-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
 
     .srs-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 10px;
     }
 
     .srs-btn {
@@ -649,60 +1080,340 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 11px 8px;
-      border-radius: var(--radius);
-      border: 1.5px solid var(--rule-strong);
-      background: var(--surface);
+      padding: 13px 10px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--rule);
+      background: var(--paper);
       transition: all 0.14s;
       position: relative;
     }
 
+    .srs-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 0 var(--paper-shadow);
+    }
+
     .srs-btn .srs-title { font-size: 13.5px; font-weight: 600; }
-    .srs-btn .srs-sub { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); }
+    .srs-btn .srs-sub { font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); }
     .srs-btn .srs-key {
       position: absolute;
-      top: 5px;
-      left: 7px;
+      top: 6px;
+      left: 8px;
       font-family: var(--font-mono);
       font-size: 10.5px;
       color: var(--ink-faint);
     }
 
-    .srs-btn.again { border-color: #DFB5AE; }
-    .srs-btn.again:hover, .srs-btn.again.recommended { background: var(--rust-tint); border-color: var(--rust); color: var(--rust); }
-    .srs-btn.hard { border-color: #E2C59B; }
-    .srs-btn.hard:hover, .srs-btn.hard.recommended { background: var(--amber-tint); border-color: var(--amber); color: var(--amber); }
-    .srs-btn.good { border-color: #B9D4C8; }
-    .srs-btn.good:hover, .srs-btn.good.recommended { background: var(--forest-tint); border-color: var(--forest); color: var(--forest); }
-    .srs-btn.easy { border-color: #B4CED9; }
-    .srs-btn.easy:hover, .srs-btn.easy.recommended { background: var(--slate-tint); border-color: var(--slate); color: var(--slate); }
+    .srs-btn.again { border-color: #E3BCB7; }
+    .srs-btn.again:hover, .srs-btn.again.recommended { background: var(--crimson-tint); border-color: var(--crimson); color: var(--crimson); }
+    .srs-btn.hard { border-color: #E5CD9F; }
+    .srs-btn.hard:hover, .srs-btn.hard.recommended { background: var(--ochre-tint); border-color: var(--ochre); color: var(--ochre); }
+    .srs-btn.good { border-color: #B6D7C8; }
+    .srs-btn.good:hover, .srs-btn.good.recommended { background: var(--emerald-tint); border-color: var(--emerald); color: var(--emerald); }
+    .srs-btn.easy { border-color: #BDD3E7; }
+    .srs-btn.easy:hover, .srs-btn.easy.recommended { background: var(--cobalt-tint); border-color: var(--cobalt); color: var(--cobalt); }
 
     .srs-rec-tag {
-      font-size: 10px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       font-weight: 700;
+      margin-top: 3px;
+    }
+
+    /* ===== HISTORY VIEW ===== */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      background: var(--paper);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      box-shadow: 4px 4px 0 var(--paper-shadow);
+      padding: 14px 16px;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-faint);
+    }
+
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink);
       margin-top: 2px;
+      line-height: 1.15;
     }
 
-    /* ===== AUDIO POPOVER & MODAL ===== */
-    .popover-wrap { position: relative; }
+    .metric-value.vermilion { color: var(--vermilion); }
+    .metric-value.emerald { color: var(--emerald); }
 
-    .popover {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 8px);
-      width: 315px;
-      background: var(--surface);
-      border: 1px solid var(--rule-strong);
+    .panel-box {
+      background: var(--paper);
+      border: 1.5px solid var(--rule-strong);
       border-radius: var(--radius);
-      padding: 16px;
-      z-index: 60;
-      box-shadow: 0 8px 24px rgba(31, 36, 33, 0.12);
-      display: none;
+      box-shadow: 5px 5px 0 var(--paper-shadow);
+      padding: 20px 22px;
+      margin-bottom: 18px;
     }
 
-    .popover.open { display: block; }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Mastery Distribution Bar */
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #E8DFCE;
+      border: 1px solid #C8BDA8;
+      margin-bottom: 12px;
+    }
+
+    .dist-seg { height: 100%; transition: width 0.3s; }
+    .lv-0 { background: #CFC5B2; }
+    .lv-1 { background: #E3A07C; }
+    .lv-2 { background: #D47448; }
+    .lv-3 { background: #4F8CC9; }
+    .lv-4 { background: #2D8A68; }
+    .lv-5 { background: #1B6348; }
+
+    .dist-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .dist-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dist-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    /* 7-Day Rhythm Bars */
+    .rhythm-7d {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 96px;
+      padding-top: 12px;
+    }
+
+    .day-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .day-bar-wrap {
+      width: 100%;
+      max-width: 38px;
+      height: 58px;
+      background: var(--paper-muted);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .day-bar-fill {
+      width: 100%;
+      background: var(--vermilion);
+      min-height: 0;
+      transition: height 0.3s;
+    }
+
+    .day-cnt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .day-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-faint);
+    }
+
+    /* History Card List */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-row {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .history-row:hover { border-color: var(--rule-strong); }
+
+    .history-main {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .history-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .history-time {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-faint);
+    }
+
+    .history-frame {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      color: var(--ink);
+      margin: 2px 0;
+      line-height: 1.45;
+    }
+
+    /* ===== LIBRARY VIEW ===== */
+    .lib-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .lib-search {
+      flex: 1;
+      min-width: 210px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+    }
+
+    .lib-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lib-item {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 15px 18px;
+      transition: border-color 0.14s;
+    }
+
+    .lib-item:hover { border-color: var(--rule-strong); }
+
+    .lib-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .lib-frame {
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      margin: 4px 0 6px;
+      color: var(--ink);
+    }
+
+    .lib-example {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      margin: 6px 0 0;
+      padding-left: 11px;
+      border-left: 2.5px solid #9CCAB6;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 23, 22, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--paper);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: var(--radius);
+      box-shadow: 8px 8px 0 rgba(20, 23, 22, 0.25);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
 
     .field { margin-bottom: 12px; }
 
@@ -718,110 +1429,11 @@
     .field select,
     .field textarea {
       width: 100%;
-      padding: 7px 10px;
-      border: 1px solid var(--rule-strong);
-      border-radius: 4px;
+      padding: 8px 10px;
+      border: 1.5px solid #C8BDA8;
+      border-radius: var(--radius-sm);
       background: #FFFFFF;
       font-size: 13.5px;
-    }
-
-    .field-inline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    /* ===== LIBRARY TAB ===== */
-    .lib-toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .lib-search {
-      flex: 1;
-      min-width: 210px;
-      padding: 8px 12px;
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-
-    .lib-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .lib-item {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-    }
-
-    .lib-item-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .lib-frame {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      margin: 4px 0 6px;
-      color: var(--ink);
-    }
-
-    .lib-example {
-      font-family: var(--font-serif);
-      font-size: 15.5px;
-      color: var(--ink-soft);
-      margin: 4px 0 0;
-      padding-left: 10px;
-      border-left: 2px solid #C9DBD2;
-    }
-
-    /* ===== MODAL ===== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(31, 36, 33, 0.42);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 80;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius);
-      width: 100%;
-      max-width: 600px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px 22px;
-    }
-
-    .modal-title {
-      font-family: var(--font-serif);
-      font-size: 21px;
-      font-weight: 600;
-      margin: 0 0 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--rule);
     }
 
     .modal-footer {
@@ -835,27 +1447,30 @@
 
     .empty-state {
       text-align: center;
-      padding: 44px 20px;
-      background: var(--surface);
-      border: 1px solid var(--rule);
+      padding: 48px 24px;
+      background: var(--paper);
+      border: 1.5px solid var(--rule-strong);
       border-radius: var(--radius);
+      box-shadow: 6px 6px 0 var(--paper-shadow);
     }
 
     .empty-state h3 {
-      font-family: var(--font-serif);
+      font-family: var(--font-display);
       font-size: 24px;
       margin: 0 0 8px;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--ink);
-      color: var(--surface);
+      bottom: 22px;
+      right: 22px;
+      background: var(--rail-bg);
+      color: var(--rail-ink);
+      border: 1px solid #353C38;
       padding: 10px 16px;
-      border-radius: var(--radius);
-      font-size: 13.5px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
       opacity: 0;
       pointer-events: none;
       transform: translateY(8px);
@@ -866,8 +1481,8 @@
     .toast.show { opacity: 1; transform: translateY(0); }
     .hidden { display: none !important; }
 
-    .footer-note {
-      margin-top: 24px;
+    .footer-shortcuts {
+      margin-top: 26px;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
@@ -875,176 +1490,309 @@
       font-size: 12px;
       color: var(--ink-faint);
     }
-    .legend-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--ink-faint);
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 920px) {
+      .mobile-bar { display: flex; }
+      .studio-shell { flex-direction: column; }
+      .studio-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        z-index: 50;
+      }
+      .studio-rail.open { transform: translateX(0); }
+      .rail-close-btn { display: inline-flex; }
+      .studio-main { padding: 18px 16px 64px; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 680px) {
-      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 640px) {
       .srs-grid { grid-template-columns: repeat(2, 1fr); }
-      .study-card { padding: 18px 16px; }
-      .frame-text { font-size: 20px; }
+      .card-body { padding: 18px 16px 20px; }
+      .frame-text { font-size: 20.5px; }
       .typing-area { font-size: 18px; }
+      .stage-title { font-size: 23px; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-title">IELTS Writing Frames</span>
+  <div class="mobile-bar">
+    <button class="mobile-menu-btn" onclick="toggleMobileRail(true)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>Danh mục</span>
+    </button>
+    <span style="font-family:var(--font-display); font-size:17px; font-weight:600;">IELTS Writing Frames</span>
+    <span class="nav-count" id="mobileDueBadge">0</span>
+  </div>
+
+  <div class="rail-backdrop" id="railBackdrop" onclick="toggleMobileRail(false)"></div>
+
+  <div class="studio-shell">
+    <!-- ==================== LEFT STUDIO RAIL ==================== -->
+    <aside class="studio-rail" id="studioRail">
+      <div class="rail-masthead">
+        <div>
+          <h1 class="masthead-title">IELTS Writing</h1>
+          <div class="masthead-sub">Frames Studio</div>
+          <div class="save-pill" id="saveStatusPill">Đã lưu</div>
+        </div>
+        <button class="rail-close-btn" onclick="toggleMobileRail(false)" aria-label="Đóng danh mục">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
-      <div class="nav-actions">
-        <div class="tab-group">
-          <button class="tab-btn active" id="tabStudy" onclick="switchTab('study')">Luyện tập</button>
-          <button class="tab-btn" id="tabLibrary" onclick="switchTab('library')">Kho thẻ (<span id="libCount">78</span>)</button>
+      <div class="rail-rhythm">
+        <div class="ring-box">
+          <svg viewBox="0 0 62 62">
+            <circle class="ring-track" cx="31" cy="31" r="25"></circle>
+            <circle class="ring-fill" id="masteryRingFill" cx="31" cy="31" r="25" stroke-dasharray="157.08" stroke-dashoffset="157.08"></circle>
+          </svg>
+          <div class="ring-center" id="masteryRingPct">0%</div>
         </div>
-
-        <div class="popover-wrap">
-          <button class="btn" id="voiceSettingsBtn" onclick="toggleVoicePopover()">Giọng đọc: HD</button>
-          <div class="popover" id="voicePopover">
-            <div class="field">
-              <label>Nguồn phát âm</label>
-              <select id="audioEngine" onchange="saveVoiceSettings()">
-                <option value="hd">Giọng trực tuyến</option>
-                <option value="local">Giọng thiết bị (Offline)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Giọng chuẩn (Accent)</label>
-              <select id="audioAccent" onchange="saveVoiceSettings()">
-                <option value="en-GB">Anh - Anh (en-GB)</option>
-                <option value="en-US">Anh - Mỹ (en-US)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Giọng thiết bị</label>
-              <select id="localVoiceSelect" onchange="saveVoiceSettings()"></select>
-            </div>
-            <div class="field">
-              <label>Tốc độ đọc: <span id="rateVal" style="font-family: var(--font-mono);">1.0x</span></label>
-              <input type="range" id="audioRate" min="0.75" max="1.25" step="0.05" value="1" style="width:100%;" oninput="updateRateLabel()" onchange="saveVoiceSettings()" />
-            </div>
-            <div class="field field-inline">
-              <span>Tự động đọc khi chuyển câu</span>
-              <input type="checkbox" id="autoSpeakCheck" checked onchange="saveVoiceSettings()" />
-            </div>
-            <div style="display:flex; gap:8px; margin-top:10px;">
-              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="testVoice()">Nghe thử</button>
-              <button class="btn btn-sm" onclick="stopSpeech()">Dừng đọc</button>
-              <button class="btn btn-sm" onclick="toggleVoicePopover(false)">Đóng</button>
-            </div>
+        <div class="rhythm-metrics">
+          <div class="rm-item">
+            <span class="rm-label">Hôm nay</span>
+            <span class="rm-val highlight" id="railToday">0</span>
           </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- ==================== STUDY VIEW ==================== -->
-    <section id="studyView">
-      <div class="stats-strip">
-        <div class="stat-box">
-          <div class="stat-label">Cần ôn hôm nay</div>
-          <div class="stat-val accent" id="statDue">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Đang gõ 3 lần (Cấp 0)</div>
-          <div class="stat-val" id="statNew">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Đã thuộc (Cấp 1–5)</div>
-          <div class="stat-val" id="statLearned">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Phản xạ (Cấp 4–5)</div>
-          <div class="stat-val" id="statMastered">0</div>
-        </div>
-      </div>
-
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span id="queueMeta">Hàng chờ: 0 thẻ</span>
-          <span id="sessionMeta">Hoàn thành phiên này: 0</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-      </div>
-
-      <div class="controls-bar">
-        <div class="filter-row" id="filterRowMain"></div>
-        <div class="filter-row" id="filterRowSub"></div>
-        <div class="mode-row">
-          <div class="mode-toggle">
-            <button class="chip active" id="modeDue" onclick="setStudyMode('due')">Cần ôn hôm nay</button>
-            <button class="chip" id="modeAll" onclick="setStudyMode('all')">Học toàn bộ</button>
+          <div class="rm-item">
+            <span class="rm-label">Chuỗi ngày</span>
+            <span class="rm-val" id="railStreak">0</span>
           </div>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <button class="btn btn-sm" onclick="skipCard()">Bỏ qua thẻ này</button>
-            <button class="btn btn-danger btn-sm" onclick="resetProgress()">Reset tiến độ</button>
+          <div class="rm-item">
+            <span class="rm-label">Đã thuộc</span>
+            <span class="rm-val" id="railLearned">0/78</span>
+          </div>
+          <div class="rm-item">
+            <span class="rm-label">Phản xạ</span>
+            <span class="rm-val" id="railMastered">0</span>
           </div>
         </div>
       </div>
 
-      <div id="studyCardContainer"></div>
-    </section>
+      <nav class="rail-nav">
+        <button class="nav-btn active" id="navStudy" onclick="switchTab('study')">
+          <span class="nav-left">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Luyện tập</span>
+          </span>
+          <span class="nav-count" id="navDueCount">0</span>
+        </button>
+        <button class="nav-btn" id="navHistory" onclick="switchTab('history')">
+          <span class="nav-left">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Lịch sử đã học</span>
+          </span>
+          <span class="nav-count" id="navHistoryCount">0</span>
+        </button>
+        <button class="nav-btn" id="navLibrary" onclick="switchTab('library')">
+          <span class="nav-left">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
+            <span>Kho thẻ</span>
+          </span>
+          <span class="nav-count" id="navLibCount">78</span>
+        </button>
+      </nav>
 
-    <!-- ==================== LIBRARY VIEW ==================== -->
-    <section id="libraryView" class="hidden">
-      <div class="panel">
-        <div class="lib-toolbar">
-          <input type="text" class="lib-search" id="libSearch" placeholder="Tìm theo câu khung, ngữ cảnh, ví dụ hoặc dạng bài..." oninput="renderLibrary()" />
-          <select id="libFilter" class="btn" onchange="renderLibrary()">
-            <option value="ALL">Tất cả</option>
-            <optgroup label="Task 1 (37 thẻ)">
-              <option value="Task 1">Tất cả Task 1</option>
-              <option value="Task 1 - Time">Task 1 - Time (9)</option>
-              <option value="Task 1 - Static">Task 1 - Static (7)</option>
-              <option value="Task 1 - Mixed">Task 1 - Mixed (4)</option>
-              <option value="Task 1 - Map">Task 1 - Map (8)</option>
-              <option value="Task 1 - Process">Task 1 - Process (9)</option>
-            </optgroup>
-            <optgroup label="Task 2 (29 thẻ)">
-              <option value="Task 2">Tất cả Task 2</option>
-              <option value="Task 2 - Opinion">Task 2 - Opinion (6)</option>
-              <option value="Task 2 - Opinion Partly">Task 2 - Opinion Partly (3)</option>
-              <option value="Task 2 - Discussion">Task 2 - Discussion (4)</option>
-              <option value="Task 2 - Adv/Disadv">Task 2 - Adv/Disadv (7)</option>
-              <option value="Task 2 - Causes/Solutions">Task 2 - Causes/Solutions (6)</option>
-              <option value="Task 2 - Two-part">Task 2 - Two-part (3)</option>
-            </optgroup>
-            <optgroup label="Cụm nối (12 thẻ)">
-              <option value="Cụm nối">Cụm nối (12)</option>
-            </optgroup>
+      <div class="rail-decks" id="railDeckTree"></div>
+
+      <div class="rail-audio">
+        <div class="audio-dock-head">
+          <span class="audio-dock-title">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span>Âm thanh</span>
+          </span>
+          <button class="audio-toggle-btn" id="audioExpandBtn" onclick="toggleAudioExtra()">Tùy chỉnh</button>
+        </div>
+        <div class="audio-quick-row">
+          <select id="audioAccent" class="rail-select" onchange="saveVoiceSettings()">
+            <option value="en-GB">Anh - Anh (UK)</option>
+            <option value="en-US">Anh - Mỹ (US)</option>
           </select>
-          <button class="btn btn-primary" onclick="openCardModal()">+ Thêm thẻ mới</button>
+          <button class="rail-mini-btn" onclick="testVoice()" title="Nghe thử">Thử</button>
+          <button class="rail-mini-btn" onclick="stopSpeech()" title="Dừng đọc">Dừng</button>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; border-top:1px solid var(--rule); padding-top:12px;">
-          <div style="font-size:13px; color:var(--ink-soft);" id="libResultMeta">Hiển thị 78 thẻ</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-sm" onclick="exportJSON()">Xuất JSON</button>
-            <button class="btn btn-sm" onclick="triggerImport('merge')">Nhập JSON (Gộp thêm)</button>
-            <button class="btn btn-sm" onclick="triggerImport('replace')">Nhập JSON (Ghi đè)</button>
-            <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="handleImportFile(event)" />
+        <div class="audio-extra" id="audioExtraPanel">
+          <div class="audio-row-inline">
+            <span>Nguồn phát</span>
+            <select id="audioEngine" class="rail-select" style="max-width:142px;" onchange="saveVoiceSettings()">
+              <option value="hd">Trực tuyến</option>
+              <option value="local">Thiết bị</option>
+            </select>
+          </div>
+          <div class="audio-row-inline">
+            <span>Giọng máy</span>
+            <select id="localVoiceSelect" class="rail-select" style="max-width:142px;" onchange="saveVoiceSettings()"></select>
+          </div>
+          <div class="audio-row-inline">
+            <span>Tốc độ <strong id="rateVal" style="font-family:var(--font-mono); color:var(--rail-ink);">1.0x</strong></span>
+            <input type="range" id="audioRate" min="0.75" max="1.25" step="0.05" value="1" style="width:118px;" oninput="updateRateLabel()" onchange="saveVoiceSettings()" />
+          </div>
+          <div class="audio-row-inline">
+            <span>Tự đọc khi chuyển thẻ</span>
+            <input type="checkbox" id="autoSpeakCheck" checked onchange="saveVoiceSettings()" />
           </div>
         </div>
       </div>
-      <div class="lib-list" id="libList"></div>
-    </section>
+    </aside>
 
-    <div class="footer-note">
-      <span><span class="kbd">Ctrl/Cmd + Enter</span> kiểm tra</span>
-      <span><span class="kbd">Space</span> lật thẻ</span>
-      <span><span class="kbd">1</span>–<span class="kbd">4</span> đánh giá</span>
-      <span><span class="kbd">Alt + S</span> nghe lại</span>
-    </div>
-  </main>
+    <!-- ==================== RIGHT DRAFTING STAGE ==================== -->
+    <main class="studio-main">
+      <div class="stage-inner">
+
+        <!-- ==================== STUDY VIEW ==================== -->
+        <section id="studyView">
+          <div class="stage-head">
+            <div>
+              <div class="stage-eyebrow" id="stageEyebrow">Bộ thẻ đang luyện</div>
+              <h2 class="stage-title" id="stageTitle">Tất cả câu khung</h2>
+            </div>
+            <div class="stage-controls">
+              <div class="seg-control">
+                <button class="seg-btn active" id="modeDue" onclick="setStudyMode('due')">Cần ôn</button>
+                <button class="seg-btn" id="modeAll" onclick="setStudyMode('all')">Toàn bộ</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="skipCard()">Bỏ qua thẻ</button>
+            </div>
+          </div>
+
+          <div class="queue-strip">
+            <div class="queue-bar">
+              <div class="queue-fill" id="progressFill"></div>
+            </div>
+            <div class="queue-text" id="queueMeta">0 thẻ chờ</div>
+          </div>
+
+          <div id="studyCardContainer"></div>
+        </section>
+
+        <!-- ==================== HISTORY VIEW ==================== -->
+        <section id="historyView" class="hidden">
+          <div class="stage-head">
+            <div>
+              <div class="stage-eyebrow">Nhật ký ôn tập</div>
+              <h2 class="stage-title">Lịch sử đã học</h2>
+            </div>
+            <div class="stage-controls">
+              <button class="btn btn-sm" onclick="exportJSON()">Sao lưu JSON</button>
+              <button class="btn btn-sm" onclick="triggerImport('merge')">Khôi phục JSON</button>
+              <button class="btn btn-danger btn-sm" onclick="resetProgress()">Đặt lại tiến độ</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-label">Lượt học hôm nay</div>
+              <div class="metric-value vermilion" id="histToday">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Chuỗi ngày học</div>
+              <div class="metric-value" id="histStreak">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Thẻ đã thuộc</div>
+              <div class="metric-value emerald" id="histLearned">0</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Phản xạ (Cấp 4–5)</div>
+              <div class="metric-value" id="histMastered">0</div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3 class="panel-title">Phân bổ 6 cấp độ nhớ</h3>
+              <span class="eyebrow" id="histTotalLabel">78 thẻ</span>
+            </div>
+            <div class="dist-bar" id="masteryDistBar"></div>
+            <div class="dist-legend" id="masteryDistLegend"></div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3 class="panel-title">Nhịp học 7 ngày gần nhất</h3>
+              <span class="eyebrow" id="histWeekTotal">0 lượt</span>
+            </div>
+            <div class="rhythm-7d" id="rhythm7dChart"></div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3 class="panel-title">Các thẻ đã tương tác</h3>
+              <div class="seg-control">
+                <button class="seg-btn active" id="histFilterAll" onclick="setHistoryFilter('all')">Tất cả</button>
+                <button class="seg-btn" id="histFilterToday" onclick="setHistoryFilter('today')">Hôm nay</button>
+                <button class="seg-btn" id="histFilterDue" onclick="setHistoryFilter('due')">Đến hạn</button>
+              </div>
+            </div>
+            <div class="history-list" id="historyCardList"></div>
+          </div>
+        </section>
+
+        <!-- ==================== LIBRARY VIEW ==================== -->
+        <section id="libraryView" class="hidden">
+          <div class="stage-head">
+            <div>
+              <div class="stage-eyebrow">Quản lý dữ liệu</div>
+              <h2 class="stage-title">Kho câu khung</h2>
+            </div>
+            <div class="stage-controls">
+              <button class="btn btn-primary btn-sm" onclick="openCardModal()">+ Thêm thẻ mới</button>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="lib-toolbar">
+              <input type="text" class="lib-search" id="libSearch" placeholder="Tìm theo câu khung, ngữ cảnh, ví dụ hoặc dạng bài..." oninput="renderLibrary()" />
+              <select id="libFilter" class="btn btn-sm" onchange="renderLibrary()">
+                <option value="ALL">Tất cả</option>
+                <optgroup label="Task 1">
+                  <option value="Task 1">Tất cả Task 1</option>
+                  <option value="Task 1 - Time">Task 1 - Time</option>
+                  <option value="Task 1 - Static">Task 1 - Static</option>
+                  <option value="Task 1 - Mixed">Task 1 - Mixed</option>
+                  <option value="Task 1 - Map">Task 1 - Map</option>
+                  <option value="Task 1 - Process">Task 1 - Process</option>
+                </optgroup>
+                <optgroup label="Task 2">
+                  <option value="Task 2">Tất cả Task 2</option>
+                  <option value="Task 2 - Opinion">Task 2 - Opinion</option>
+                  <option value="Task 2 - Opinion Partly">Task 2 - Opinion Partly</option>
+                  <option value="Task 2 - Discussion">Task 2 - Discussion</option>
+                  <option value="Task 2 - Adv/Disadv">Task 2 - Adv/Disadv</option>
+                  <option value="Task 2 - Causes/Solutions">Task 2 - Causes/Solutions</option>
+                  <option value="Task 2 - Two-part">Task 2 - Two-part</option>
+                </optgroup>
+                <optgroup label="Cụm nối">
+                  <option value="Cụm nối">Cụm nối</option>
+                </optgroup>
+              </select>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; border-top:1px solid var(--rule); padding-top:12px;">
+              <div style="font-size:13px; color:var(--ink-soft);" id="libResultMeta">Hiển thị 78 thẻ</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" onclick="exportJSON()">Xuất JSON</button>
+                <button class="btn btn-ghost btn-sm" onclick="triggerImport('merge')">Nhập JSON (Gộp thêm)</button>
+                <button class="btn btn-ghost btn-sm" onclick="triggerImport('replace')">Nhập JSON (Ghi đè)</button>
+                <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="handleImportFile(event)" />
+              </div>
+            </div>
+          </div>
+          <div class="lib-list" id="libList"></div>
+        </section>
+
+        <div class="footer-shortcuts">
+          <span><span class="kbd">Ctrl/Cmd + Enter</span> kiểm tra</span>
+          <span><span class="kbd">Space</span> hiện đáp án</span>
+          <span><span class="kbd">1</span>–<span class="kbd">4</span> chấm nhớ</span>
+          <span><span class="kbd">Alt + S</span> nghe câu khung</span>
+        </div>
+      </div>
+    </main>
+  </div>
 
   <!-- ==================== CARD EDITOR MODAL ==================== -->
   <div class="modal-backdrop" id="cardModalBackdrop">
@@ -1061,7 +1809,7 @@
           </select>
         </div>
         <div class="field">
-          <label>Dạng bài chi tiết (Tag)</label>
+          <label>Dạng bài chi tiết</label>
           <input type="text" id="fSubtag" placeholder="vd: Task 1 - Mixed, Task 2 - Opinion" />
         </div>
       </div>
@@ -1070,7 +1818,7 @@
         <input type="text" id="fContext" placeholder="vd: Body 1 — So sánh tỷ lệ cao nhất" />
       </div>
       <div class="field">
-        <label>Gợi ý ngắn ở mặt trước (khi kiểm tra thuộc)</label>
+        <label>Gợi ý mặt trước</label>
         <input type="text" id="fHint" placeholder="vd: In terms of..., ... ranked first at..." />
       </div>
       <div class="field">
@@ -1078,19 +1826,19 @@
         <textarea id="fFrame" rows="3" placeholder="The given line graph illustrates changes in [đối tượng]..."></textarea>
       </div>
       <div class="field">
-        <label>Lưu ý sử dụng / Tránh lặp ý</label>
+        <label>Lưu ý sử dụng</label>
         <textarea id="fNote" rows="2"></textarea>
       </div>
       <div class="field">
-        <label>Chủ đề ví dụ áp dụng</label>
+        <label>Chủ đề ví dụ</label>
         <input type="text" id="fExTopic" placeholder="vd: UK River Water Quality (1990–2002)" />
       </div>
       <div class="field">
         <label>Câu ví dụ áp dụng</label>
-        <textarea id="fExample" rows="3" placeholder="Câu tiếng Anh hoàn chỉnh đã điền số liệu/ý tưởng thật..."></textarea>
+        <textarea id="fExample" rows="3" placeholder="Câu tiếng Anh hoàn chỉnh..."></textarea>
       </div>
       <div class="modal-footer">
-        <button class="btn" onclick="closeCardModal()">Hủy</button>
+        <button class="btn btn-ghost" onclick="closeCardModal()">Hủy</button>
         <button class="btn btn-primary" onclick="saveCardModal()">Lưu thẻ</button>
       </div>
     </div>
@@ -1099,7 +1847,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ==================== DEFAULT 78 CARDS DATA (SORTED BY SECTION) ====================
     const DEFAULT_CARDS = [
   {
     "id": "t1-time-01",
@@ -1963,17 +2710,16 @@
 
     const STORAGE_KEY_CARDS = 'ielts_wf_cards_v3';
     const STORAGE_KEY_PROGRESS = 'ielts_wf_progress_v3';
+    const STORAGE_KEY_HISTORY = 'ielts_wf_history_v3';
     const STORAGE_KEY_VOICE = 'ielts_wf_voice_v3';
     const LEGACY_KEYS = ['ielts_wf_progress_v2', 'ielts_writing_srs_v2', 'ielts_writing_srs_progress'];
 
-    const LEVEL_LABELS = [
-      'Cấp 0 — Gõ ghi nhớ',
-      'Cấp 1 — Mới nhớ',
-      'Cấp 2 — Đang củng cố',
-      'Cấp 3 — Quen thuộc',
-      'Cấp 4 — Thành thạo',
-      'Cấp 5 — Phản xạ'
-    ];
+    const IDB_NAME = 'ielts_writing_frames_db';
+    const IDB_STORE = 'state';
+    const IDB_SNAPSHOT_KEY = 'snapshot';
+
+    const LEVEL_LABELS = ['Cấp 0', 'Cấp 1', 'Cấp 2', 'Cấp 3', 'Cấp 4', 'Cấp 5'];
+    const LEVEL_DESC = ['Gõ ghi nhớ', 'Mới nhớ', 'Đang củng cố', 'Quen thuộc', 'Thành thạo', 'Phản xạ'];
 
     const NOVELTY_VOICES = [
       'albert','bad news','bahh','bells','boing','bubbles','cellos','deranged','fred',
@@ -1985,24 +2731,20 @@
     // ==================== STATE ====================
     let cards = [];
     let progress = {};
-    let voiceSettings = {
-      engine: 'hd',
-      accent: 'en-GB',
-      localVoiceURI: '',
-      rate: 1.0,
-      autoSpeak: true
-    };
+    let studyHistory = { dailyCounts: {}, events: [] };
+    let voiceSettings = { engine: 'hd', accent: 'en-GB', localVoiceURI: '', rate: 1.0, autoSpeak: true };
 
+    let activeTab = 'study';
     let activeFilter = 'ALL';
     let studyMode = 'due';
+    let historyFilter = 'all';
     let queue = [];
     let currentCardId = null;
     let recallRevealed = false;
     let lastDiffResult = null;
-    let sessionDone = 0;
     let importMode = 'merge';
+    let storageHealthy = true;
 
-    // Audio session guard — prevents overlapping / colliding voices 100%
     let speechSessionId = 0;
     let activeAudioObj = null;
     let hdLoadTimer = null;
@@ -2011,7 +2753,70 @@
     document.addEventListener('pointerdown', () => { hasUserInteracted = true; }, { once: true });
     document.addEventListener('keydown', () => { hasUserInteracted = true; }, { once: true });
 
-    // ==================== INIT & STORAGE ====================
+    // ==================== DATE & HISTORY HELPERS ====================
+    function getLocalDayKey(ts = Date.now()) {
+      const d = new Date(ts);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getTodayCount() {
+      return (studyHistory.dailyCounts && studyHistory.dailyCounts[getLocalDayKey()]) || 0;
+    }
+
+    function computeStreakDays() {
+      const counts = (studyHistory && studyHistory.dailyCounts) || {};
+      let streak = 0;
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      const todayKey = getLocalDayKey(d.getTime());
+      if (!counts[todayKey]) d.setDate(d.getDate() - 1);
+      while (true) {
+        const key = getLocalDayKey(d.getTime());
+        if ((counts[key] || 0) > 0) {
+          streak += 1;
+          d.setDate(d.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function recordStudyEvent(cardId, phase, grade, accuracy, level) {
+      const now = Date.now();
+      const dayKey = getLocalDayKey(now);
+      if (!studyHistory.dailyCounts) studyHistory.dailyCounts = {};
+      studyHistory.dailyCounts[dayKey] = (studyHistory.dailyCounts[dayKey] || 0) + 1;
+
+      if (!Array.isArray(studyHistory.events)) studyHistory.events = [];
+      studyHistory.events.unshift({
+        cardId,
+        at: now,
+        phase,
+        grade: grade || null,
+        accuracy: typeof accuracy === 'number' ? accuracy : null,
+        level
+      });
+      if (studyHistory.events.length > 300) studyHistory.events.length = 300;
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return 'Chưa có';
+      const d = new Date(ts);
+      const hm = d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      const today = getLocalDayKey(Date.now());
+      const thatDay = getLocalDayKey(ts);
+      if (thatDay === today) return `Hôm nay ${hm}`;
+      const yest = new Date();
+      yest.setDate(yest.getDate() - 1);
+      if (thatDay === getLocalDayKey(yest.getTime())) return `Hôm qua ${hm}`;
+      return `${d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })} ${hm}`;
+    }
+
+    // ==================== DUAL PERSISTENCE ====================
     function defaultProgressEntry() {
       return {
         phase: 'learn',
@@ -2020,11 +2825,141 @@
         interval: 0,
         ef: 2.5,
         due: 0,
-        lastScore: null
+        lastScore: null,
+        lastStudiedAt: 0,
+        updatedAt: 0
       };
     }
 
-    function loadData() {
+    function progressRichness(p) {
+      if (!p) return 0;
+      let s = 0;
+      if (p.updatedAt) s += 1000000000000 + p.updatedAt;
+      s += (p.reps || 0) * 1000 + (p.learnCount || 0) * 100 + (p.phase === 'review' ? 50 : 0);
+      return s;
+    }
+
+    function mergeProgressEntry(a, b) {
+      if (!a) return b ? { ...defaultProgressEntry(), ...b } : defaultProgressEntry();
+      if (!b) return { ...defaultProgressEntry(), ...a };
+      const ua = a.updatedAt || a.lastStudiedAt || 0;
+      const ub = b.updatedAt || b.lastStudiedAt || 0;
+      if (ua !== ub) {
+        return ua > ub ? { ...defaultProgressEntry(), ...a } : { ...defaultProgressEntry(), ...b };
+      }
+      return progressRichness(a) >= progressRichness(b)
+        ? { ...defaultProgressEntry(), ...a }
+        : { ...defaultProgressEntry(), ...b };
+    }
+
+    function mergeHistory(a, b) {
+      const dailyCounts = {};
+      const allDays = new Set([
+        ...Object.keys((a && a.dailyCounts) || {}),
+        ...Object.keys((b && b.dailyCounts) || {})
+      ]);
+      for (const k of allDays) {
+        dailyCounts[k] = Math.max((a && a.dailyCounts && a.dailyCounts[k]) || 0, (b && b.dailyCounts && b.dailyCounts[k]) || 0);
+      }
+      const seen = new Set();
+      const events = [];
+      for (const ev of [...((a && a.events) || []), ...((b && b.events) || [])]) {
+        if (!ev || !ev.cardId || !ev.at) continue;
+        const sig = `${ev.cardId}_${ev.at}_${ev.phase}`;
+        if (!seen.has(sig)) {
+          seen.add(sig);
+          events.push(ev);
+        }
+      }
+      events.sort((x, y) => y.at - x.at);
+      return { dailyCounts, events: events.slice(0, 300) };
+    }
+
+    function openStudioDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('no_idb'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveToIndexedDB(snapshot) {
+      try {
+        const db = await openStudioDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(snapshot, IDB_SNAPSHOT_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function loadFromIndexedDB() {
+      try {
+        const db = await openStudioDB();
+        const data = await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(IDB_SNAPSHOT_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        return data;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateSavePill(ok) {
+      const pill = document.getElementById('saveStatusPill');
+      if (!pill) return;
+      if (ok) {
+        const hm = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        pill.textContent = `Đã lưu ${hm}`;
+        pill.classList.remove('warn');
+      } else {
+        pill.textContent = 'Trình duyệt đang chặn lưu';
+        pill.classList.add('warn');
+      }
+    }
+
+    function hydrateCards(storedCards) {
+      if (!Array.isArray(storedCards) || storedCards.length === 0) {
+        return DEFAULT_CARDS.map(c => ({ ...c }));
+      }
+      const storedMap = new Map(storedCards.map(c => [c.id, c]));
+      const defaultIds = new Set(DEFAULT_CARDS.map(c => c.id));
+      const customCards = storedCards
+        .filter(c => !defaultIds.has(c.id))
+        .map(c => ({ ...c, example: c.example || '', exampleTopic: c.exampleTopic || '' }));
+
+      const orderedDefaults = DEFAULT_CARDS.map(def => {
+        const existing = storedMap.get(def.id);
+        if (!existing) return { ...def };
+        return {
+          ...def,
+          ...existing,
+          example: existing.example && existing.example.trim() ? existing.example : def.example,
+          exampleTopic: existing.exampleTopic && existing.exampleTopic.trim() ? existing.exampleTopic : def.exampleTopic,
+          context: def.context
+        };
+      });
+      return [...customCards, ...orderedDefaults];
+    }
+
+    function loadDataSync() {
       try {
         const savedVoice = JSON.parse(localStorage.getItem(STORAGE_KEY_VOICE) || 'null');
         if (savedVoice) voiceSettings = { ...voiceSettings, ...savedVoice };
@@ -2034,59 +2969,114 @@
       try {
         storedCards = JSON.parse(localStorage.getItem(STORAGE_KEY_CARDS) || 'null');
       } catch (e) {}
+      cards = hydrateCards(storedCards);
 
-      if (!Array.isArray(storedCards) || storedCards.length === 0) {
-        cards = DEFAULT_CARDS.map(c => ({ ...c }));
-      } else {
-        const storedMap = new Map(storedCards.map(c => [c.id, c]));
-        const defaultIds = new Set(DEFAULT_CARDS.map(c => c.id));
-        const customCards = storedCards
-          .filter(c => !defaultIds.has(c.id))
-          .map(c => ({ ...c, example: c.example || '', exampleTopic: c.exampleTopic || '', isPdfNew: !!c.isPdfNew }));
-
-        // Keep DEFAULT_CARDS in clean section-sorted order while preserving any edits user made to default cards
-        const orderedDefaults = DEFAULT_CARDS.map(def => {
-          const existing = storedMap.get(def.id);
-          if (!existing) return { ...def };
-          return {
-            ...def,
-            ...existing,
-            example: existing.example && existing.example.trim() ? existing.example : def.example,
-            exampleTopic: existing.exampleTopic && existing.exampleTopic.trim() ? existing.exampleTopic : def.exampleTopic,
-            context: def.context
-          };
-        });
-        cards = [...customCards, ...orderedDefaults];
-      }
-
-      let storedProg = null;
+      let mergedProg = {};
       try {
-        storedProg = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || 'null');
-        if (!storedProg) {
-          for (const lk of LEGACY_KEYS) {
-            const leg = JSON.parse(localStorage.getItem(lk) || 'null');
-            if (leg && typeof leg === 'object') {
-              storedProg = leg;
-              break;
+        const pMain = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || 'null');
+        if (pMain && typeof pMain === 'object') {
+          for (const [k, v] of Object.entries(pMain)) {
+            mergedProg[k] = mergeProgressEntry(mergedProg[k], v);
+          }
+        }
+        for (const lk of LEGACY_KEYS) {
+          const leg = JSON.parse(localStorage.getItem(lk) || 'null');
+          if (leg && typeof leg === 'object') {
+            for (const [k, v] of Object.entries(leg)) {
+              mergedProg[k] = mergeProgressEntry(mergedProg[k], v);
             }
           }
         }
       } catch (e) {}
 
-      progress = storedProg && typeof storedProg === 'object' ? storedProg : {};
+      progress = mergedProg;
       for (const c of cards) {
         if (!progress[c.id]) progress[c.id] = defaultProgressEntry();
       }
+
+      try {
+        const savedHist = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || 'null');
+        if (savedHist && typeof savedHist === 'object') {
+          studyHistory = mergeHistory(studyHistory, savedHist);
+        }
+      } catch (e) {}
+
       persistAll();
     }
 
+    async function reconcileWithIndexedDB() {
+      const snap = await loadFromIndexedDB();
+      if (!snap || typeof snap !== 'object') return;
+      let changed = false;
+
+      if (snap.progress && typeof snap.progress === 'object') {
+        for (const [k, v] of Object.entries(snap.progress)) {
+          const prev = progress[k];
+          const next = mergeProgressEntry(prev, v);
+          if (JSON.stringify(prev) !== JSON.stringify(next)) {
+            progress[k] = next;
+            changed = true;
+          }
+        }
+      }
+      if (snap.history && typeof snap.history === 'object') {
+        const merged = mergeHistory(studyHistory, snap.history);
+        if (JSON.stringify(merged) !== JSON.stringify(studyHistory)) {
+          studyHistory = merged;
+          changed = true;
+        }
+      }
+      if (Array.isArray(snap.cards) && snap.cards.length > cards.length) {
+        cards = hydrateCards(snap.cards);
+        for (const c of cards) {
+          if (!progress[c.id]) progress[c.id] = defaultProgressEntry();
+        }
+        changed = true;
+      }
+
+      if (changed) {
+        persistAll();
+        renderDeckTree();
+        updateAllMetrics();
+        if (activeTab === 'study') rebuildQueue(false);
+        else if (activeTab === 'history') renderHistoryView();
+        else renderLibrary();
+      }
+    }
+
     function persistAll() {
+      let lsOk = false;
       try {
         localStorage.setItem(STORAGE_KEY_CARDS, JSON.stringify(cards));
         localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progress));
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(studyHistory));
         localStorage.setItem(STORAGE_KEY_VOICE, JSON.stringify(voiceSettings));
-      } catch (e) {}
+        lsOk = true;
+      } catch (e) {
+        lsOk = false;
+      }
+
+      const snapshot = {
+        savedAt: Date.now(),
+        cards,
+        progress,
+        history: studyHistory,
+        voiceSettings
+      };
+
+      saveToIndexedDB(snapshot).then(idbOk => {
+        storageHealthy = lsOk || idbOk;
+        updateSavePill(storageHealthy);
+      });
+
+      if (lsOk) updateSavePill(true);
     }
+
+    window.addEventListener('pagehide', () => persistAll());
+    window.addEventListener('beforeunload', () => persistAll());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') persistAll();
+    });
 
     function getCardLevel(prog) {
       if (!prog || prog.phase === 'learn' || prog.reps === 0) return 0;
@@ -2098,7 +3088,7 @@
       return 5;
     }
 
-    // ==================== SINGLE-TRACK AUDIO ENGINE (NO OVERLAP BUG) ====================
+    // ==================== SINGLE-TRACK AUDIO ENGINE ====================
     function cleanTextForSpeech(raw, isFrame) {
       let txt = String(raw || '').trim();
       if (!txt) return '';
@@ -2206,7 +3196,7 @@
       if (list.length === 0) {
         const opt = document.createElement('option');
         opt.value = '';
-        opt.textContent = 'Mặc định hệ thống (en)';
+        opt.textContent = 'Mặc định (en)';
         sel.appendChild(opt);
         return;
       }
@@ -2254,7 +3244,6 @@
           let settled = false;
           let started = false;
 
-          // Timeout ONLY guards initial loading; once playing starts, timer is cleared so long sentences NEVER get interrupted!
           hdLoadTimer = setTimeout(() => {
             if (!started && !settled) {
               settled = true;
@@ -2309,7 +3298,6 @@
     async function speakText(raw, isFrame = false, isAuto = false) {
       const text = cleanTextForSpeech(raw, isFrame);
       if (!text) return;
-      // Avoid browser autoplay policy conflict before user clicks anything
       if (isAuto && !hasUserInteracted) return;
 
       stopSpeech();
@@ -2321,7 +3309,6 @@
           return;
         } catch (err) {
           if (mySession !== speechSessionId) return;
-          // If autoplay was blocked by browser, do not launch local voice as fallback
           if (err && err.name === 'NotAllowedError') return;
           teardownAudioElement();
           speakLocal(text, mySession);
@@ -2337,9 +3324,6 @@
       document.getElementById('audioRate').value = voiceSettings.rate;
       document.getElementById('rateVal').textContent = Number(voiceSettings.rate).toFixed(2).replace(/\.00$/, '.0') + 'x';
       document.getElementById('autoSpeakCheck').checked = !!voiceSettings.autoSpeak;
-      const btn = document.getElementById('voiceSettingsBtn');
-      const accentShort = voiceSettings.accent === 'en-GB' ? 'UK' : 'US';
-      btn.textContent = voiceSettings.engine === 'hd' ? `Giọng đọc: HD (${accentShort})` : `Giọng đọc: Máy (${accentShort})`;
     }
 
     function updateRateLabel() {
@@ -2357,10 +3341,11 @@
       syncVoiceUI();
     }
 
-    function toggleVoicePopover(force) {
-      const pop = document.getElementById('voicePopover');
-      const next = typeof force === 'boolean' ? force : !pop.classList.contains('open');
-      pop.classList.toggle('open', next);
+    function toggleAudioExtra() {
+      const box = document.getElementById('audioExtraPanel');
+      const btn = document.getElementById('audioExpandBtn');
+      const open = box.classList.toggle('open');
+      btn.textContent = open ? 'Thu gọn' : 'Tùy chỉnh';
     }
 
     function testVoice() {
@@ -2387,11 +3372,9 @@
     }
 
     function renderFrameHtml(frame) {
-      return escapeHtml(frame).replace(/\[([^\]]+)\]/g, '<span class="slot" >[$1]</span>');
+      return escapeHtml(frame).replace(/\[([^\]]+)\]/g, '<span class="slot">[$1]</span>');
     }
 
-    // Builds an ordered token list of fixed English chars + skipped [...] pills,
-    // so the user ONLY types the fixed English parts and NEVER types Vietnamese or [...]!
     function buildTypingPlan(frameRaw) {
       const rawParts = normText(frameRaw).split(/(\[[^\]]+\])/g).filter(p => p.length > 0);
       const items = rawParts.map(part => ({
@@ -2431,7 +3414,6 @@
             if (requiredStr.endsWith(' ') && txt.startsWith(' ')) {
               txt = txt.replace(/^\s+/, '');
             }
-            // Prevent duplicate punctuation like ",," or ",." when a slot sits between punctuation marks
             if (/[,;:]$/.test(requiredStr.trimEnd()) && /^[,;:]/.test(txt.trimStart())) {
               txt = txt.replace(/^[\s,;:]+/, '');
               if (!requiredStr.endsWith(' ') && txt.length > 0 && !/^[.,;:?!]/.test(txt)) {
@@ -2466,7 +3448,6 @@
         .trim();
     }
 
-    // Extract optional English choice words inside [...] like [agree/disagree] so Phase 2 recall doesn't penalize them if typed
     function extractOptionalEnglishWords(frameRaw) {
       const set = new Set();
       const matches = frameRaw.match(/\[([^\]]+)\]/g) || [];
@@ -2499,7 +3480,6 @@
       const targetClean = buildTypingPlan(frameRaw).requiredStr;
       const a = tokenizeEnglishOnly(targetClean);
       const optionalSet = extractOptionalEnglishWords(frameRaw);
-      // Filter out optional English bracket words from user input if they aren't in target, so typing "agree" in "[agree/disagree]" is never marked red!
       const targetNormSet = new Set(a.map(t => t.norm));
       const bAll = tokenizeEnglishOnly(userStr);
       const b = bAll.filter(t => targetNormSet.has(t.norm) || !optionalSet.has(t.norm));
@@ -2540,26 +3520,31 @@
       return 'again';
     }
 
-    // ==================== FILTERING & QUEUE ====================
-    const MAIN_FILTERS = [
-      { key: 'ALL', label: 'Tất cả' },
-      { key: 'Task 1', label: 'Task 1' },
-      { key: 'Task 2', label: 'Task 2' },
-      { key: 'Cụm nối', label: 'Cụm nối' }
-    ];
-
-    const SUB_FILTERS = [
-      { key: 'Task 1 - Time', label: 'T1 Time' },
-      { key: 'Task 1 - Static', label: 'T1 Static' },
-      { key: 'Task 1 - Mixed', label: 'T1 Mixed' },
-      { key: 'Task 1 - Map', label: 'T1 Map' },
-      { key: 'Task 1 - Process', label: 'T1 Process' },
-      { key: 'Task 2 - Opinion', label: 'T2 Opinion' },
-      { key: 'Task 2 - Opinion Partly', label: 'T2 Partly' },
-      { key: 'Task 2 - Discussion', label: 'T2 Discussion' },
-      { key: 'Task 2 - Adv/Disadv', label: 'T2 Adv/Disadv' },
-      { key: 'Task 2 - Causes/Solutions', label: 'T2 Causes/Sol' },
-      { key: 'Task 2 - Two-part', label: 'T2 Two-part' }
+    // ==================== DECK TREE & FILTERING ====================
+    const DECK_TREE = [
+      { key: 'ALL', label: 'Tất cả câu khung', bar: 'bar-all', children: [] },
+      {
+        key: 'Task 1', label: 'Task 1', bar: 'bar-t1',
+        children: [
+          { key: 'Task 1 - Time', label: 'Time' },
+          { key: 'Task 1 - Static', label: 'Static' },
+          { key: 'Task 1 - Mixed', label: 'Mixed' },
+          { key: 'Task 1 - Map', label: 'Map' },
+          { key: 'Task 1 - Process', label: 'Process' }
+        ]
+      },
+      {
+        key: 'Task 2', label: 'Task 2', bar: 'bar-t2',
+        children: [
+          { key: 'Task 2 - Opinion', label: 'Opinion' },
+          { key: 'Task 2 - Opinion Partly', label: 'Opinion Partly' },
+          { key: 'Task 2 - Discussion', label: 'Discussion' },
+          { key: 'Task 2 - Adv/Disadv', label: 'Adv / Disadv' },
+          { key: 'Task 2 - Causes/Solutions', label: 'Causes / Solutions' },
+          { key: 'Task 2 - Two-part', label: 'Two-part' }
+        ]
+      },
+      { key: 'Cụm nối', label: 'Cụm nối', bar: 'bar-link', children: [] }
     ];
 
     function cardMatchesFilter(c) {
@@ -2584,28 +3569,47 @@
       return (p.due || 0) <= Date.now();
     }
 
-    function renderFilterChips() {
-      const mainWrap = document.getElementById('filterRowMain');
-      const subWrap = document.getElementById('filterRowSub');
-
-      let mainHtml = '<span class="filter-group-label">Nhóm:</span>';
-      for (const opt of MAIN_FILTERS) {
-        mainHtml += `<button class="chip ${activeFilter === opt.key ? 'active' : ''}" onclick="setFilter('${opt.key}')">${opt.label} (${countForFilterKey(opt.key)})</button>`;
+    function renderDeckTree() {
+      const host = document.getElementById('railDeckTree');
+      if (!host) return;
+      let html = '<div class="rail-section-label">Bộ thẻ theo dạng bài</div>';
+      for (const grp of DECK_TREE) {
+        const cnt = countForFilterKey(grp.key);
+        const isAct = activeFilter === grp.key;
+        html += `<div class="deck-group">`;
+        html += `
+          <button class="deck-btn ${isAct ? 'active' : ''}" onclick="setFilter('${grp.key}')">
+            <span class="deck-label-wrap">
+              <span class="deck-bar ${grp.bar}"></span>
+              <span>${grp.label}</span>
+            </span>
+            <span class="deck-cnt">${cnt}</span>
+          </button>`;
+        for (const ch of grp.children) {
+          const cCnt = countForFilterKey(ch.key);
+          const cAct = activeFilter === ch.key;
+          html += `
+            <button class="deck-btn sub ${cAct ? 'active' : ''}" onclick="setFilter('${ch.key}')">
+              <span>${ch.label}</span>
+              <span class="deck-cnt">${cCnt}</span>
+            </button>`;
+        }
+        html += `</div>`;
       }
-      mainWrap.innerHTML = mainHtml;
+      host.innerHTML = html;
+    }
 
-      let subHtml = '<span class="filter-group-label">Dạng bài:</span>';
-      for (const opt of SUB_FILTERS) {
-        const cnt = countForFilterKey(opt.key);
-        subHtml += `<button class="chip ${activeFilter === opt.key ? 'active' : ''}" onclick="setFilter('${opt.key}')">${opt.label} (${cnt})</button>`;
-      }
-      subWrap.innerHTML = subHtml;
+    function getFilterDisplayTitle(key) {
+      if (key === 'ALL') return 'Tất cả câu khung';
+      return key;
     }
 
     function setFilter(key) {
       activeFilter = key;
-      renderFilterChips();
+      if (activeTab !== 'study') switchTab('study');
+      renderDeckTree();
       rebuildQueue(true);
+      toggleMobileRail(false);
     }
 
     function setStudyMode(mode) {
@@ -2618,7 +3622,6 @@
     function rebuildQueue(pickFirst = false) {
       const filtered = cards.filter(cardMatchesFilter);
       const list = studyMode === 'due' ? filtered.filter(isCardDue) : filtered;
-      // Keep due reviews first, then preserve clean section order for learning cards
       const orderIndex = new Map(cards.map((c, idx) => [c.id, idx]));
       list.sort((a, b) => {
         const pa = progress[a.id] || defaultProgressEntry();
@@ -2635,30 +3638,66 @@
         recallRevealed = false;
         lastDiffResult = null;
       }
-      updateStats();
+      document.getElementById('stageTitle').textContent = getFilterDisplayTitle(activeFilter);
+      document.getElementById('stageEyebrow').textContent = studyMode === 'due' ? 'Hàng chờ đến hạn' : 'Luyện toàn bộ bộ thẻ';
+      updateAllMetrics();
       renderStudyCard();
     }
 
-    function updateStats() {
+    function updateAllMetrics() {
+      const total = cards.length || 1;
       const allDue = cards.filter(isCardDue).length;
       const allNew = cards.filter(c => getCardLevel(progress[c.id]) === 0).length;
       const allLearned = cards.length - allNew;
       const allMastered = cards.filter(c => getCardLevel(progress[c.id]) >= 4).length;
+      const interactedCount = cards.filter(c => {
+        const p = progress[c.id];
+        return p && (p.reps > 0 || p.learnCount > 0 || p.lastStudiedAt > 0);
+      }).length;
+      const todayCnt = getTodayCount();
+      const streak = computeStreakDays();
 
-      document.getElementById('statDue').textContent = allDue;
-      document.getElementById('statNew').textContent = allNew;
-      document.getElementById('statLearned').textContent = allLearned;
-      document.getElementById('statMastered').textContent = allMastered;
-      document.getElementById('libCount').textContent = cards.length;
+      const pct = Math.round((allLearned / total) * 100);
+      const circ = 157.08;
+      const offset = circ - (circ * pct) / 100;
+      const ringEl = document.getElementById('masteryRingFill');
+      if (ringEl) ringEl.style.strokeDashoffset = String(offset);
+      document.getElementById('masteryRingPct').textContent = `${pct}%`;
 
-      const totalScoped = queue.length + sessionDone;
-      const pct = totalScoped > 0 ? Math.min(100, Math.round((sessionDone / totalScoped) * 100)) : 100;
-      document.getElementById('queueMeta').textContent = `Còn lại trong hàng chờ: ${queue.length} thẻ`;
-      document.getElementById('sessionMeta').textContent = `Hoàn thành phiên này: ${sessionDone}`;
-      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('railToday').textContent = todayCnt;
+      document.getElementById('railStreak').textContent = `${streak}d`;
+      document.getElementById('railLearned').textContent = `${allLearned}/${cards.length}`;
+      document.getElementById('railMastered').textContent = allMastered;
+
+      document.getElementById('navDueCount').textContent = allDue;
+      document.getElementById('mobileDueBadge').textContent = allDue;
+      document.getElementById('navHistoryCount').textContent = interactedCount;
+      document.getElementById('navLibCount').textContent = cards.length;
+
+      const scopedAll = cards.filter(cardMatchesFilter);
+      const scopedDone = scopedAll.filter(c => !isCardDue(c)).length;
+      const scopedPct = scopedAll.length > 0 ? Math.round((scopedDone / scopedAll.length) * 100) : 100;
+      document.getElementById('progressFill').style.width = `${scopedPct}%`;
+      document.getElementById('queueMeta').textContent = `${queue.length} thẻ chờ  |  Hôm nay: ${todayCnt} lượt`;
     }
 
     // ==================== RENDER STUDY CARD ====================
+    function categoryClass(cat) {
+      if (cat === 'Task 1') return 't1';
+      if (cat === 'Task 2') return 't2';
+      return 'link';
+    }
+
+    function renderMasteryLadder(level) {
+      const pips = [0, 1, 2, 3, 4, 5].map(i => `<span class="ladder-pip ${i <= level && level > 0 ? 'on' : ''}"></span>`).join('');
+      return `
+        <span class="mastery-ladder" title="${LEVEL_LABELS[level]} — ${LEVEL_DESC[level]}">
+          <span class="ladder-pips">${pips}</span>
+          <span class="ladder-label">${LEVEL_LABELS[level]}</span>
+        </span>
+      `;
+    }
+
     function renderStudyCard() {
       const host = document.getElementById('studyCardContainer');
       const card = cards.find(c => c.id === currentCardId);
@@ -2666,13 +3705,14 @@
       if (!card) {
         host.innerHTML = `
           <div class="empty-state">
-            <h3>Bạn đã hoàn thành hết thẻ cần ôn trong mục này</h3>
-            <p style="color:var(--ink-soft); margin:0 0 18px;">
-              Toàn bộ thẻ trong bộ lọc hiện tại đều đã được lên lịch ôn lại bằng thuật toán SM-2.
+            <h3>Bạn đã xong toàn bộ thẻ đến hạn ở mục này</h3>
+            <p style="color:var(--ink-soft); margin:0 0 20px;">
+              Các thẻ đã được xếp lịch ôn lại theo thuật toán SM-2. Bạn có thể chuyển sang bộ thẻ khác hoặc xem lại nhật ký học.
             </p>
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="setStudyMode('all')">Chuyển sang chế độ Học toàn bộ</button>
-              <button class="btn" onclick="setFilter('ALL')">Xem tất cả 78 thẻ</button>
+              <button class="btn btn-primary" onclick="setStudyMode('all')">Luyện lại toàn bộ mục này</button>
+              <button class="btn" onclick="switchTab('history')">Mở lịch sử đã học</button>
+              <button class="btn btn-ghost" onclick="setFilter('ALL')">Xem tất cả 78 thẻ</button>
             </div>
           </div>`;
         return;
@@ -2681,55 +3721,61 @@
       const prog = progress[card.id] || defaultProgressEntry();
       const level = getCardLevel(prog);
       const isLearn = prog.phase === 'learn';
-
-      const phaseTag = isLearn
-        ? `<span class="tag tag-phase">Gõ ghi nhớ ${prog.learnCount}/3</span>`
-        : `<span class="tag tag-phase">Kiểm tra</span>`;
+      const cCls = categoryClass(card.category);
 
       if (isLearn) {
         const rep = prog.learnCount || 0;
         const isDimmed = rep === 2;
-        const dotsHtml = [0, 1, 2].map(i => `<span class="rep-dot ${i < rep ? 'done' : ''}"></span>`).join('');
+        const segsHtml = [0, 1, 2].map(i => {
+          const cls = i < rep ? 'done' : (i === rep ? 'active' : '');
+          return `<span class="rep-seg ${cls}"></span>`;
+        }).join('');
 
         host.innerHTML = `
-          <article class="study-card">
-            <div class="card-header">
-              <div class="tag-cluster">
-                <span class="tag">${escapeHtml(card.subtag)}</span>
-                <span class="tag tag-level">${LEVEL_LABELS[level]}</span>
-                ${phaseTag}
+          <article class="studio-card">
+            <div class="card-accent-bar cat-${cCls}"></div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <div class="stamp-group">
+                  <span class="subtag-stamp stamp-${cCls}">${escapeHtml(card.subtag)}</span>
+                  ${renderMasteryLadder(level)}
+                  <span class="phase-pill">Gõ ghi nhớ ${rep}/3</span>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="speakCurrentFrame()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span>Nghe câu khung</span>
+                </button>
               </div>
-              <button class="btn btn-sm" onclick="speakCurrentFrame()">Nghe câu khung</button>
-            </div>
 
-            <p class="card-context">${escapeHtml(card.context)}</p>
+              <p class="card-context">${escapeHtml(card.context)}</p>
 
-            <div class="frame-box ${isDimmed ? 'dimmed' : ''}" id="learnFrameBox">
-              <div class="frame-label-row">
-                <span class="section-eyebrow">Câu khung — Lần ${rep + 1}/3</span>
-                <div style="display:flex; align-items:center; gap:10px;">
-                  ${isDimmed ? `<button class="btn btn-sm" onclick="togglePeek()">Hiện rõ</button>` : ''}
-                  <span class="rep-dots">${dotsHtml} ${rep}/3</span>
+              <div class="frame-specimen ${isDimmed ? 'dimmed' : ''}" id="learnFrameBox">
+                <div class="frame-head">
+                  <span class="eyebrow">Câu khung — Lần ${rep + 1} / 3</span>
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    ${isDimmed ? `<button class="btn btn-ghost btn-sm" onclick="togglePeek()">Hiện rõ</button>` : ''}
+                    <span class="rep-track">${segsHtml}<span class="rep-count-text">${rep}/3</span></span>
+                  </div>
+                </div>
+                <p class="frame-text">${renderFrameHtml(card.frame)}</p>
+              </div>
+
+              <div class="live-feedback" id="liveFeedback"></div>
+
+              <textarea class="typing-area" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                placeholder="Gõ phần câu khung tiếng Anh..."></textarea>
+
+              <div class="typing-actions">
+                <span class="shortcut-hint"><span class="kbd">Ctrl/Cmd + Enter</span> kiểm tra</span>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-ghost btn-sm" onclick="skipLearnToRecall()">Sang kiểm tra ngay</button>
+                  <button class="btn btn-primary btn-sm" onclick="checkLearnTyping(true)">Kiểm tra</button>
                 </div>
               </div>
-              <p class="frame-text">${renderFrameHtml(card.frame)}</p>
+
+              ${renderExampleBlock(card)}
+              ${card.note ? `<div class="note-box"><strong>Lưu ý sử dụng:</strong> ${escapeHtml(card.note)}</div>` : ''}
             </div>
-
-            <div class="live-feedback" id="liveFeedback"></div>
-
-            <textarea class="typing-area" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-              placeholder="Gõ phần câu khung tiếng Anh..."></textarea>
-
-            <div class="typing-tools">
-              <span></span>
-              <div style="display:flex; gap:8px;">
-                <button class="btn btn-sm" onclick="skipLearnToRecall()">Sang kiểm tra ngay</button>
-                <button class="btn btn-primary btn-sm" onclick="checkLearnTyping(true)">Kiểm tra</button>
-              </div>
-            </div>
-
-            ${renderExampleBlock(card)}
-            ${card.note ? `<div class="note-box"><strong>Lưu ý sử dụng:</strong> ${escapeHtml(card.note)}</div>` : ''}
           </article>
         `;
 
@@ -2751,50 +3797,55 @@
         const previewIntervals = computePreviewIntervals(prog);
 
         host.innerHTML = `
-          <article class="study-card">
-            <div class="card-header">
-              <div class="tag-cluster">
-                <span class="tag">${escapeHtml(card.subtag)}</span>
-                <span class="tag tag-level">${LEVEL_LABELS[level]}</span>
-                ${phaseTag}
+          <article class="studio-card">
+            <div class="card-accent-bar cat-${cCls}"></div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <div class="stamp-group">
+                  <span class="subtag-stamp stamp-${cCls}">${escapeHtml(card.subtag)}</span>
+                  ${renderMasteryLadder(level)}
+                  <span class="phase-pill">Kiểm tra trí nhớ</span>
+                </div>
+                ${recallRevealed ? `
+                  <button class="btn btn-ghost btn-sm" onclick="speakCurrentFrame()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span>Nghe câu khung</span>
+                  </button>` : ''}
               </div>
-              ${recallRevealed ? `<button class="btn btn-sm" onclick="speakCurrentFrame()">Nghe câu khung</button>` : ''}
-            </div>
 
-            <p class="card-context">${escapeHtml(card.context)}</p>
-            <div class="card-hint">Gợi ý khung ý: ${escapeHtml(card.hint || 'Tự nhẩm và gõ lại trọn vẹn phần tiếng Anh của câu khung')}</div>
+              <p class="card-context">${escapeHtml(card.context)}</p>
+              <div class="card-hint">${escapeHtml(card.hint || 'Tự nhẩm và gõ lại trọn vẹn phần tiếng Anh của câu khung')}</div>
 
-            ${!recallRevealed ? `
-              <textarea class="typing-area" id="recallInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                placeholder="Gõ lại phần câu khung tiếng Anh từ trí nhớ..."></textarea>
-              <div class="typing-tools">
-                <span></span>
-                <div style="display:flex; gap:8px;">
+              ${!recallRevealed ? `
+                <textarea class="typing-area" id="recallInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+                  placeholder="Gõ lại câu khung tiếng Anh từ trí nhớ..."></textarea>
+                <div class="typing-actions">
+                  <span class="shortcut-hint"><span class="kbd">Ctrl/Cmd + Enter</span> hiện đáp án</span>
                   <button class="btn btn-primary" onclick="revealRecall()">Hiện đáp án &amp; chấm điểm</button>
                 </div>
-              </div>
-            ` : `
-              ${lastDiffResult ? renderDiffBlock(lastDiffResult) : ''}
-              <div class="frame-box" style="margin-top:14px;">
-                <div class="frame-label-row">
-                  <span class="section-eyebrow">Câu khung tiếng Anh chuẩn</span>
-                  <button class="btn btn-sm" onclick="speakCurrentFrame()">Nghe lại</button>
+              ` : `
+                ${lastDiffResult ? renderDiffBlock(lastDiffResult) : ''}
+                <div class="frame-specimen" style="margin-top:14px;">
+                  <div class="frame-head">
+                    <span class="eyebrow">Câu khung chuẩn</span>
+                    <button class="btn btn-ghost btn-sm" onclick="speakCurrentFrame()">Nghe lại</button>
+                  </div>
+                  <p class="frame-text">${renderFrameHtml(card.frame)}</p>
                 </div>
-                <p class="frame-text">${renderFrameHtml(card.frame)}</p>
-              </div>
-              ${renderExampleBlock(card)}
-              ${card.note ? `<div class="note-box"><strong>Lưu ý sử dụng:</strong> ${escapeHtml(card.note)}</div>` : ''}
+                ${renderExampleBlock(card)}
+                ${card.note ? `<div class="note-box"><strong>Lưu ý sử dụng:</strong> ${escapeHtml(card.note)}</div>` : ''}
 
-              <div style="margin-top:18px;">
-                <div class="section-eyebrow" style="margin-bottom:6px;">Đánh giá mức độ nhớ trọn cụm (SM-2)</div>
-                <div class="srs-grid">
-                  ${renderSrsButton('again', '1', 'Quên / Khựng lại', 'Gõ lại sớm', lastDiffResult)}
-                  ${renderSrsButton('hard', '2', 'Khó nhẩm', previewIntervals.hard, lastDiffResult)}
-                  ${renderSrsButton('good', '3', 'Nhớ trôi chảy', previewIntervals.good, lastDiffResult)}
-                  ${renderSrsButton('easy', '4', 'Quá dễ', previewIntervals.easy, lastDiffResult)}
+                <div class="srs-section">
+                  <div class="eyebrow">Chấm mức độ nhớ (SM-2)</div>
+                  <div class="srs-grid">
+                    ${renderSrsButton('again', '1', 'Quên / Khựng lại', 'Gõ lại sớm', lastDiffResult)}
+                    ${renderSrsButton('hard', '2', 'Khó nhẩm', previewIntervals.hard, lastDiffResult)}
+                    ${renderSrsButton('good', '3', 'Nhớ trôi chảy', previewIntervals.good, lastDiffResult)}
+                    ${renderSrsButton('easy', '4', 'Quá dễ', previewIntervals.easy, lastDiffResult)}
+                  </div>
                 </div>
-              </div>
-            `}
+              `}
+            </div>
           </article>
         `;
 
@@ -2814,12 +3865,12 @@
     function renderExampleBlock(card) {
       if (!card.example) return '';
       return `
-        <div class="example-box">
-          <div class="example-head">
-            <span class="example-topic">${card.exampleTopic ? 'Ví dụ — ' + escapeHtml(card.exampleTopic) : 'Ví dụ áp dụng'}</span>
-            <button class="btn btn-sm" onclick="speakCurrentExample()">Nghe ví dụ</button>
+        <div class="specimen-box">
+          <div class="specimen-head">
+            <span class="specimen-topic">${card.exampleTopic ? 'Ví dụ — ' + escapeHtml(card.exampleTopic) : 'Ví dụ áp dụng'}</span>
+            <button class="btn btn-ghost btn-sm" onclick="speakCurrentExample()">Nghe ví dụ</button>
           </div>
-          <p class="example-text">${escapeHtml(card.example)}</p>
+          <p class="specimen-text">${escapeHtml(card.example)}</p>
         </div>
       `;
     }
@@ -2834,8 +3885,13 @@
       return `
         <div class="diff-box">
           <div class="diff-header">
-            <div class="legend-inline"><span class="section-eyebrow">So sánh từng từ</span><span class="w-ok">Đúng</span><span class="w-del">Sai/thừa</span><span class="w-ins">Thiếu</span></div>
-            <span class="acc-badge ${cls}">Độ chính xác: ${diff.accuracy}%</span>
+            <div class="legend-inline">
+              <span class="eyebrow">Đối chiếu</span>
+              <span class="w-ok">Đúng</span>
+              <span class="w-del">Sai/thừa</span>
+              <span class="w-ins">Thiếu</span>
+            </div>
+            <span class="acc-badge ${cls}">Chính xác ${diff.accuracy}%</span>
           </div>
           <div class="diff-words">${wordsHtml}</div>
         </div>
@@ -2854,7 +3910,7 @@
       `;
     }
 
-    // ==================== PHASE 1 (LEARN 3 REPS — SKIP [...]) ====================
+    // ==================== PHASE 1 (LEARN 3 REPS) ====================
     function togglePeek() {
       const box = document.getElementById('learnFrameBox');
       if (box) box.classList.toggle('peek');
@@ -2864,7 +3920,6 @@
       const fb = document.getElementById('liveFeedback');
       if (!fb) return;
       const plan = buildTypingPlan(frameRaw);
-      // Clean user input of smart quotes & collapse consecutive spaces while typing
       const user = userRaw
         .replace(/[\u2018\u2019]/g, "'")
         .replace(/[\u201C\u201D]/g, '"')
@@ -2875,7 +3930,7 @@
       for (const seg of plan.segments) {
         if (seg.type === 'slot') {
           const passed = user.length > 0 && user.length >= seg.triggerIdx;
-          html += ` <span class="slot ${passed ? 'slot-passed' : ''}" >${escapeHtml(seg.text)}</span> `;
+          html += ` <span class="slot ${passed ? 'slot-passed' : ''}">${escapeHtml(seg.text)}</span> `;
         } else {
           for (let offset = 0; offset < seg.text.length; offset++) {
             const idx = seg.startIdx + offset;
@@ -2897,7 +3952,6 @@
       const exactTarget = plan.requiredStr.toLowerCase();
       const exactUser = normText(userRaw).toLowerCase();
       if (exactTarget === exactUser) return true;
-      // Also allow matching if all English words match cleanly (ignoring optional punctuation right next to skipped slots)
       const looseTarget = normalizeLooseCompare(plan.requiredStr);
       const looseUser = normalizeLooseCompare(userRaw);
       return looseTarget.length > 0 && looseTarget === looseUser;
@@ -2920,7 +3974,7 @@
       if (isLearnMatch(card.frame, inp.value)) {
         completeOneLearnRep();
       } else if (manual) {
-        showToast('Còn từ tiếng Anh chưa khớp (được tô đỏ) — xem lại nhé.');
+        showToast('Còn ký tự tiếng Anh chưa khớp — kiểm tra phần tô đỏ.');
         inp.focus();
       }
     }
@@ -2928,23 +3982,30 @@
     function completeOneLearnRep() {
       const card = cards.find(c => c.id === currentCardId);
       if (!card) return;
+      const now = Date.now();
       const p = progress[card.id] || defaultProgressEntry();
       p.learnCount = (p.learnCount || 0) + 1;
+      p.lastStudiedAt = now;
+      p.updatedAt = now;
+
       if (p.learnCount >= 3) {
         p.phase = 'review';
         p.learnCount = 3;
-        p.due = Date.now();
+        p.due = now;
         progress[card.id] = p;
+        recordStudyEvent(card.id, 'learn', 'done3', 100, getCardLevel(p));
         persistAll();
         recallRevealed = false;
         lastDiffResult = null;
-        showToast('Xong 3/3 lần gõ! Chuyển sang kiểm tra thuộc từ trí nhớ.');
-        updateStats();
+        showToast('Xong 3/3 lượt gõ! Chuyển sang kiểm tra trí nhớ.');
+        updateAllMetrics();
         renderStudyCard();
       } else {
         progress[card.id] = p;
+        recordStudyEvent(card.id, 'learn', `rep${p.learnCount}`, 100, getCardLevel(p));
         persistAll();
-        showToast(`Chuẩn! Hoàn thành lần ${p.learnCount}/3.`);
+        showToast(`Hoàn thành lượt ${p.learnCount}/3.`);
+        updateAllMetrics();
         renderStudyCard();
       }
     }
@@ -2952,19 +4013,22 @@
     function skipLearnToRecall() {
       const card = cards.find(c => c.id === currentCardId);
       if (!card) return;
+      const now = Date.now();
       const p = progress[card.id] || defaultProgressEntry();
       p.phase = 'review';
       p.learnCount = 3;
-      p.due = Date.now();
+      p.due = now;
+      p.lastStudiedAt = now;
+      p.updatedAt = now;
       progress[card.id] = p;
       persistAll();
       recallRevealed = false;
       lastDiffResult = null;
-      updateStats();
+      updateAllMetrics();
       renderStudyCard();
     }
 
-    // ==================== PHASE 2 (RECALL & SM-2) LOGIC ====================
+    // ==================== PHASE 2 (RECALL & SM-2) ====================
     function revealRecall() {
       hasUserInteracted = true;
       const card = cards.find(c => c.id === currentCardId);
@@ -3053,40 +4117,44 @@
       const card = cards.find(c => c.id === currentCardId);
       if (!card) return;
       stopSpeech();
+      const now = Date.now();
       const p = progress[card.id] || defaultProgressEntry();
       const next = computeNextSM2(p, grade);
       p.reps = next.reps;
       p.interval = next.interval;
       p.ef = next.ef;
       p.lastScore = lastDiffResult ? lastDiffResult.accuracy : null;
+      p.lastStudiedAt = now;
+      p.updatedAt = now;
 
       if (grade === 'again') {
         p.phase = 'learn';
         p.learnCount = 0;
-        p.due = Date.now();
+        p.due = now;
         progress[card.id] = p;
+        recordStudyEvent(card.id, 'review', grade, p.lastScore, getCardLevel(p));
         persistAll();
         const idx = queue.indexOf(card.id);
         if (idx !== -1) queue.splice(idx, 1);
         const insertAt = Math.min(2, queue.length);
         queue.splice(insertAt, 0, card.id);
-        showToast('Đưa thẻ quay lại gõ ghi nhớ sớm trong phiên này.');
+        showToast('Đưa thẻ quay lại gõ ghi nhớ trong phiên này.');
       } else {
         p.phase = 'review';
-        p.due = Date.now() + next.interval * 24 * 60 * 60 * 1000;
+        p.due = now + next.interval * 24 * 60 * 60 * 1000;
         progress[card.id] = p;
+        const lv = getCardLevel(p);
+        recordStudyEvent(card.id, 'review', grade, p.lastScore, lv);
         persistAll();
-        sessionDone += 1;
         const idx = queue.indexOf(card.id);
         if (idx !== -1) queue.splice(idx, 1);
-        const lv = getCardLevel(p);
-        showToast(`Đã lưu (${LEVEL_LABELS[lv]}), ôn lại sau ${formatInterval(next.interval)}.`);
+        showToast(`Đã lưu (${LEVEL_LABELS[lv]}), hẹn ôn sau ${formatInterval(next.interval)}.`);
       }
 
       currentCardId = queue[0] || null;
       recallRevealed = false;
       lastDiffResult = null;
-      updateStats();
+      updateAllMetrics();
       renderStudyCard();
     }
 
@@ -3102,15 +4170,35 @@
       renderStudyCard();
     }
 
+    function studySpecificCard(cardId) {
+      const card = cards.find(c => c.id === cardId);
+      if (!card) return;
+      activeFilter = 'ALL';
+      studyMode = 'all';
+      document.getElementById('modeDue').classList.remove('active');
+      document.getElementById('modeAll').classList.add('active');
+      switchTab('study');
+      renderDeckTree();
+      rebuildQueue(false);
+      queue = [cardId, ...queue.filter(id => id !== cardId)];
+      currentCardId = cardId;
+      recallRevealed = false;
+      lastDiffResult = null;
+      updateAllMetrics();
+      renderStudyCard();
+    }
+
     function resetProgress() {
-      if (!confirm('Bạn có chắc muốn đặt lại toàn bộ tiến độ học SM-2 của tất cả thẻ về Cấp 0? (Danh sách 78 thẻ và thẻ tự thêm vẫn được giữ nguyên)')) return;
+      if (!confirm('Đặt lại toàn bộ lịch sử và cấp độ nhớ về Cấp 0? Danh sách thẻ vẫn được giữ nguyên.')) return;
       stopSpeech();
       progress = {};
       for (const c of cards) progress[c.id] = defaultProgressEntry();
-      sessionDone = 0;
+      studyHistory = { dailyCounts: {}, events: [] };
       persistAll();
-      rebuildQueue(true);
-      showToast('Đã đặt lại toàn bộ tiến độ học.');
+      updateAllMetrics();
+      if (activeTab === 'history') renderHistoryView();
+      else rebuildQueue(true);
+      showToast('Đã đặt lại toàn bộ tiến độ.');
     }
 
     function speakCurrentFrame() {
@@ -3125,20 +4213,144 @@
       if (card && card.example) speakText(card.example, false, false);
     }
 
+    // ==================== HISTORY VIEW ====================
+    function setHistoryFilter(f) {
+      historyFilter = f;
+      document.getElementById('histFilterAll').classList.toggle('active', f === 'all');
+      document.getElementById('histFilterToday').classList.toggle('active', f === 'today');
+      document.getElementById('histFilterDue').classList.toggle('active', f === 'due');
+      renderHistoryView();
+    }
+
+    function renderHistoryView() {
+      const allNew = cards.filter(c => getCardLevel(progress[c.id]) === 0).length;
+      const allLearned = cards.length - allNew;
+      const allMastered = cards.filter(c => getCardLevel(progress[c.id]) >= 4).length;
+
+      document.getElementById('histToday').textContent = getTodayCount();
+      document.getElementById('histStreak').textContent = `${computeStreakDays()} ngày`;
+      document.getElementById('histLearned').textContent = `${allLearned}/${cards.length}`;
+      document.getElementById('histMastered').textContent = allMastered;
+      document.getElementById('histTotalLabel').textContent = `${cards.length} thẻ`;
+
+      const counts = [0, 0, 0, 0, 0, 0];
+      for (const c of cards) counts[getCardLevel(progress[c.id])] += 1;
+      const total = cards.length || 1;
+      document.getElementById('masteryDistBar').innerHTML = counts
+        .map((cnt, lv) => `<div class="dist-seg lv-${lv}" style="width:${(cnt / total) * 100}%" title="${LEVEL_LABELS[lv]}: ${cnt} thẻ"></div>`)
+        .join('');
+      document.getElementById('masteryDistLegend').innerHTML = counts
+        .map((cnt, lv) => `
+          <span class="dist-item">
+            <span class="dist-swatch lv-${lv}"></span>
+            <span>${LEVEL_LABELS[lv]} (${LEVEL_DESC[lv]}): <strong>${cnt}</strong></span>
+          </span>`)
+        .join('');
+
+      const dayNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+      const days = [];
+      let weekSum = 0;
+      for (let offset = 6; offset >= 0; offset--) {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() - offset);
+        const key = getLocalDayKey(d.getTime());
+        const cnt = (studyHistory.dailyCounts && studyHistory.dailyCounts[key]) || 0;
+        weekSum += cnt;
+        days.push({ label: offset === 0 ? 'Nay' : dayNames[d.getDay()], cnt });
+      }
+      const maxDay = Math.max(1, ...days.map(x => x.cnt));
+      document.getElementById('histWeekTotal').textContent = `${weekSum} lượt`;
+      document.getElementById('rhythm7dChart').innerHTML = days.map(d => {
+        const hPct = d.cnt > 0 ? Math.max(14, Math.round((d.cnt / maxDay) * 100)) : 0;
+        return `
+          <div class="day-col">
+            <span class="day-cnt">${d.cnt}</span>
+            <div class="day-bar-wrap">
+              <div class="day-bar-fill" style="height:${hPct}%"></div>
+            </div>
+            <span class="day-lbl">${d.label}</span>
+          </div>`;
+      }).join('');
+
+      const todayKey = getLocalDayKey(Date.now());
+      let studied = cards.filter(c => {
+        const p = progress[c.id];
+        if (!p) return false;
+        const touched = p.reps > 0 || p.learnCount > 0 || p.lastStudiedAt > 0;
+        if (!touched) return false;
+        if (historyFilter === 'today') return p.lastStudiedAt && getLocalDayKey(p.lastStudiedAt) === todayKey;
+        if (historyFilter === 'due') return isCardDue(c);
+        return true;
+      });
+
+      studied.sort((a, b) => ((progress[b.id] && progress[b.id].lastStudiedAt) || 0) - ((progress[a.id] && progress[a.id].lastStudiedAt) || 0));
+
+      const host = document.getElementById('historyCardList');
+      if (studied.length === 0) {
+        host.innerHTML = `<div style="text-align:center; padding:26px 12px; color:var(--ink-soft);">Chưa có thẻ nào trong mục lọc này. Bắt đầu gõ câu khung ở tab Luyện tập để ghi nhận tiến độ.</div>`;
+        return;
+      }
+
+      host.innerHTML = studied.map(c => {
+        const p = progress[c.id] || defaultProgressEntry();
+        const lv = getCardLevel(p);
+        const cCls = categoryClass(c.category);
+        const dueLabel = p.phase === 'learn'
+          ? `Đang gõ ${p.learnCount}/3`
+          : (p.due <= Date.now() ? 'Đến hạn ôn' : 'Hẹn ôn ' + new Date(p.due).toLocaleDateString('vi-VN'));
+        const accHtml = typeof p.lastScore === 'number'
+          ? `<span class="acc-badge ${p.lastScore >= 85 ? 'acc-high' : (p.lastScore >= 65 ? 'acc-mid' : 'acc-low')}">${p.lastScore}%</span>`
+          : '';
+        return `
+          <div class="history-row">
+            <div class="history-main">
+              <div class="history-meta">
+                <span class="subtag-stamp stamp-${cCls}">${escapeHtml(c.subtag)}</span>
+                ${renderMasteryLadder(lv)}
+                ${accHtml}
+                <span class="history-time">${formatRelativeTime(p.lastStudiedAt)}</span>
+                <span class="history-time">${dueLabel}</span>
+              </div>
+              <div class="history-frame">${renderFrameHtml(c.frame)}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button class="btn btn-ghost btn-sm" onclick="speakById('${c.id}', false)">Nghe</button>
+              <button class="btn btn-emerald btn-sm" onclick="studySpecificCard('${c.id}')">Ôn lại ngay</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
     // ==================== LIBRARY & CRUD & JSON ====================
     function switchTab(tab) {
       stopSpeech();
-      const isStudy = tab === 'study';
-      document.getElementById('studyView').classList.toggle('hidden', !isStudy);
-      document.getElementById('libraryView').classList.toggle('hidden', isStudy);
-      document.getElementById('tabStudy').classList.toggle('active', isStudy);
-      document.getElementById('tabLibrary').classList.toggle('active', !isStudy);
-      if (isStudy) {
-        renderFilterChips();
+      activeTab = tab;
+      document.getElementById('studyView').classList.toggle('hidden', tab !== 'study');
+      document.getElementById('historyView').classList.toggle('hidden', tab !== 'history');
+      document.getElementById('libraryView').classList.toggle('hidden', tab !== 'library');
+
+      document.getElementById('navStudy').classList.toggle('active', tab === 'study');
+      document.getElementById('navHistory').classList.toggle('active', tab === 'history');
+      document.getElementById('navLibrary').classList.toggle('active', tab === 'library');
+
+      toggleMobileRail(false);
+
+      if (tab === 'study') {
+        renderDeckTree();
         rebuildQueue(false);
+      } else if (tab === 'history') {
+        renderHistoryView();
       } else {
         renderLibrary();
       }
+    }
+
+    function toggleMobileRail(open) {
+      const rail = document.getElementById('studioRail');
+      const bd = document.getElementById('railBackdrop');
+      rail.classList.toggle('open', !!open);
+      bd.classList.toggle('open', !!open);
     }
 
     function renderLibrary() {
@@ -3157,34 +4369,36 @@
       document.getElementById('libResultMeta').textContent = `Hiển thị ${list.length} / ${cards.length} thẻ`;
       const host = document.getElementById('libList');
       if (list.length === 0) {
-        host.innerHTML = `<div class="panel" style="text-align:center; color:var(--ink-soft);">Không tìm thấy thẻ nào khớp bộ lọc.</div>`;
+        host.innerHTML = `<div class="panel-box" style="text-align:center; color:var(--ink-soft);">Không tìm thấy thẻ nào khớp bộ lọc.</div>`;
         return;
       }
 
       host.innerHTML = list.map(c => {
         const p = progress[c.id] || defaultProgressEntry();
         const lv = getCardLevel(p);
+        const cCls = categoryClass(c.category);
         const dueStr = p.phase === 'learn'
           ? `Gõ ${p.learnCount}/3`
-          : (p.due <= Date.now() ? 'Đến hạn hôm nay' : 'Ôn: ' + new Date(p.due).toLocaleDateString('vi-VN'));
+          : (p.due <= Date.now() ? 'Đến hạn hôm nay' : 'Ôn ' + new Date(p.due).toLocaleDateString('vi-VN'));
         return `
           <div class="lib-item">
             <div class="lib-item-head">
-              <div class="tag-cluster">
-                <span class="tag">${escapeHtml(c.subtag)}</span>
-                <span class="tag tag-level">${LEVEL_LABELS[lv]}</span>
-                <span style="font-size:12px; color:var(--ink-faint); font-family:var(--font-mono);">${dueStr}</span>
+              <div class="stamp-group">
+                <span class="subtag-stamp stamp-${cCls}">${escapeHtml(c.subtag)}</span>
+                ${renderMasteryLadder(lv)}
+                <span class="history-time">${dueStr}</span>
               </div>
-              <div style="display:flex; gap:6px;">
-                <button class="btn btn-sm" onclick="speakById('${c.id}', false)">Nghe khung</button>
-                ${c.example ? `<button class="btn btn-sm" onclick="speakById('${c.id}', true)">Nghe ví dụ</button>` : ''}
-                <button class="btn btn-sm" onclick="openCardModal('${c.id}')">Sửa</button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" onclick="speakById('${c.id}', false)">Nghe khung</button>
+                ${c.example ? `<button class="btn btn-ghost btn-sm" onclick="speakById('${c.id}', true)">Nghe ví dụ</button>` : ''}
+                <button class="btn btn-ghost btn-sm" onclick="studySpecificCard('${c.id}')">Học thẻ</button>
+                <button class="btn btn-ghost btn-sm" onclick="openCardModal('${c.id}')">Sửa</button>
                 <button class="btn btn-danger btn-sm" onclick="deleteCard('${c.id}')">Xóa</button>
               </div>
             </div>
             <div style="font-size:13px; font-weight:600; color:var(--ink-soft);">${escapeHtml(c.context)}</div>
             <div class="lib-frame">${renderFrameHtml(c.frame)}</div>
-            ${c.example ? `<div class="lib-example"><strong style="font-family:var(--font-ui); font-size:12px; color:var(--forest);">Ví dụ${c.exampleTopic ? ' (' + escapeHtml(c.exampleTopic) + ')' : ''}:</strong> ${escapeHtml(c.example)}</div>` : ''}
+            ${c.example ? `<div class="lib-example"><strong style="font-family:var(--font-ui); font-size:12px; color:var(--emerald);">Ví dụ${c.exampleTopic ? ' (' + escapeHtml(c.exampleTopic) + ')' : ''}:</strong> ${escapeHtml(c.example)}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -3242,15 +4456,15 @@
         showToast('Đã cập nhật thẻ.');
       } else {
         const newId = 'custom-' + Date.now();
-        cards.unshift({ id: newId, category, subtag, isPdfNew: false, context, hint, frame, note, exampleTopic, example });
+        cards.unshift({ id: newId, category, subtag, context, hint, frame, note, exampleTopic, example });
         progress[newId] = defaultProgressEntry();
         showToast('Đã thêm thẻ mới vào kho.');
       }
 
       persistAll();
       closeCardModal();
-      updateStats();
-      renderFilterChips();
+      updateAllMetrics();
+      renderDeckTree();
       renderLibrary();
     }
 
@@ -3259,8 +4473,8 @@
       cards = cards.filter(c => c.id !== id);
       delete progress[id];
       persistAll();
-      updateStats();
-      renderFilterChips();
+      updateAllMetrics();
+      renderDeckTree();
       renderLibrary();
       showToast('Đã xóa thẻ.');
     }
@@ -3268,9 +4482,9 @@
     function exportJSON() {
       const payload = {
         exportedAt: new Date().toISOString(),
-        version: 'v3-78cards',
         cards,
-        progress
+        progress,
+        history: studyHistory
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -3279,7 +4493,7 @@
       a.download = `ielts-writing-frames-${cards.length}cards.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Đã xuất file JSON đầy đủ thẻ, ví dụ và tiến độ.');
+      showToast('Đã xuất file JSON đầy đủ thẻ và lịch sử học.');
     }
 
     function triggerImport(mode) {
@@ -3299,13 +4513,13 @@
           const incomingCards = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cards) ? parsed.cards : null);
           if (!incomingCards) throw new Error('Invalid JSON structure');
           const incomingProg = parsed && !Array.isArray(parsed) && parsed.progress ? parsed.progress : {};
+          const incomingHist = parsed && !Array.isArray(parsed) && parsed.history ? parsed.history : null;
 
           if (importMode === 'replace') {
             cards = incomingCards.map((c, i) => ({
               id: c.id || ('imp-' + Date.now() + '-' + i),
               category: c.category || 'Task 2',
               subtag: c.subtag || c.category || 'Task 2',
-              isPdfNew: !!c.isPdfNew,
               context: c.context || '',
               hint: c.hint || '',
               frame: c.frame || '',
@@ -3314,7 +4528,8 @@
               example: c.example || ''
             })).filter(c => c.frame);
             progress = {};
-            for (const c of cards) progress[c.id] = incomingProg[c.id] || defaultProgressEntry();
+            for (const c of cards) progress[c.id] = { ...defaultProgressEntry(), ...(incomingProg[c.id] || {}) };
+            if (incomingHist) studyHistory = incomingHist;
             showToast(`Đã ghi đè ${cards.length} thẻ từ file JSON.`);
           } else {
             const existingMap = new Map(cards.map(c => [c.id, c]));
@@ -3327,7 +4542,6 @@
                   id: cid,
                   category: c.category || 'Task 2',
                   subtag: c.subtag || c.category || 'Task 2',
-                  isPdfNew: !!c.isPdfNew,
                   context: c.context || '',
                   hint: c.hint || '',
                   frame: c.frame,
@@ -3335,16 +4549,21 @@
                   exampleTopic: c.exampleTopic || '',
                   example: c.example || ''
                 });
-                progress[cid] = incomingProg[cid] || defaultProgressEntry();
+                progress[cid] = { ...defaultProgressEntry(), ...(incomingProg[cid] || {}) };
                 added++;
+              } else if (incomingProg[cid]) {
+                progress[cid] = mergeProgressEntry(progress[cid], incomingProg[cid]);
               }
             }
-            showToast(`Đã gộp thêm ${added} thẻ mới.`);
+            if (incomingHist) studyHistory = mergeHistory(studyHistory, incomingHist);
+            showToast(`Đã gộp ${added} thẻ mới và đồng bộ tiến độ.`);
           }
           persistAll();
-          updateStats();
-          renderFilterChips();
-          renderLibrary();
+          updateAllMetrics();
+          renderDeckTree();
+          if (activeTab === 'history') renderHistoryView();
+          else if (activeTab === 'library') renderLibrary();
+          else rebuildQueue(false);
         } catch (err) {
           showToast('File JSON không đúng định dạng.');
         }
@@ -3364,7 +4583,7 @@
       }
 
       if (isTyping) return;
-      if (document.getElementById('studyView').classList.contains('hidden')) return;
+      if (activeTab !== 'study') return;
       if (document.getElementById('cardModalBackdrop').classList.contains('open')) return;
 
       const card = cards.find(c => c.id === currentCardId);
@@ -3384,14 +4603,6 @@
       }
     });
 
-    document.addEventListener('click', (e) => {
-      const pop = document.getElementById('voicePopover');
-      const btn = document.getElementById('voiceSettingsBtn');
-      if (pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)) {
-        pop.classList.remove('open');
-      }
-    });
-
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -3402,14 +4613,15 @@
     }
 
     // ==================== BOOT ====================
-    loadData();
+    loadDataSync();
     syncVoiceUI();
     if ('speechSynthesis' in window) {
       populateLocalVoiceDropdown();
       window.speechSynthesis.onvoiceschanged = populateLocalVoiceDropdown;
     }
-    renderFilterChips();
+    renderDeckTree();
     rebuildQueue(true);
+    reconcileWithIndexedDB();
   </script>
 </body>
 </html>

@@ -3787,7 +3787,7 @@
         updateLiveFeedback(card.frame, '');
         setTimeout(() => inp.focus(), 40);
 
-        if (voiceSettings.autoSpeak) {
+        if (voiceSettings.autoSpeak && !isDimmed) {
           speakText(card.frame, true, true);
         }
       } else {
@@ -3811,14 +3811,17 @@
               </div>
 
               <p class="card-context">${escapeHtml(card.context)}</p>
-              <div class="card-hint">${escapeHtml(card.hint || 'Tự nhẩm và gõ lại trọn vẹn phần tiếng Anh của câu khung')}</div>
 
               ${!recallRevealed ? `
+                <div class="card-hint hidden" id="recallHintBox">${buildFirstLetterHintHtml(card.frame)}</div>
                 <textarea class="typing-area" id="recallInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                   placeholder="Gõ lại câu khung tiếng Anh từ trí nhớ..."></textarea>
                 <div class="typing-actions">
                   <span class="shortcut-hint"><span class="kbd">Ctrl/Cmd + Enter</span> hiện đáp án</span>
-                  <button class="btn btn-primary" onclick="revealRecall()">Hiện đáp án &amp; chấm điểm</button>
+                  <div style="display:flex; gap:8px;">
+                    <button class="btn btn-ghost btn-sm" id="recallHintBtn" onclick="toggleRecallHint()">Gợi ý chữ đầu</button>
+                    <button class="btn btn-primary" onclick="revealRecall()">Hiện đáp án &amp; chấm điểm</button>
+                  </div>
                 </div>
               ` : `
                 ${lastDiffResult ? renderDiffBlock(lastDiffResult) : ''}
@@ -3999,6 +4002,7 @@
       p.updatedAt = now;
 
       if (p.learnCount >= 3) {
+        stopSpeech();
         p.phase = 'review';
         p.learnCount = 3;
         p.due = now;
@@ -4023,6 +4027,7 @@
     function skipLearnToRecall() {
       const card = cards.find(c => c.id === currentCardId);
       if (!card) return;
+      stopSpeech();
       const now = Date.now();
       const p = progress[card.id] || defaultProgressEntry();
       p.phase = 'review';
@@ -4039,6 +4044,28 @@
     }
 
     // ==================== PHASE 2 (RECALL & SM-2) ====================
+    function buildFirstLetterHintHtml(frameRaw) {
+      const parts = normText(frameRaw).split(/(\[[^\]]+\])/g).filter(Boolean);
+      return parts.map(part => {
+        if (part.startsWith('[') && part.endsWith(']')) {
+          return `<span class="slot">${escapeHtml(part)}</span>`;
+        }
+        const masked = part.replace(/[A-Za-z0-9]+/g, word => {
+          if (word.length <= 1) return '_';
+          return word[0] + '_'.repeat(word.length - 1);
+        });
+        return escapeHtml(masked);
+      }).join('');
+    }
+
+    function toggleRecallHint() {
+      const box = document.getElementById('recallHintBox');
+      const btn = document.getElementById('recallHintBtn');
+      if (!box) return;
+      const hidden = box.classList.toggle('hidden');
+      if (btn) btn.textContent = hidden ? 'Gợi ý chữ đầu' : 'Ẩn gợi ý';
+    }
+
     function revealRecall() {
       hasUserInteracted = true;
       const card = cards.find(c => c.id === currentCardId);
@@ -4588,6 +4615,9 @@
 
       if (e.altKey && e.key.toLowerCase() === 's') {
         e.preventDefault();
+        const curCard = cards.find(c => c.id === currentCardId);
+        const curProg = curCard ? (progress[curCard.id] || defaultProgressEntry()) : null;
+        if (activeTab === 'study' && curProg && curProg.phase === 'review' && !recallRevealed) return;
         speakCurrentFrame();
         return;
       }

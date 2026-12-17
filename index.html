@@ -821,15 +821,7 @@
     }
 
     .frame-specimen.dimmed .frame-text {
-      opacity: 0.14;
-      filter: blur(5.5px);
       user-select: none;
-      transition: opacity 0.2s, filter 0.2s;
-    }
-
-    .frame-specimen.dimmed.peek .frame-text {
-      opacity: 1;
-      filter: none;
     }
 
     .frame-head {
@@ -918,10 +910,10 @@
       word-wrap: break-word;
     }
 
-    .ch-ok { color: var(--emerald); font-weight: 500; }
+    .ch-ok { color: var(--emerald); font-weight: 600; }
     .ch-err { color: var(--crimson); background: var(--crimson-tint); text-decoration: underline; }
-    .ch-rem { color: #B2A99A; }
-    .ch-mask { color: #C2B8A6; letter-spacing: 0.04em; }
+    .ch-rem { color: var(--ink-soft); }
+    .ch-mask { color: #B9AE9A; letter-spacing: 0.06em; font-family: var(--font-mono); font-size: 0.78em; }
 
     /* Typing Pad */
     .typing-area {
@@ -981,16 +973,8 @@
       border-radius: var(--radius-sm);
     }
 
-    .specimen-box.dimmed .specimen-text {
-      opacity: 0.14;
-      filter: blur(5.5px);
-      user-select: none;
-      transition: opacity 0.2s, filter 0.2s;
-    }
-
-    .specimen-box.dimmed.peek .specimen-text {
-      opacity: 1;
-      filter: none;
+    .learn-support.dimmed:not(.peek) {
+      display: none;
     }
 
     .specimen-head {
@@ -3770,10 +3754,8 @@
                     <span class="rep-track">${segsHtml}<span class="rep-count-text">${rep}/3</span></span>
                   </div>
                 </div>
-                <p class="frame-text">${renderFrameHtml(card.frame)}</p>
+                <p class="frame-text" id="liveFeedback"></p>
               </div>
-
-              <div class="live-feedback" id="liveFeedback"></div>
 
               <textarea class="typing-area" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                 placeholder="Gõ phần câu khung tiếng Anh..."></textarea>
@@ -3786,8 +3768,10 @@
                 </div>
               </div>
 
-              ${renderExampleBlock(card, isDimmed)}
-              ${card.note ? `<div class="note-box"><strong>Lưu ý sử dụng:</strong> ${escapeHtml(card.note)}</div>` : ''}
+              <div class="learn-support ${isDimmed ? 'dimmed' : ''}" id="learnSupportBox">
+                ${renderExampleBlock(card)}
+                ${card.note ? `<div class="note-box"><strong>Lưu ý sử dụng:</strong> ${escapeHtml(card.note)}</div>` : ''}
+              </div>
             </div>
           </article>
         `;
@@ -3875,10 +3859,10 @@
       }
     }
 
-    function renderExampleBlock(card, isDimmed = false) {
+    function renderExampleBlock(card) {
       if (!card.example) return '';
       return `
-        <div class="specimen-box ${isDimmed ? 'dimmed' : ''}" ${isDimmed ? 'id="learnExampleBox"' : ''}>
+        <div class="specimen-box">
           <div class="specimen-head">
             <span class="specimen-topic">${card.exampleTopic ? 'Ví dụ — ' + escapeHtml(card.exampleTopic) : 'Ví dụ áp dụng'}</span>
             <button class="btn btn-ghost btn-sm" onclick="speakCurrentExample()">Nghe ví dụ</button>
@@ -3926,11 +3910,11 @@
     // ==================== PHASE 1 (LEARN 3 REPS) ====================
     function togglePeek() {
       const box = document.getElementById('learnFrameBox');
-      const exBox = document.getElementById('learnExampleBox');
+      const supportBox = document.getElementById('learnSupportBox');
       const btn = document.getElementById('peekBtn');
       if (!box) return;
       const peeking = box.classList.toggle('peek');
-      if (exBox) exBox.classList.toggle('peek', peeking);
+      if (supportBox) supportBox.classList.toggle('peek', peeking);
       if (btn) btn.textContent = peeking ? 'Che lại' : 'Hiện rõ';
       const card = cards.find(c => c.id === currentCardId);
       const inp = document.getElementById('typingInput');
